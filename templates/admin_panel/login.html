@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viswik Admin Login</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body style="background-color: #0B1730; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;">
+  <div class="card" style="width: 100%; max-width: 420px; padding: 32px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+      <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="40" height="40">
+      <div>
+        <strong style="font-size: 1.25rem; color: #0B1730;">Viswik Admin</strong>
+        <div style="font-size: 0.78rem; color: #475569;">Sign in to manage website content</div>
+      </div>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert-box {% if 'error' in message.tags %}alert-error{% endif %}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'viswik_admin_login' %}">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label" for="id_username">Username</label>
+        <input class="form-control" type="text" name="username" id="id_username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="id_password">Password</label>
+        <input class="form-control" type="password" name="password" id="id_password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Dashboard</button>
+    </form>
+
+    <div style="margin-top: 16px; text-align: center; font-size: 0.85rem;">
+      <a href="{% url 'home' %}" style="color: #2563EB; font-weight: 600;">&larr; Back to Website</a>
+    </div>
+  </div>
+</body>
+</html>

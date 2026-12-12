@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Projects I Am Working On | Viswik{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">Home / Projects I Am Working On</div>
+    <h1 class="page-banner-title">Projects I Am Currently Working On</h1>
+    <p class="page-banner-desc">
+      A transparent, organized log of active software and hardware builds currently in progress across client and internal R&amp;D tracks.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">Active Development Queue</span></h2>
+      <p class="section-subtitle">Each project moves sequentially through Planning, Build, Testing, and Final Handover.</p>
+    </div>
+
+    <div class="grid-3">
+      {% for prj in ongoing_items %}
+      <article class="card">
+        <div>
+          {% if 'Hardware' in prj.solution_type %}
+            <img src="{% static 'images/project-hardware.svg' %}" alt="{{ prj.title }}" class="project-thumb">
+          {% elif 'Website' in prj.solution_type %}
+            <img src="{% static 'images/project-web.svg' %}" alt="{{ prj.title }}" class="project-thumb">
+          {% else %}
+            <img src="{% static 'images/project-app.svg' %}" alt="{{ prj.title }}" class="project-thumb">
+          {% endif %}
+          <span class="seq-num">{{ prj.code }} &bull; {{ prj.field_category }}</span>
+          <h3 class="card-title"><span class="hl-sub">{{ prj.title }}</span></h3>
+          <p class="card-text">{{ prj.summary }}</p>
+          <p class="text-muted mb-16"><strong>Type:</strong> {{ prj.solution_type }} &bull; <strong>Stage:</strong> {{ prj.current_stage }}</p>
+        </div>
+        <div>
+          <div class="progress-box"><div class="progress-fill" style="width: {{ prj.progress_percent }}%;"></div></div>
+          <span class="progress-label">{{ prj.progress_percent }}% Complete</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-offwhite">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">Ongoing Experiments</span> &amp; Reusable Modules</h2>
+      <p class="section-subtitle">Alongside client builds, we continually prepare tested templates and hardware modules to speed up future delivery.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="seq-num">MODULE A</span>
+        <h3 class="card-title"><span class="hl-sub">Lightweight Admin Dashboard Kit</span></h3>
+        <p class="card-text">A clean, fast Django dashboard layout for client billing, records, and inventory without bloated frameworks.</p>
+      </div>
+      <div class="card">
+        <span class="seq-num">MODULE B</span>
+        <h3 class="card-title"><span class="hl-sub">Universal Sensor-to-Web Bridge</span></h3>
+        <p class="card-text">Standardized microcontroller code that sends reliable readings to any local server or Django web portal.</p>
+      </div>
+      <div class="card">
+        <span class="seq-num">MODULE C</span>
+        <h3 class="card-title"><span class="hl-sub">Student Project Starter Guides</span></h3>
+        <p class="card-text">Clear wiring diagrams, component checklists, and code documentation so learners understand every part.</p>
+      </div>
+    </div>
+
+    <div class="btn-group mt-32">
+      <a href="{% url 'contact' %}" class="btn btn-primary">Book a Slot for Your Project</a>
+      <a href="{% url 'process' %}" class="btn btn-outline">See Our Step-by-Step Process</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

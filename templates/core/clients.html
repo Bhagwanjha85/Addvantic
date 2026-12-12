@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Clients | Viswik — Who We Serve{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">Home / Clients</div>
+    <h1 class="page-banner-title">Clients &amp; Partnerships</h1>
+    <p class="page-banner-desc">
+      We serve individuals, academic learners, growing businesses, and established institutions with dedicated support suited to each group.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">How We Support</span> Each Client</h2>
+      <p class="section-subtitle">Each client category receives tailored guidance, pricing structure, and handover documentation.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <span class="seq-num">GROUP 01</span>
+        <h3 class="card-title"><span class="hl-sub">Students &amp; Academic Researchers</span></h3>
+        <p class="card-text">Designed for college students, diploma learners, and research scholars building working models and software.</p>
+        <ul class="clean-list">
+          <li>Student-friendly milestone planning and budget options</li>
+          <li>Complete hardware kits + clean, explained source code</li>
+          <li>Clear step-by-step demonstration support</li>
+          <li>Portfolio website setup for job applications</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="seq-num">GROUP 02</span>
+        <h3 class="card-title"><span class="hl-sub">Businesses &amp; Commercial Organizations</span></h3>
+        <p class="card-text">Built for shops, service companies, clinics, factories, and e-commerce sellers seeking reliable daily tools.</p>
+        <ul class="clean-list">
+          <li>Company websites, catalogs, and customer portals</li>
+          <li>Custom billing, stock, and operations software</li>
+          <li>Automated hardware counters and monitoring sensors</li>
+          <li>Ongoing maintenance and feature upgrades</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="seq-num">GROUP 03</span>
+        <h3 class="card-title"><span class="hl-sub">Working Professionals</span></h3>
+        <p class="card-text">Built for doctors, engineers, teachers, consultants, and independent specialists who want digital leverage.</p>
+        <ul class="clean-list">
+          <li>Clean personal brand and appointment websites</li>
+          <li>Custom desktop or mobile productivity tools</li>
+          <li>Automated reporting scripts and data tools</li>
+          <li>Quick prototype testing for independent ideas</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="seq-num">GROUP 04</span>
+        <h3 class="card-title"><span class="hl-sub">Government, Semi-Gov &amp; Institutions</span></h3>
+        <p class="card-text">Structured, compliant, and well-documented software and hardware solutions for public-facing teams.</p>
+        <ul class="clean-list">
+          <li>Accessible, clear public information websites</li>
+          <li>Digitized record and internal workflow tools</li>
+          <li>Telecom, civic, and facility sensor integrations</li>
+          <li>Formal documentation and training handover</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% include "core/_testimonials.html" %}
+
+<section class="section section-navy">
+  <div class="container">
+    <h2 class="section-title">Ready to Become Our Next Client?</h2>
+    <p class="card-text" style="max-width: 660px;">
+      Share your requirements anytime. Every project gets clear planning and dedicated attention.
+    </p>
+    <div class="btn-group mt-24">
+      <a href="{% url 'contact' %}" class="btn btn-primary">Send Project Inquiry</a>
+      <a href="{% url 'portfolio' %}" class="btn btn-outline">Review Our Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- Clean Static Clients & Sectors Grid (Just Above Footer) -->
+<section class="section section-offwhite" style="border-bottom: none;">
+  <div class="container">
+    <div style="text-align: center;">
+      <h2 class="section-title"><span class="hl-accent">Clients &amp; Sectors We Work With:</span></h2>
+    </div>
+    <div class="clients-logo-grid">
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Education Institutes
+      </div>
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Startups &amp; SMEs
+      </div>
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Healthcare Clinics
+      </div>
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        E-Commerce Brands
+      </div>
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M2 20h20"/><path d="M5 20V8l5 4V8l5 4V4h4v16"/></svg>
+        Manufacturing Units
+      </div>
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Telecom &amp; IT Firms
+      </div>
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+        Government &amp; Semi-Gov
+      </div>
+      <div class="client-logo-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Robotics &amp; Research Labs
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

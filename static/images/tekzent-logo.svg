@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="tekzent 3D Logo">
+  <!-- 3D Isometric Cube Mark for tekzent -->
+  <polygon points="32,6 56,19 32,32 8,19" fill="#f39c00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="8,19 32,32 32,58 8,45" fill="#111111" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="56,19 56,45 32,58 32,32" fill="#d6c3a5" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="32,14 44,20.5 32,27 20,20.5" fill="#ffffff" opacity="0.92"/>
+  <text x="20" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">T</text>
+  <text x="44" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#111111" text-anchor="middle">Z</text>
+</svg>

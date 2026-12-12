@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | Viswik — Software Starting from INR 2,000 + Hosting{% endblock %}
+
+{% block content %}
+<section class="hero-ref">
+  <div class="container hero-ref-grid">
+    <div>
+      <h1 class="hero-ref-title">Custom Software, Websites &amp; Web Applications</h1>
+      <p class="hero-ref-underline">
+        Software starting from INR 2,000 + Hosting charges only &mdash; Contact anytime
+      </p>
+
+      <p class="hero-ref-lead">What We Deliver:</p>
+      <ul class="hero-arrow-list">
+        <li>Business Idea &amp; Technical Suggestion (Planning to Execution)</li>
+        <li>Websites &amp; Software Starting from INR 2,000 + Hosting Charges</li>
+        <li>Education, Business, Healthcare, E-Commerce &amp; IT Applications</li>
+        <li>Patent-Ready R&amp;D Prototypes &amp; IP-Safe Documentation</li>
+        <li>Ongoing Maintenance, Updates &amp; Technical Support</li>
+      </ul>
+
+      <div class="btn-group">
+        <a href="{% url 'services' %}" class="btn btn-primary">Explore Services</a>
+        <a href="{% url 'portfolio' %}" class="btn btn-outline">View Portfolio</a>
+      </div>
+    </div>
+
+    <aside class="hero-lead-card">
+      <div class="hero-card-heading">
+        Get Started with Viswik<br>
+        <strong>Starting INR 2,000 + Hosting</strong>
+      </div>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert-box {% if 'error' in message.tags %}alert-error{% endif %}" role="status">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form id="homeQuickForm" method="post" action="{% url 'home' %}" novalidate>
+        {% csrf_token %}
+        <div class="hero-form-group">
+          {{ quick_form.full_name }}
+          {{ quick_form.full_name.errors }}
+        </div>
+        <div class="hero-form-group">
+          {{ quick_form.email }}
+          {{ quick_form.email.errors }}
+        </div>
+        <div class="hero-form-group">
+          {{ quick_form.phone }}
+          {{ quick_form.phone.errors }}
+        </div>
+        <div class="hero-form-group">
+          {{ quick_form.solution_type }}
+          {{ quick_form.solution_type.errors }}
+        </div>
+
+        <button type="submit" class="hero-submit-btn">REGISTER REQUEST NOW</button>
+        <div id="homeClientValidation" class="form-status" role="alert"></div>
+      </form>
+
+      <div class="hero-card-phone">
+        &#9742; +91 90000 00000 &bull; contact@viswik.in (Contact Anytime)
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Who We Serve -->
+<section class="section section-offwhite">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">Built for Every</span> Ambition</h2>
+      <p class="section-subtitle">Focused solutions tailored to your goals, timeline, and budget.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div>
+          <h3 class="card-title"><span class="hl-sub">Students &amp; Learners</span></h3>
+          <p class="card-text">Final-year software, robotics, and IoT prototypes with clear documentation and walkthroughs.</p>
+        </div>
+        <div class="mt-16">
+          <a href="{% url 'clients' %}" class="btn btn-outline">Student Solutions</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3 class="card-title"><span class="hl-sub">Businesses &amp; Organizations</span></h3>
+          <p class="card-text">Company websites, e-commerce stores, billing/CRM tools, and shop-floor automation.</p>
+        </div>
+        <div class="mt-16">
+          <a href="{% url 'clients' %}" class="btn btn-outline">Business Solutions</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h3 class="card-title"><span class="hl-sub">Working Professionals</span></h3>
+          <p class="card-text">Personal brand portals, appointment tools, and custom productivity utilities.</p>
+        </div>
+        <div class="mt-16">
+          <a href="{% url 'clients' %}" class="btn btn-outline">Professional Solutions</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Software & Digital Solutions Showcase -->
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">Software &amp; Digital Solutions</span> Built to Order</h2>
+      <p class="section-subtitle">Fast, secure, and user-friendly software tailored to your exact workflow.</p>
+    </div>
+
+    {% if home_showcases %}
+      {% for item in home_showcases %}
+      <div class="editorial-grid {% if not forloop.first %}mt-32{% endif %} mb-24">
+        <div>
+          <h3 class="card-title"><span class="hl-sub">{{ item.title }}</span></h3>
+          <p class="card-text">{{ item.description }}</p>
+          {% for pt in item.points_list %}
+            <div class="open-item">{{ pt }}</div>
+          {% endfor %}
+        </div>
+        <div>
+          {% if item.image_file %}
+            <img src="{{ item.image_file.url }}" alt="{{ item.title }}" class="project-thumb" style="height: 250px;">
+          {% else %}
+            <img src="{{ item.image_url }}" alt="{{ item.title }}" class="project-thumb" style="height: 250px;">
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+    <div class="editorial-grid mb-24">
+      <div>
+        <h3 class="card-title"><span class="hl-sub">Websites, Applications &amp; Custom Software</span></h3>
+        <p class="card-text">Clean, scalable digital products starting from INR 2,000 + hosting charges.</p>
+        <div class="open-item"><strong>Websites &amp; Portals:</strong> Business, educational, and personal websites</div>
+        <div class="open-item"><strong>Web &amp; Mobile Apps:</strong> Management dashboards, e-commerce, and ordering</div>
+        <div class="open-item"><strong>Backend &amp; Automation:</strong> Databases, APIs, and workflow scripts</div>
+      </div>
+      <div>
+        <img src="{% static 'images/project-web.svg' %}" alt="Sample Software and Web Dashboard" class="project-thumb" style="height: 250px;">
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Our Happy Clients Say (4-Card Infinite Carousel) -->
+{% include "core/_testimonials.html" %}
+
+<!-- Bottom CTA -->
+<section class="section section-navy">
+  <div class="container">
+    <div class="grid-2" style="align-items: center;">
+      <div>
+        <h2 class="section-title">Ready to Build Your Next Project?</h2>
+        <p class="card-text">
+          From initial business suggestion to final maintenance support, Viswik delivers clarity at every step. Contact anytime.
+        </p>
+        <div class="btn-group mt-24">
+          <a href="{% url 'contact' %}" class="btn btn-primary">Start a Project</a>
+          <a href="{% url 'portfolio' %}" class="btn btn-outline">View Portfolio</a>
+        </div>
+      </div>
+
+      <div class="card-navy" style="border-color: var(--accent);">
+        <h3 class="card-title">Why Choose Viswik</h3>
+        <ul class="clean-list">
+          <li>Transparent pricing starting from INR 2,000 + hosting</li>
+          <li>Patent-ready Proof-of-Concept (PoC) &amp; NDA-safe builds</li>
+          <li>Single team for both software and hardware</li>
+          <li>Ongoing maintenance &amp; 24/7 inquiry support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,212 @@
+from django.db import models
+
+
+class PortfolioProject(models.Model):
+    """Completed software, hardware, or combined project shown in Portfolio."""
+
+    CATEGORY_CHOICES = [
+        ("software", "Software & Web"),
+        ("hardware", "Hardware & Robotics"),
+        ("both", "Software + Hardware"),
+    ]
+
+    sequence_label = models.CharField(
+        max_length=40,
+        help_text="Example: 01 / E-COMMERCE",
+    )
+    title = models.CharField(max_length=160)
+    summary = models.TextField()
+    client_type = models.CharField(max_length=120)
+    deliverables = models.CharField(max_length=160)
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default="software")
+    sector_tag = models.CharField(max_length=60)
+    image_file = models.FileField(upload_to="portfolio/images/", blank=True, null=True)
+    video_file = models.FileField(upload_to="portfolio/videos/", blank=True, null=True)
+    display_order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["display_order", "id"]
+
+    def __str__(self):
+        return f"{self.sequence_label} - {self.title}"
+
+
+class OngoingProject(models.Model):
+    """Active project currently being worked on."""
+
+    code = models.CharField(max_length=20, help_text="Example: #PRJ-01")
+    title = models.CharField(max_length=160)
+    summary = models.CharField(max_length=240)
+    field_category = models.CharField(max_length=100)
+    solution_type = models.CharField(max_length=80)
+    current_stage = models.CharField(max_length=100)
+    progress_percent = models.PositiveSmallIntegerField(default=50)
+    display_order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["display_order", "id"]
+
+    def __str__(self):
+        return f"{self.code} - {self.title} ({self.progress_percent}%)"
+
+
+class ContactInquiry(models.Model):
+    """Client project inquiry submitted via Contact Us page."""
+
+    CLIENT_CHOICES = [
+        ("Student", "Student / Academic Learner"),
+        ("Business / Organization", "Business / Organization"),
+        ("Working Professional", "Working Professional"),
+        ("Government / Semi-Gov", "Government / Semi-Government Body"),
+        ("Research Team", "Research / R&D Team"),
+    ]
+
+    SOLUTION_CHOICES = [
+        ("Website", "Website / Web Portal"),
+        ("Custom Software / Application", "Custom Software / Mobile or Desktop App"),
+        ("Hardware / Robotics / IoT", "Hardware / Robotics / IoT System"),
+        ("Both Software and Hardware", "Both Software & Hardware Combined"),
+        ("Consultation / Upgrade", "Consultation / Upgrade Existing System"),
+    ]
+
+    SECTOR_CHOICES = [
+        ("Education", "Education"),
+        ("Business", "Business"),
+        ("IT", "IT"),
+        ("E-commerce", "E-commerce"),
+        ("Manufacturing", "Manufacturing"),
+        ("Healthcare", "Healthcare"),
+        ("Telecom", "Telecom"),
+        ("Government / Semi-government", "Government / Semi-government"),
+        ("Robotics", "Robotics"),
+        ("Automation", "Automation"),
+        ("Research", "Research"),
+        ("Other", "Other Field"),
+    ]
+
+    full_name = models.CharField(max_length=120)
+    email = models.EmailField()
+    phone = models.CharField(max_length=40, blank=True)
+    client_type = models.CharField(max_length=60, choices=CLIENT_CHOICES, default="Student")
+    solution_type = models.CharField(
+        max_length=80,
+        choices=SOLUTION_CHOICES,
+        default="Website",
+    )
+    field_sector = models.CharField(
+        max_length=60,
+        choices=SECTOR_CHOICES,
+        default="Education",
+    )
+    project_details = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_reviewed = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name_plural = "Contact Inquiries"
+
+    def __str__(self):
+        return f"{self.full_name} ({self.solution_type} - {self.field_sector})"
+
+
+class Testimonial(models.Model):
+    """Client testimonial shown in the Our Happy Clients Say carousel."""
+
+    name = models.CharField(max_length=100)
+    occupation = models.CharField(max_length=120)
+    initials = models.CharField(max_length=4, help_text="e.g. AK")
+    rating = models.CharField(max_length=10, default="5.0")
+    quote = models.TextField()
+    image_url = models.CharField(max_length=300, blank=True, help_text="Optional image URL or static path")
+    video_url = models.CharField(max_length=300, blank=True, help_text="Optional MP4 video URL (overrides image)")
+    image_file = models.FileField(upload_to="testimonials/images/", blank=True, null=True)
+    video_file = models.FileField(upload_to="testimonials/videos/", blank=True, null=True)
+    display_order = models.PositiveIntegerField(default=1)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["display_order", "id"]
+
+    def __str__(self):
+        return f"{self.name} ({self.occupation})"
+
+
+class HomeSolutionShowcase(models.Model):
+    """Editable items for Home page 'Software & Digital Solutions Built to Order'."""
+
+    title = models.CharField(max_length=160)
+    description = models.TextField()
+    highlight_points = models.TextField(
+        blank=True,
+        help_text="One point per line (e.g. Websites & Portals: Business and personal websites)",
+    )
+    image_url = models.CharField(
+        max_length=300,
+        default="/static/images/project-web.svg",
+        help_text="Image URL or /static/... path",
+    )
+    image_file = models.FileField(upload_to="home_showcase/", blank=True, null=True)
+    display_order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["display_order", "id"]
+        verbose_name = "Home Solution Showcase"
+        verbose_name_plural = "Home Solution Showcases"
+
+    def points_list(self):
+        return [line.strip() for line in self.highlight_points.splitlines() if line.strip()]
+
+    def __str__(self):
+        return self.title
+
+
+class ServiceItem(models.Model):
+    """Editable service cards for Our Services page."""
+
+    badge_label = models.CharField(max_length=60, blank=True, help_text="e.g. SERVICE 01 • FROM ₹2,000")
+    title = models.CharField(max_length=140)
+    description = models.TextField()
+    features = models.TextField(blank=True, help_text="One bullet point per line")
+    tag_primary = models.CharField(max_length=40, blank=True)
+    tag_secondary = models.CharField(max_length=40, blank=True)
+    display_order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["display_order", "id"]
+
+    def features_list(self):
+        return [line.strip() for line in self.features.splitlines() if line.strip()]
+
+    def __str__(self):
+        return self.title
+
+
+class ProjectStage(models.Model):
+    """Editable stages for 'Six Clear Stages of Every Project'."""
+
+    stage_number = models.PositiveSmallIntegerField(default=1)
+    title = models.CharField(max_length=100)
+    description = models.TextField()
+
+    class Meta:
+        ordering = ["stage_number", "id"]
+
+    def __str__(self):
+        return f"Stage {self.stage_number}: {self.title}"
+
+
+class AboutContent(models.Model):
+    """Editable content for 'About Our Business & Purpose'."""
+
+    heading = models.CharField(max_length=180, default="Helping People Build Their Own Software & Hardware")
+    paragraph_1 = models.TextField()
+    paragraph_2 = models.TextField(blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "About Page Content"
+        verbose_name_plural = "About Page Content"
+
+    def __str__(self):
+        return self.heading

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | Viswik — Software &amp; Hardware Engineering{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">Home / About Us</div>
+    <h1 class="page-banner-title">About Our Business &amp; Purpose</h1>
+    <p class="page-banner-desc">
+      We exist to make custom technology accessible, practical, and dependable—bridging the gap between software ideas and real-world hardware needs.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container grid-2">
+    <div>
+      {% if about_content %}
+        <h2 class="section-title"><span class="hl-accent">{{ about_content.heading }}</span></h2>
+        <p class="card-text">{{ about_content.paragraph_1 }}</p>
+        {% if about_content.paragraph_2 %}
+          <p class="card-text">{{ about_content.paragraph_2 }}</p>
+        {% endif %}
+      {% else %}
+        <h2 class="section-title"><span class="hl-accent">Helping People Build</span> Their Own Software &amp; Hardware</h2>
+        <p class="card-text">
+          Many students have strong ideas but lack a structured way to build them. Many small businesses and working professionals need custom websites, software tools, or automated hardware, yet find large agencies too slow or complicated.
+        </p>
+        <p class="card-text">
+          We started this business with one clear focus: to listen carefully to each client's demand and deliver custom software, websites, applications, and hardware systems in an organized, honest, and easy-to-use manner.
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="card-soft">
+      <h3 class="card-title"><span class="hl-sub">What Defines Our Work</span></h3>
+      <ul class="clean-list">
+        <li><strong>Demand-Driven:</strong> Every system is tailored to what the client actually needs—no unnecessary features.</li>
+        <li><strong>Dual Capability:</strong> We work with both software code and physical hardware components.</li>
+        <li><strong>Cross-Sector Knowledge:</strong> Experience across education, business, healthcare, manufacturing, government, robotics, and research.</li>
+        <li><strong>Simple Language:</strong> We explain technical choices in plain, everyday words.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand-tint">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">How We Approach</span> Every Project</h2>
+      <p class="section-subtitle">Our engineering habits keep every build predictable, maintainable, and straightforward.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3 class="card-title"><span class="hl-sub">Clarity First</span></h3>
+        <p class="card-text">We define exact scope and expected outcomes before writing code or wiring hardware.</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title"><span class="hl-sub">Functional Simplicity</span></h3>
+        <p class="card-text">Clean interfaces without clutter. Every screen, button, and sensor serves a clear purpose.</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title"><span class="hl-sub">Reliable Handover</span></h3>
+        <p class="card-text">Complete documentation and guidance so you can operate and maintain your system easily.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <div class="btn-group mt-32">
+      <a href="{% url 'services' %}" class="btn btn-primary">Explore Our Services</a>
+      <a href="{% url 'contact' %}" class="btn btn-outline">Contact Us Today</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

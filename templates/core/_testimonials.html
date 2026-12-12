@@ -1,0 +1,219 @@
+<section class="section section-offwhite">
+  <div class="container">
+    <div class="section-header" style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; max-width: 100%;">
+      <div>
+        <h2 class="section-title"><span class="hl-accent">Our Happy Clients Say</span></h2>
+        <p class="section-subtitle">Hover over any client card to read their review.</p>
+      </div>
+      <div class="hc-nav-controls" aria-label="Testimonial Navigation">
+        <button type="button" class="hc-arrow-btn hc-prev" aria-label="Previous testimonials">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="hc-arrow-btn hc-next" aria-label="Next testimonials">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hc-carousel-viewport">
+      <div class="hc-carousel-track">
+        {% if testimonials %}
+          {% for t in testimonials %}
+          <article class="hc-card" tabindex="0">
+            <div class="hc-media">
+              {% if t.video_file %}
+                <video class="hc-video" autoplay muted loop playsinline>
+                  <source src="{{ t.video_file.url }}" type="video/mp4">
+                </video>
+              {% elif t.video_url %}
+                <video class="hc-video" autoplay muted loop playsinline>
+                  <source src="{{ t.video_url }}" type="video/mp4">
+                </video>
+              {% elif t.image_file %}
+                <img src="{{ t.image_file.url }}" alt="{{ t.name }}" class="hc-video">
+              {% elif t.image_url %}
+                <img src="{{ t.image_url }}" alt="{{ t.name }}" class="hc-video">
+              {% else %}
+                <svg width="130" height="150" viewBox="0 0 120 140" aria-hidden="true">
+                  <circle cx="60" cy="44" r="26" fill="#0B1730"/>
+                  <path d="M16 132 C16 96, 104 96, 104 132 Z" fill="#2563EB"/>
+                </svg>
+              {% endif %}
+              <div class="hc-overlay">
+                <div class="hc-overlay-top">
+                  <span class="hc-overlay-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span>{{ t.rating }} Rating</span>
+                </div>
+                <p class="hc-overlay-quote">"{{ t.quote }}"</p>
+                <div class="hc-overlay-author">
+                  <span class="hc-mini-avatar">{{ t.initials }}</span>
+                  <div>
+                    <strong>{{ t.name }}</strong>
+                    <span>{{ t.occupation }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hc-meta">
+              <span class="hc-name">{{ t.name }}</span>
+              <span class="hc-role">{{ t.occupation }}</span>
+            </div>
+          </article>
+          {% endfor %}
+        {% else %}
+        <!-- Client 1 (Supports <video> or image/SVG) -->
+        <article class="hc-card" tabindex="0">
+          <div class="hc-media">
+            <!-- To use a video testimonial, replace this SVG with:
+                 <video class="hc-video" autoplay muted loop playsinline poster="..."><source src="/static/videos/client1.mp4" type="video/mp4"></video> -->
+            <svg width="130" height="150" viewBox="0 0 120 140" aria-hidden="true">
+              <circle cx="60" cy="44" r="26" fill="#0B1730"/>
+              <path d="M16 132 C16 96, 104 96, 104 132 Z" fill="#2563EB"/>
+            </svg>
+            <div class="hc-overlay">
+              <div class="hc-overlay-top">
+                <span class="hc-overlay-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span>5.0 Rating</span>
+              </div>
+              <p class="hc-overlay-quote">
+                "Viswik delivered our student portal and dashboard on time with clean, easy-to-follow documentation."
+              </p>
+              <div class="hc-overlay-author">
+                <span class="hc-mini-avatar">AK</span>
+                <div>
+                  <strong>Aarav Kumar</strong>
+                  <span>Engineering Student</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hc-meta">
+            <span class="hc-name">Aarav Kumar</span>
+            <span class="hc-role">Engineering Student</span>
+          </div>
+        </article>
+
+        <!-- Client 2 -->
+        <article class="hc-card" tabindex="0">
+          <div class="hc-media">
+            <svg width="130" height="150" viewBox="0 0 120 140" aria-hidden="true">
+              <circle cx="60" cy="44" r="26" fill="#1E293B"/>
+              <path d="M16 132 C16 96, 104 96, 104 132 Z" fill="#0B1730"/>
+            </svg>
+            <div class="hc-overlay">
+              <div class="hc-overlay-top">
+                <span class="hc-overlay-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span>5.0 Rating</span>
+              </div>
+              <p class="hc-overlay-quote">
+                "Our wholesale e-commerce website and stock tracker run smoothly every day. Great support!"
+              </p>
+              <div class="hc-overlay-author">
+                <span class="hc-mini-avatar">RS</span>
+                <div>
+                  <strong>Rohit Sharma</strong>
+                  <span>Business Owner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hc-meta">
+            <span class="hc-name">Rohit Sharma</span>
+            <span class="hc-role">Business Owner</span>
+          </div>
+        </article>
+
+        <!-- Client 3 -->
+        <article class="hc-card" tabindex="0">
+          <div class="hc-media">
+            <svg width="130" height="150" viewBox="0 0 120 140" aria-hidden="true">
+              <circle cx="60" cy="44" r="26" fill="#2563EB"/>
+              <path d="M16 132 C16 96, 104 96, 104 132 Z" fill="#38BDF8"/>
+            </svg>
+            <div class="hc-overlay">
+              <div class="hc-overlay-top">
+                <span class="hc-overlay-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span>5.0 Rating</span>
+              </div>
+              <p class="hc-overlay-quote">
+                "Viswik built our clinic appointment software cleanly and quickly. Our staff learned it on day one."
+              </p>
+              <div class="hc-overlay-author">
+                <span class="hc-mini-avatar">PM</span>
+                <div>
+                  <strong>Dr. Priya Mehta</strong>
+                  <span>Clinic Director</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hc-meta">
+            <span class="hc-name">Dr. Priya Mehta</span>
+            <span class="hc-role">Clinic Director</span>
+          </div>
+        </article>
+
+        <!-- Client 4 -->
+        <article class="hc-card" tabindex="0">
+          <div class="hc-media">
+            <svg width="130" height="150" viewBox="0 0 120 140" aria-hidden="true">
+              <circle cx="60" cy="44" r="26" fill="#0B1730"/>
+              <path d="M16 132 C16 96, 104 96, 104 132 Z" fill="#1D4ED8"/>
+            </svg>
+            <div class="hc-overlay">
+              <div class="hc-overlay-top">
+                <span class="hc-overlay-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span>5.0 Rating</span>
+              </div>
+              <p class="hc-overlay-quote">
+                "Excellent patent-ready PoC documentation and reliable maintenance support whenever we need updates."
+              </p>
+              <div class="hc-overlay-author">
+                <span class="hc-mini-avatar">NV</span>
+                <div>
+                  <strong>Neha Verma</strong>
+                  <span>R&amp;D Consultant</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hc-meta">
+            <span class="hc-name">Neha Verma</span>
+            <span class="hc-role">R&amp;D Consultant</span>
+          </div>
+        </article>
+
+        <!-- Client 5 (Extra slide for infinite loop) -->
+        <article class="hc-card" tabindex="0">
+          <div class="hc-media">
+            <svg width="130" height="150" viewBox="0 0 120 140" aria-hidden="true">
+              <circle cx="60" cy="44" r="26" fill="#1E293B"/>
+              <path d="M16 132 C16 96, 104 96, 104 132 Z" fill="#2563EB"/>
+            </svg>
+            <div class="hc-overlay">
+              <div class="hc-overlay-top">
+                <span class="hc-overlay-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span>5.0 Rating</span>
+              </div>
+              <p class="hc-overlay-quote">
+                "Starting at INR 2,000 + hosting made it easy for our startup to launch fast with zero hidden costs."
+              </p>
+              <div class="hc-overlay-author">
+                <span class="hc-mini-avatar">VG</span>
+                <div>
+                  <strong>Vikram Gupta</strong>
+                  <span>Startup Founder</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hc-meta">
+            <span class="hc-name">Vikram Gupta</span>
+            <span class="hc-role">Startup Founder</span>
+          </div>
+        </article>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

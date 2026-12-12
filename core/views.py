@@ -1,0 +1,335 @@
+import json
+import time
+from django.contrib import messages
+from django.db import OperationalError, ProgrammingError
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
+
+from .chatbot_kb import get_chatbot_reply
+from .forms import ContactInquiryForm, QuickHomeInquiryForm
+from .models import (
+    AboutContent,
+    HomeSolutionShowcase,
+    OngoingProject,
+    PortfolioProject,
+    ProjectStage,
+    ServiceItem,
+    Testimonial,
+)
+
+
+def _is_rate_limited(request, key="inquiry_times", max_requests=5, window_seconds=60):
+    """Simple session-based rate limiter to prevent form flooding."""
+    now = time.time()
+    timestamps = [t for t in request.session.get(key, []) if now - t < window_seconds]
+    if len(timestamps) >= max_requests:
+        request.session[key] = timestamps
+        return True
+    timestamps.append(now)
+    request.session[key] = timestamps
+    return False
+
+
+DEFAULT_PORTFOLIO_ITEMS = [
+    {
+        "sequence_label": "01 / E-COMMERCE",
+        "title": "B2B Wholesale Order Portal",
+        "summary": "A clean web application allowing regional retailers to browse bulk catalogs, generate invoices, and track dispatches.",
+        "client_type": "Distribution Business",
+        "deliverables": "Web App + Inventory DB",
+        "category": "software",
+        "sector_tag": "E-commerce",
+    },
+    {
+        "sequence_label": "02 / MANUFACTURING",
+        "title": "Production Line Counter & Dashboard",
+        "summary": "Infrared sensor unit mounted on an assembly belt sending real-time output counts to a factory supervisor dashboard.",
+        "client_type": "Small Manufacturing Unit",
+        "deliverables": "Sensor Unit + Live Web UI",
+        "category": "both",
+        "sector_tag": "Automation",
+    },
+    {
+        "sequence_label": "03 / ROBOTICS",
+        "title": "Guided Material-Carry Rover",
+        "summary": "Four-wheel autonomous rover with obstacle detection and manual override built for an academic robotics exhibition.",
+        "client_type": "Engineering Students",
+        "deliverables": "Robot Chassis + Firmware",
+        "category": "hardware",
+        "sector_tag": "Robotics",
+    },
+    {
+        "sequence_label": "04 / HEALTHCARE",
+        "title": "Clinic Appointment & Record System",
+        "summary": "Simple multi-user clinic software organizing daily doctor schedules, patient visits, and prescription printouts.",
+        "client_type": "Healthcare Clinic",
+        "deliverables": "Desktop/Web Software",
+        "category": "software",
+        "sector_tag": "Healthcare",
+    },
+    {
+        "sequence_label": "05 / RESEARCH & TELECOM",
+        "title": "Remote Environmental Telemetry Node",
+        "summary": "Low-power sensor module logging temperature, humidity, and battery voltage over cellular link to a research archive.",
+        "client_type": "Research Group",
+        "deliverables": "Field Node + Data Portal",
+        "category": "both",
+        "sector_tag": "Research",
+    },
+    {
+        "sequence_label": "06 / EDUCATION & GOV",
+        "title": "Public Training & Certification Portal",
+        "summary": "Structured informational website and student verification lookup built for a semi-government skill center.",
+        "client_type": "Training Institute",
+        "deliverables": "Website + Lookup Tool",
+        "category": "software",
+        "sector_tag": "Education",
+    },
+]
+
+DEFAULT_ONGOING_PROJECTS = [
+    {
+        "code": "#PRJ-01",
+        "title": "Campus Smart Attendance & RFID Reader",
+        "summary": "Student card tap logs directly into web attendance sheet.",
+        "field_category": "Education",
+        "solution_type": "Software + Hardware",
+        "current_stage": "Hardware Testing",
+        "progress_percent": 80,
+    },
+    {
+        "code": "#PRJ-02",
+        "title": "Local Pharmacy Inventory & Expiry Alert App",
+        "summary": "Tracks stock levels, batch dates, and daily billing.",
+        "field_category": "Healthcare & Business",
+        "solution_type": "Software / Web App",
+        "current_stage": "UI & Database Build",
+        "progress_percent": 65,
+    },
+    {
+        "code": "#PRJ-03",
+        "title": "Automated Greenhouse Irrigation Rig",
+        "summary": "Soil moisture probes controlling water valves with phone alerts.",
+        "field_category": "Automation & Research",
+        "solution_type": "Software + Hardware",
+        "current_stage": "Sensor Calibration",
+        "progress_percent": 55,
+    },
+    {
+        "code": "#PRJ-04",
+        "title": "Consultant Portfolio & Booking Website",
+        "summary": "Clean multi-page website with appointment request workflow.",
+        "field_category": "Working Professional / IT",
+        "solution_type": "Website",
+        "current_stage": "Final Review",
+        "progress_percent": 90,
+    },
+    {
+        "code": "#PRJ-05",
+        "title": "Shop-Floor Machine Runtime Logger",
+        "summary": "Records machine uptime and sends shift summary reports.",
+        "field_category": "Manufacturing",
+        "solution_type": "Hardware + Dashboard",
+        "current_stage": "Prototype Assembly",
+        "progress_percent": 40,
+    },
+]
+
+
+def home(request):
+    if request.method == "POST":
+        if _is_rate_limited(request):
+            messages.error(request, "Too many requests in a short time. Please wait a minute and try again.")
+            return redirect("home")
+        quick_form = QuickHomeInquiryForm(request.POST)
+        if quick_form.is_valid():
+            try:
+                inquiry = quick_form.save(commit=False)
+                inquiry.client_type = "Business / Organization"
+                inquiry.field_sector = "Business"
+                inquiry.project_details = f"Quick callback request from Home page ({inquiry.solution_type})."
+                inquiry.save()
+                messages.success(
+                    request,
+                    f"Thank you, {inquiry.full_name}! We received your request and will contact you shortly.",
+                )
+            except (OperationalError, ProgrammingError):
+                messages.warning(
+                    request,
+                    "Form validated, but database tables are not ready. Run migrate first.",
+                )
+            return redirect("home")
+        messages.error(request, "Please fill in your name, valid email, and mobile number.")
+    else:
+        quick_form = QuickHomeInquiryForm()
+
+    try:
+        testimonials = list(Testimonial.objects.filter(is_active=True))
+    except (OperationalError, ProgrammingError):
+        testimonials = []
+
+    try:
+        home_showcases = list(HomeSolutionShowcase.objects.all())
+    except (OperationalError, ProgrammingError):
+        home_showcases = []
+
+    return render(
+        request,
+        "core/home.html",
+        {
+            "active_page": "home",
+            "quick_form": quick_form,
+            "testimonials": testimonials,
+            "home_showcases": home_showcases,
+        },
+    )
+
+
+def about(request):
+    try:
+        about_content = AboutContent.objects.first()
+    except (OperationalError, ProgrammingError):
+        about_content = None
+    return render(
+        request,
+        "core/about.html",
+        {
+            "active_page": "about",
+            "about_content": about_content,
+        },
+    )
+
+
+def services(request):
+    try:
+        service_items = list(ServiceItem.objects.all())
+    except (OperationalError, ProgrammingError):
+        service_items = []
+    return render(
+        request,
+        "core/services.html",
+        {
+            "active_page": "services",
+            "service_items": service_items,
+        },
+    )
+
+
+def industries(request):
+    return render(request, "core/industries.html", {"active_page": "industries"})
+
+
+def portfolio(request):
+    selected_category = request.GET.get("category", "all").strip().lower()
+    try:
+        items = list(PortfolioProject.objects.all())
+    except (OperationalError, ProgrammingError):
+        items = []
+
+    if not items:
+        items = DEFAULT_PORTFOLIO_ITEMS
+
+    return render(
+        request,
+        "core/portfolio.html",
+        {
+            "active_page": "portfolio",
+            "portfolio_items": items,
+            "selected_category": selected_category,
+        },
+    )
+
+
+def projects(request):
+    try:
+        ongoing_items = list(OngoingProject.objects.all())
+    except (OperationalError, ProgrammingError):
+        ongoing_items = []
+
+    if not ongoing_items:
+        ongoing_items = DEFAULT_ONGOING_PROJECTS
+
+    return render(
+        request,
+        "core/projects.html",
+        {
+            "active_page": "projects",
+            "ongoing_items": ongoing_items,
+        },
+    )
+
+
+def clients(request):
+    try:
+        testimonials = list(Testimonial.objects.filter(is_active=True))
+    except (OperationalError, ProgrammingError):
+        testimonials = []
+    return render(
+        request,
+        "core/clients.html",
+        {
+            "active_page": "clients",
+            "testimonials": testimonials,
+        },
+    )
+
+
+def process(request):
+    try:
+        project_stages = list(ProjectStage.objects.all())
+    except (OperationalError, ProgrammingError):
+        project_stages = []
+    return render(
+        request,
+        "core/process.html",
+        {
+            "active_page": "process",
+            "project_stages": project_stages,
+        },
+    )
+
+
+def contact(request):
+    if request.method == "POST":
+        if _is_rate_limited(request):
+            messages.error(request, "Too many requests in a short time. Please wait a minute and try again.")
+            return redirect("contact")
+        form = ContactInquiryForm(request.POST)
+        if form.is_valid():
+            try:
+                inquiry = form.save()
+                messages.success(
+                    request,
+                    f"Inquiry saved: Thank you, {inquiry.full_name}. Your request for {inquiry.solution_type} ({inquiry.field_sector} — {inquiry.client_type}) has been recorded.",
+                )
+            except (OperationalError, ProgrammingError):
+                messages.warning(
+                    request,
+                    "Form validated, but the database is not migrated yet. Please run 'python manage.py migrate' to store inquiries.",
+                )
+            return redirect("contact")
+        messages.error(request, "Please correct the highlighted fields and try again.")
+    else:
+        form = ContactInquiryForm()
+
+    return render(
+        request,
+        "core/contact.html",
+        {
+            "active_page": "contact",
+            "form": form,
+        },
+    )
+
+
+@require_POST
+def chatbot_api(request):
+    if _is_rate_limited(request, key="chat_times", max_requests=25, window_seconds=60):
+        return JsonResponse({"reply": "Too many messages. Please wait a moment."}, status=429)
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+        question = str(payload.get("question", ""))[:500]
+    except (ValueError, UnicodeDecodeError):
+        question = ""
+    return JsonResponse({"reply": get_chatbot_reply(question)})

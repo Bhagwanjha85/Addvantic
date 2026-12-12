@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Viswik — Software Engineering &amp; Digital Solutions{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Viswik builds custom software, websites, and web applications starting from INR 2,000 + hosting charges only. Contact anytime.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>SOFTWARE STARTING FROM INR 2,000 + HOSTING CHARGES ONLY</span>
+      <span>CONTACT ANYTIME &bull; STUDENTS &bull; BUSINESSES &bull; PROFESSIONALS</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="{% url 'home' %}" class="brand">
+        <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Logo" width="40" height="40">
+        <div style="display: flex; flex-direction: column;">
+          <span class="brand-name">Viswik</span>
+          <span class="brand-tag">Software &amp; Digital Solutions</span>
+        </div>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navZone" aria-label="Toggle navigation">
+        <svg class="icon-hamburger" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" hidden><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div id="navZone" class="nav-zone">
+        <nav id="siteNav" class="site-nav" aria-label="Primary Navigation">
+          <a href="{% url 'home' %}" class="nav-link {% if active_page == 'home' %}active{% endif %}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
+
+          <div class="nav-dropdown">
+            <button type="button" class="nav-link nav-drop-btn {% if active_page == 'services' or active_page == 'industries' or active_page == 'process' %}active{% endif %}">
+              Services &#9662;
+            </button>
+            <div class="nav-drop-menu">
+              <a href="{% url 'services' %}" class="nav-drop-item">Our Services</a>
+              <a href="{% url 'industries' %}" class="nav-drop-item">Industries</a>
+              <a href="{% url 'process' %}" class="nav-drop-item">Process &amp; FAQ</a>
+            </div>
+          </div>
+
+          <a href="{% url 'portfolio' %}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}" {% if active_page == 'portfolio' %}aria-current="page"{% endif %}>Work</a>
+
+          <div class="nav-dropdown">
+            <button type="button" class="nav-drop-btn nav-link {% if active_page == 'about' or active_page == 'clients' %}active{% endif %}">
+              Company &#9662;
+            </button>
+            <div class="nav-drop-menu">
+              <a href="{% url 'about' %}" class="nav-drop-item">About Us</a>
+              <a href="{% url 'clients' %}" class="nav-drop-item">Clients</a>
+            </div>
+          </div>
+
+          <a href="{% url 'contact' %}" class="nav-link {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Viswik Floating Chatbot Icon -->
+  <button id="chatbotLauncher" class="chatbot-launcher" type="button" aria-label="Open Viswik Assistant" aria-expanded="false">
+    <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Chat" width="38" height="38">
+  </button>
+
+  <!-- Viswik Chatbot Popup -->
+  <section id="viswikChatbot" class="chatbot-popup" aria-label="Viswik Support Chatbot" hidden>
+    <div class="chatbot-header">
+      <div class="chatbot-brand">
+        <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="28" height="28">
+        <div>
+          <strong>Viswik Assistant</strong>
+          <span>Ask anything &bull; Anytime</span>
+        </div>
+      </div>
+      <div class="chatbot-top-actions">
+        <button id="chatFaqBtn" type="button" class="chat-top-btn" aria-expanded="false">FAQ</button>
+        <button id="chatContactBtn" type="button" class="chat-top-btn" aria-expanded="false">Contact</button>
+        <button id="chatCloseBtn" type="button" class="chat-close-btn" aria-label="Close Chatbot">&times;</button>
+      </div>
+    </div>
+
+    <!-- Full-Area Dropdown Panels for FAQ / Contact -->
+    <div id="chatFaqPanel" class="chatbot-full-dropdown" hidden>
+      <h4>Frequently Asked Questions</h4>
+      <div class="chat-faq-list">
+        <button type="button" class="chat-faq-q" data-q="What is your starting price for a website or software?">Starting price for website or software?</button>
+        <button type="button" class="chat-faq-q" data-q="What services does Viswik provide?">What services does Viswik provide?</button>
+        <button type="button" class="chat-faq-q" data-q="Do you build patent-ready prototypes and R&D projects?">Do you build patent-ready prototypes?</button>
+        <button type="button" class="chat-faq-q" data-q="Do you provide maintenance and hosting support?">Do you provide maintenance &amp; hosting?</button>
+        <button type="button" class="chat-faq-q" data-q="How long does it take to build a website or app?">How long does a project take?</button>
+        <button type="button" class="chat-faq-q" data-q="Do you help students with final year projects?">Do you help students with projects?</button>
+      </div>
+    </div>
+
+    <div id="chatContactPanel" class="chatbot-full-dropdown" hidden>
+      <h4>Contact Viswik Anytime</h4>
+      <p>Reach us directly for software, websites, apps, or patent-ready R&amp;D builds:</p>
+      <ul class="clean-list mt-16">
+        <li><strong>Email:</strong> contact@viswik.in</li>
+        <li><strong>Phone / WhatsApp:</strong> +91 90000 00000</li>
+        <li><strong>Availability:</strong> 24/7 Inquiry Support</li>
+      </ul>
+      <div class="mt-16">
+        <a href="{% url 'contact' %}" class="btn btn-primary" style="width: 100%;">Open Full Contact Form</a>
+      </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chatMessages" class="chatbot-messages">
+      <div class="chat-msg chat-bot">
+        Hello! Welcome to <strong>Viswik</strong>. Ask me about our software &amp; website pricing (starting INR 2,000 + hosting), industries, patent-ready R&amp;D, or upload a file/photo.
+      </div>
+    </div>
+
+    <!-- Bottom Search / Voice (with Wave) / 2-Option Upload Bar -->
+    <div id="micWaveBar" class="mic-wave-bar" hidden>
+      <div class="mic-waves" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="mic-wave-text">Listening... Click mic again to stop</span>
+    </div>
+
+    <div id="chatUploadMenu" class="chat-upload-menu" hidden>
+      <button id="uploadMediaBtn" type="button" class="chat-upload-opt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Photo / Video
+      </button>
+      <button id="uploadDocBtn" type="button" class="chat-upload-opt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Files (PDF, Word, Excel)
+      </button>
+    </div>
+
+    <form id="chatInputForm" class="chatbot-input-bar" novalidate>
+      {% csrf_token %}
+      <input id="chatMediaInput" type="file" accept="image/*,video/*" hidden>
+      <input id="chatDocInput" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" hidden>
+      <button id="chatFileBtn" type="button" class="chat-icon-btn" title="Upload photo, video, or file" aria-label="Upload photo, video, or file" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+      </button>
+      <button id="chatMicBtn" type="button" class="chat-icon-btn" title="Toggle voice input" aria-label="Toggle voice input" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <input id="chatSearchInput" type="text" class="chat-text-input" placeholder="Search or ask a question..." autocomplete="off">
+      <button type="submit" class="chat-send-btn">Send</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-heading">VISWIK</div>
+          <p class="card-text" style="color: #CBD5E1;">
+            Practical software, websites, and web applications built to order for students, businesses, and professionals.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Explore</div>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'industries' %}">Industries</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Work</div>
+          <ul class="footer-links">
+            <li><a href="{% url 'portfolio' %}">Work &amp; Portfolio</a></li>
+            <li><a href="{% url 'clients' %}">Clients</a></li>
+            <li><a href="{% url 'process' %}">Process &amp; FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Connect</div>
+          <ul class="footer-links">
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li>Email: contact@viswik.in</li>
+            <li>Phone: +91 90000 00000</li>
+            <li>Availability: Contact Anytime</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Viswik. All rights reserved.</span>
+        <span>Software &amp; Digital Engineering</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

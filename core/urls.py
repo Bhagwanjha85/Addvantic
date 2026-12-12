@@ -1,0 +1,21 @@
+from django.urls import path
+from . import admin_views, views
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("about/", views.about, name="about"),
+    path("services/", views.services, name="services"),
+    path("industries/", views.industries, name="industries"),
+    path("portfolio/", views.portfolio, name="portfolio"),
+    path("projects/", views.projects, name="projects"),
+    path("clients/", views.clients, name="clients"),
+    path("process/", views.process, name="process"),
+    path("contact/", views.contact, name="contact"),
+    path("api/chatbot/", views.chatbot_api, name="chatbot_api"),
+    # Custom Viswik Admin Panel
+    path("admin/", admin_views.admin_dashboard, name="viswik_admin"),
+    path("admin/login/", admin_views.admin_login, name="viswik_admin_login"),
+    path("admin/logout/", admin_views.admin_logout, name="viswik_admin_logout"),
+    path("admin/delete/<str:model_name>/<int:pk>/", admin_views.admin_delete_item, name="viswik_admin_delete"),
+    path("admin/inquiry/<int:pk>/toggle/", admin_views.admin_toggle_inquiry, name="viswik_admin_toggle_inquiry"),
+]

@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services | Viswik — Software Starting from INR 2,000 + Hosting{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">Home / Our Services</div>
+    <h1 class="page-banner-title">Our Services</h1>
+    <p class="page-banner-desc">
+      Organized, step-by-step engineering services across software, websites, applications, and custom hardware—built strictly around client demand.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">Complete Services:</span> Business Suggestion to Maintenance</h2>
+      <p class="section-subtitle">Software &amp; Website Development starts from <strong>INR 2,000 + Hosting charges only</strong>. Contact anytime.</p>
+    </div>
+
+    <div class="grid-3">
+      {% if service_items %}
+        {% for svc in service_items %}
+        <article class="card">
+          <div>
+            {% if svc.badge_label %}<span class="seq-num">{{ svc.badge_label }}</span>{% endif %}
+            <h3 class="card-title"><span class="hl-sub">{{ svc.title }}</span></h3>
+            <p class="card-text">{{ svc.description }}</p>
+            {% if svc.features_list %}
+              <ul class="clean-list">
+                {% for f in svc.features_list %}
+                  <li>{{ f }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+          <div class="tag-row">
+            {% if svc.tag_primary %}<span class="tag tag-yellow">{{ svc.tag_primary }}</span>{% endif %}
+            {% if svc.tag_secondary %}<span class="tag">{{ svc.tag_secondary }}</span>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      {% else %}
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 01 &bull; FROM ₹2,000</span>
+          <h3 class="card-title"><span class="hl-sub">Website Development</span></h3>
+          <p class="card-text">Simple, fast, and responsive websites &amp; software <strong>starting from INR 2,000 + hosting charges only</strong> for businesses, professionals, institutions, and students.</p>
+          <ul class="clean-list">
+            <li>Company &amp; organization websites</li>
+            <li>Personal portfolios &amp; resumes</li>
+            <li>Educational &amp; event portals</li>
+            <li>Clean layouts, zero clutter</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-yellow">From ₹2,000 + Hosting</span>
+          <span class="tag">Django / HTML</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 02</span>
+          <h3 class="card-title"><span class="hl-sub">Custom Software &amp; Web Apps</span></h3>
+          <p class="card-text">Tailored software systems designed to manage data, users, billing, inventory, and operations.</p>
+          <ul class="clean-list">
+            <li>Desktop &amp; browser-based tools</li>
+            <li>Admin dashboards &amp; reporting</li>
+            <li>Database design &amp; APIs</li>
+            <li>Role-based user access</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Web Apps</span>
+          <span class="tag">Databases</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 03</span>
+          <h3 class="card-title"><span class="hl-sub">Mobile &amp; Client Applications</span></h3>
+          <p class="card-text">Practical applications built for customers, field staff, students, and internal teams.</p>
+          <ul class="clean-list">
+            <li>Android &amp; cross-platform apps</li>
+            <li>Booking, tracking &amp; service apps</li>
+            <li>Offline-friendly field utilities</li>
+            <li>Clean user onboarding</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Mobile Apps</span>
+          <span class="tag">Utilities</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 04</span>
+          <h3 class="card-title"><span class="hl-sub">Hardware &amp; Embedded Systems</span></h3>
+          <p class="card-text">Physical hardware builds, sensor networks, and custom electronics matched to your specifications.</p>
+          <ul class="clean-list">
+            <li>Microcontroller &amp; IoT prototypes</li>
+            <li>Sensor integration &amp; calibration</li>
+            <li>Power, relay &amp; display modules</li>
+            <li>Hardware-to-cloud data sync</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">IoT</span>
+          <span class="tag">Embedded</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 05</span>
+          <h3 class="card-title"><span class="hl-sub">Robotics &amp; Automation</span></h3>
+          <p class="card-text">Automated mechanical-digital setups for factories, labs, research teams, and academic projects.</p>
+          <ul class="clean-list">
+            <li>Motor control &amp; robotic assemblies</li>
+            <li>Process &amp; workflow automation</li>
+            <li>Monitoring &amp; safety alert rigs</li>
+            <li>Custom control interfaces</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Robotics</span>
+          <span class="tag">Automation</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 06</span>
+          <h3 class="card-title"><span class="hl-sub">Student &amp; Research Projects</span></h3>
+          <p class="card-text">Structured project development and technical guidance for academic and research goals.</p>
+          <ul class="clean-list">
+            <li>Final-year &amp; patent-ready PoC builds</li>
+            <li>Architecture diagrams &amp; technical claims support</li>
+            <li>Clear documentation &amp; code walkthroughs</li>
+            <li>Prototype demonstration prep</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Academic</span>
+          <span class="tag">R&amp;D</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 07</span>
+          <h3 class="card-title"><span class="hl-sub">Business Suggestion &amp; Planning</span></h3>
+          <p class="card-text">Practical guidance to help you turn a rough idea into a clear, cost-effective software or hardware plan.</p>
+          <ul class="clean-list">
+            <li>Choosing the right tech &amp; budget</li>
+            <li>Feature roadmap &amp; scope clarity</li>
+            <li>Digital workflow suggestions for businesses</li>
+            <li>Hardware component &amp; feasibility advice</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-yellow">Consulting</span>
+          <span class="tag">Planning</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="seq-num">SERVICE 08</span>
+          <h3 class="card-title"><span class="hl-sub">Maintenance &amp; Ongoing Support</span></h3>
+          <p class="card-text">Long-term reliability after launch—keeping your websites, software, and hardware running smoothly.</p>
+          <ul class="clean-list">
+            <li>Website updates, backups &amp; security checks</li>
+            <li>Software bug fixes &amp; feature additions</li>
+            <li>Database tuning &amp; hosting support</li>
+            <li>Hardware troubleshooting &amp; recalibration</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-dark">Maintenance</span>
+          <span class="tag">Support</span>
+        </div>
+      </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand-tint">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">02 / SERVICE MATRIX</span>
+      <h2 class="section-title"><span class="hl-yellow">What You Receive</span> by Requirement Type</h2>
+      <p class="section-subtitle">A clear comparison of deliverables whether you need software only, hardware only, or both combined.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service Track</th>
+            <th>Best For</th>
+            <th>Key Deliverables</th>
+            <th>Support Included</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Track 01: Website / Portal (Starting ₹2,000)</strong></td>
+            <td>Businesses, Professionals, Institutions, Students</td>
+            <td>Multi-page website, responsive layout, contact form, clean structure</td>
+            <td>Deployment help &amp; maintenance support</td>
+          </tr>
+          <tr>
+            <td><strong>Track 02: Software / Application</strong></td>
+            <td>SMEs, E-commerce, Healthcare, IT, Gov Units</td>
+            <td>Working application, database schema, user guide, tested source code</td>
+            <td>Bug fixes &amp; feature updates</td>
+          </tr>
+          <tr>
+            <td><strong>Track 03: Hardware Prototype</strong></td>
+            <td>Students, Research Labs, Robotics, Manufacturing</td>
+            <td>Assembled circuit/unit, firmware, component list, wiring diagram</td>
+            <td>Testing &amp; calibration guidance</td>
+          </tr>
+          <tr>
+            <td><strong>Track 04: Integrated System (Both)</strong></td>
+            <td>Automation, Telecom, Industrial, Smart Systems</td>
+            <td>Connected hardware device + dashboard software + live data flow</td>
+            <td>End-to-end setup &amp; maintenance</td>
+          </tr>
+          <tr>
+            <td><strong>Track 05: Business Suggestion &amp; Maintenance</strong></td>
+            <td>New Ideas &amp; Existing Website/Software Owners</td>
+            <td>Idea review, technical roadmap, upgrades, backups &amp; bug fixes</td>
+            <td>Ongoing monthly or on-demand support</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-navy">
+  <div class="container">
+    <h2 class="section-title">Need a Custom Combination?</h2>
+    <p class="card-text" style="max-width: 680px;">
+      Tell us what you want to build—software, hardware, or both. We will reply with a simple, clear plan. Contact anytime.
+    </p>
+    <div class="btn-group mt-24">
+      <a href="{% url 'contact' %}" class="btn btn-primary">Discuss Your Requirement</a>
+      <a href="{% url 'industries' %}" class="btn btn-outline">View Industries Covered</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

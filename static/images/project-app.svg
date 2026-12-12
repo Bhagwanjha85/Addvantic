@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-label="Integrated Software and Hardware Analytics">
+  <rect width="600" height="340" fill="#EFF6FF"/>
+  <rect x="34" y="28" width="532" height="284" rx="8" fill="#FFFFFF" stroke="#0B1730" stroke-width="2"/>
+  <rect x="58" y="54" width="220" height="18" rx="3" fill="#0B1730"/>
+  <rect x="58" y="82" width="140" height="8" rx="3" fill="#2563EB"/>
+  <rect x="70" y="200" width="42" height="80" rx="3" fill="#93C5FD"/>
+  <rect x="132" y="160" width="42" height="120" rx="3" fill="#2563EB"/>
+  <rect x="194" y="130" width="42" height="150" rx="3" fill="#0B1730"/>
+  <rect x="256" y="175" width="42" height="105" rx="3" fill="#38BDF8"/>
+  <rect x="318" y="115" width="42" height="165" rx="3" fill="#2563EB"/>
+  <rect x="392" y="115" width="146" height="165" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="465" cy="168" r="32" fill="#FFFFFF" stroke="#2563EB" stroke-width="6"/>
+  <text x="465" y="174" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#0B1730" text-anchor="middle">99%</text>
+  <rect x="416" y="220" width="98" height="10" rx="3" fill="#0B1730"/>
+  <rect x="428" y="240" width="74" height="8" rx="3" fill="#38BDF8"/>
+</svg>

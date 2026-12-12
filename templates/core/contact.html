@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Viswik — Contact Anytime{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">Home / Contact Us</div>
+    <h1 class="page-banner-title">Contact Us</h1>
+    <p class="page-banner-desc">
+      Share what you want to build in simple words. Inquiries are saved directly to our Django database for review.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container grid-2">
+    <!-- Django ModelForm -->
+    <div class="card">
+      <h2 class="card-title mb-16"><span class="hl-accent">Tell Us About Your Requirement</span></h2>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert-box {% if 'error' in message.tags %}alert-error{% endif %}" role="status">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form id="projectInquiryForm" method="post" action="{% url 'contact' %}" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+          {{ form.full_name }}
+          {{ form.full_name.errors }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.client_type.id_for_label }}">{{ form.client_type.label }}</label>
+          {{ form.client_type }}
+          {{ form.client_type.errors }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.solution_type.id_for_label }}">{{ form.solution_type.label }}</label>
+          {{ form.solution_type }}
+          {{ form.solution_type.errors }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.field_sector.id_for_label }}">{{ form.field_sector.label }}</label>
+          {{ form.field_sector }}
+          {{ form.field_sector.errors }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="{{ form.project_details.id_for_label }}">{{ form.project_details.label }}</label>
+          {{ form.project_details }}
+          {{ form.project_details.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Requirement</button>
+        <div id="clientValidationMsg" class="form-status" role="alert"></div>
+      </form>
+    </div>
+
+    <!-- Direct Contact & Sequence Info -->
+    <div>
+      <div class="card-soft mb-24">
+        <h2 class="card-title"><span class="hl-sub">Reach Us Directly</span></h2>
+        <p class="card-text">Prefer direct communication? Use the details below anytime.</p>
+        <ul class="clean-list">
+          <li><strong>Email:</strong> contact@viswik.in</li>
+          <li><strong>Phone / Desk:</strong> +91 90000 00000 (Contact Anytime)</li>
+          <li><strong>Availability:</strong> Open for inquiries anytime &mdash; 24/7 online support</li>
+          <li><strong>Service Mode:</strong> Online consultations worldwide &amp; hardware dispatch/setup</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="hl-sub">After You Send Your Message</span></h2>
+        <ul class="clean-list">
+          <li>We review your requirement and field within 24 hours.</li>
+          <li>We arrange a quick call or chat to clarify scope.</li>
+          <li>We share a clear plan, cost estimate, and delivery date.</li>
+          <li>Work begins immediately once you approve.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

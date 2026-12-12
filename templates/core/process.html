@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Process &amp; FAQ | Viswik{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">Home / Process &amp; FAQ</div>
+    <h1 class="page-banner-title">Working Process &amp; Common Questions</h1>
+    <p class="page-banner-desc">
+      A clear sequence from your first message to final handover, plus direct answers to common questions.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">Six Clear Stages</span> of Every Project</h2>
+      <p class="section-subtitle">No guesswork. You always know what stage your project is in and what comes next.</p>
+    </div>
+
+    <div class="zigzag-wrap">
+      <svg class="zigzag-wave" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 100 25 C 200 25, 200 135, 300 135 C 400 135, 400 25, 500 25 C 600 25, 600 135, 700 135 C 800 135, 800 25, 900 25 C 1000 25, 1000 135, 1100 135" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="zigzag-grid">
+        {% if project_stages %}
+          {% for st in project_stages %}
+          <div class="zz-step {% if st.stage_number|divisibleby:2 %}zz-down{% else %}zz-up{% endif %}">
+            <div class="zz-circle">{{ st.stage_number }}</div>
+            <div class="zz-stem"></div>
+            <div class="zz-card">
+              <div class="zz-card-title">{{ st.title }}</div>
+              <p>{{ st.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="zz-step zz-up">
+          <div class="zz-circle">1</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Discovery</div>
+            <p>Discuss your goal, share business suggestions, and map the right software path.</p>
+          </div>
+        </div>
+
+        <div class="zz-step zz-down">
+          <div class="zz-circle">2</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Proposal</div>
+            <p>Clear feature list, timeline, and transparent cost starting INR 2,000 + hosting.</p>
+          </div>
+        </div>
+
+        <div class="zz-step zz-up">
+          <div class="zz-circle">3</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Blueprint</div>
+            <p>Design page layouts, database models, and architecture before coding.</p>
+          </div>
+        </div>
+
+        <div class="zz-step zz-down">
+          <div class="zz-circle">4</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Development</div>
+            <p>Write clean, secure code module by module with regular progress updates.</p>
+          </div>
+        </div>
+
+        <div class="zz-step zz-up">
+          <div class="zz-circle">5</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Testing &amp; QA</div>
+            <p>Verify security, speed, and real workflows, then share a live preview.</p>
+          </div>
+        </div>
+
+        <div class="zz-step zz-down">
+          <div class="zz-circle">6</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Maintenance</div>
+            <p>Deploy live with clear documentation and ongoing maintenance support.</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-offwhite">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="hl-accent">Simple Answers</span> Before You Start</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="seq-num">Q1</span>
+        <h3 class="card-title"><span class="hl-sub">Can I order only software or only hardware?</span></h3>
+        <p class="card-text">Yes. You can request a standalone website, a standalone mobile/desktop app, a standalone hardware prototype, or a combined system where hardware talks to software.</p>
+      </div>
+
+      <div class="card">
+        <span class="seq-num">Q2</span>
+        <h3 class="card-title"><span class="hl-sub">Do you help students understand how the project works?</span></h3>
+        <p class="card-text">Yes. For student and research projects, we provide clean documentation, circuit explanations, and a walkthrough so you understand every part thoroughly.</p>
+      </div>
+
+      <div class="card">
+        <span class="seq-num">Q3</span>
+        <h3 class="card-title"><span class="hl-sub">How do you decide project pricing?</span></h3>
+        <p class="card-text">Software &amp; website development starts from <strong>INR 2,000 + hosting charges only</strong>. Larger apps, custom integrations, and maintenance packages depend on features—always quoted clearly upfront. Contact anytime.</p>
+      </div>
+
+      <div class="card">
+        <span class="seq-num">Q4</span>
+        <h3 class="card-title"><span class="hl-sub">Can you upgrade or fix an existing website or system?</span></h3>
+        <p class="card-text">Yes. If you already have a website, software tool, or hardware prototype that needs improvements or new features, we can inspect and extend it.</p>
+      </div>
+    </div>
+
+    <div class="btn-group mt-32">
+      <a href="{% url 'contact' %}" class="btn btn-primary">Ask Your Own Question</a>
+      <a href="{% url 'services' %}" class="btn btn-outline">View All Services</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

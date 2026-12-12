@@ -1,0 +1,257 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viswik Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <style>
+    .admin-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .admin-side { background: #0B1730; color: #FFFFFF; padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .admin-nav-btn { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; color: #CBD5E1; }
+    .admin-nav-btn:hover, .admin-nav-btn.active { background: #2563EB; color: #FFFFFF; }
+    .admin-main { padding: 28px 32px; background: #F8FAFC; }
+    @media (max-width: 860px) { .admin-shell { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+          <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="36" height="36">
+          <div>
+            <strong style="font-size: 1.1rem;">Viswik Admin</strong>
+            <div style="font-size: 0.72rem; color: #38BDF8;">{{ request.user.username }}</div>
+          </div>
+        </div>
+        <a href="/admin/?tab=inquiries" class="admin-nav-btn {% if tab == 'inquiries' %}active{% endif %}">Inquiries ({{ inquiries.count }})</a>
+        <a href="/admin/?tab=testimonials" class="admin-nav-btn {% if tab == 'testimonials' %}active{% endif %}">Testimonials ({{ testimonials.count }})</a>
+        <a href="/admin/?tab=portfolio" class="admin-nav-btn {% if tab == 'portfolio' %}active{% endif %}">Portfolio ({{ portfolio_items.count }})</a>
+        <a href="/admin/?tab=showcase" class="admin-nav-btn {% if tab == 'showcase' %}active{% endif %}">Home Solutions ({{ showcases.count }})</a>
+        <a href="/admin/?tab=services" class="admin-nav-btn {% if tab == 'services' %}active{% endif %}">Our Services ({{ services.count }})</a>
+        <a href="/admin/?tab=stages" class="admin-nav-btn {% if tab == 'stages' %}active{% endif %}">6 Project Stages ({{ stages.count }})</a>
+        <a href="/admin/?tab=about" class="admin-nav-btn {% if tab == 'about' %}active{% endif %}">About Page</a>
+      </div>
+
+      <div style="padding-top: 16px; border-top: 1px solid #1E293B;">
+        <a href="{% url 'home' %}" class="admin-nav-btn" style="color: #38BDF8;">View Live Site &rarr;</a>
+        <form method="post" action="{% url 'viswik_admin_logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="admin-nav-btn" style="background: #1E293B; border: none; cursor: pointer;">Logout</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert-box {% if 'error' in message.tags %}alert-error{% endif %}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {% if tab == 'inquiries' %}
+        <h1 class="section-title">Client Inquiries</h1>
+        <div class="table-wrap mt-16">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Contact</th><th>Need / Sector</th><th>Details</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              {% for item in inquiries %}
+              <tr>
+                <td><strong>{{ item.full_name }}</strong><br><span class="text-muted">{{ item.client_type }}</span></td>
+                <td>{{ item.email }}<br>{{ item.phone }}</td>
+                <td>{{ item.solution_type }}<br><span class="text-muted">{{ item.field_sector }}</span></td>
+                <td>{{ item.project_details }}</td>
+                <td>
+                  <form method="post" action="{% url 'viswik_admin_toggle_inquiry' item.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.78rem;">
+                      {% if item.is_reviewed %}Reviewed{% else %}Pending{% endif %}
+                    </button>
+                  </form>
+                </td>
+                <td>
+                  <form method="post" action="{% url 'viswik_admin_delete' 'inquiry' item.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.78rem; color: #DC2626;">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="6">No inquiries yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      {% elif tab == 'testimonials' %}
+        <h1 class="section-title">Manage Testimonials</h1>
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <h3 class="card-title">Add New Testimonial</h3>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="add_testimonial">
+              <div class="form-group"><label class="form-label">Client Name *</label><input class="form-control" name="name" required></div>
+              <div class="form-group"><label class="form-label">Occupation / Role *</label><input class="form-control" name="occupation" required></div>
+              <div class="form-group"><label class="form-label">Initials (e.g. AK)</label><input class="form-control" name="initials" value="VW"></div>
+              <div class="form-group"><label class="form-label">Review Message *</label><textarea class="form-control" name="quote" required></textarea></div>
+              <div class="form-group"><label class="form-label">Upload Client Photo (Optional)</label><input class="form-control" type="file" name="image_file" accept="image/*"></div>
+              <div class="form-group"><label class="form-label">Upload Client Video (Optional, MP4)</label><input class="form-control" type="file" name="video_file" accept="video/*"></div>
+              <button type="submit" class="btn btn-primary">Save Testimonial</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Saved Testimonials</h3>
+            {% for t in testimonials %}
+              <div class="open-item" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <div><strong>{{ t.name }}</strong> ({{ t.occupation }})<br><span class="text-muted">{{ t.quote|truncatechars:70 }}</span></div>
+                <form method="post" action="{% url 'viswik_admin_delete' 'testimonial' t.pk %}">
+                  {% csrf_token %}<button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.78rem; color: #DC2626;">Delete</button>
+                </form>
+              </div>
+            {% empty %}<p class="text-muted">No custom testimonials added yet (default ones are shown).</p>{% endfor %}
+          </div>
+        </div>
+
+      {% elif tab == 'portfolio' %}
+        <h1 class="section-title">Manage Portfolio &amp; Sample Builds</h1>
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <h3 class="card-title">Add Portfolio Project</h3>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="add_portfolio">
+              <div class="form-group"><label class="form-label">Label (e.g. 01 / E-COMMERCE)</label><input class="form-control" name="sequence_label" required></div>
+              <div class="form-group"><label class="form-label">Project Title *</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label class="form-label">Description *</label><textarea class="form-control" name="summary" required></textarea></div>
+              <div class="form-group"><label class="form-label">Client Type</label><input class="form-control" name="client_type" value="Business"></div>
+              <div class="form-group"><label class="form-label">Deliverables</label><input class="form-control" name="deliverables" value="Web App"></div>
+              <div class="form-group"><label class="form-label">Category</label>
+                <select class="form-control" name="category"><option value="software">Software &amp; Web</option><option value="hardware">Hardware</option><option value="both">Combined</option></select>
+              </div>
+              <div class="form-group"><label class="form-label">Sector Tag</label><input class="form-control" name="sector_tag" value="Software"></div>
+              <div class="form-group"><label class="form-label">Upload Project Image</label><input class="form-control" type="file" name="image_file" accept="image/*"></div>
+              <div class="form-group"><label class="form-label">Upload Project Video (Optional)</label><input class="form-control" type="file" name="video_file" accept="video/*"></div>
+              <button type="submit" class="btn btn-primary">Save Project</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Saved Portfolio Projects</h3>
+            {% for p in portfolio_items %}
+              <div class="open-item" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <div><strong>{{ p.title }}</strong><br><span class="text-muted">{{ p.sector_tag }}</span></div>
+                <form method="post" action="{% url 'viswik_admin_delete' 'portfolio' p.pk %}">
+                  {% csrf_token %}<button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.78rem; color: #DC2626;">Delete</button>
+                </form>
+              </div>
+            {% empty %}<p class="text-muted">No portfolio items yet.</p>{% endfor %}
+          </div>
+        </div>
+
+      {% elif tab == 'showcase' %}
+        <h1 class="section-title">Home: Software &amp; Digital Solutions</h1>
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <h3 class="card-title">Add Home Solution Block</h3>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="add_showcase">
+              <div class="form-group"><label class="form-label">Title *</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label class="form-label">Description *</label><textarea class="form-control" name="description" required></textarea></div>
+              <div class="form-group"><label class="form-label">Bullet Points (one per line)</label><textarea class="form-control" name="highlight_points"></textarea></div>
+              <div class="form-group"><label class="form-label">Upload Image</label><input class="form-control" type="file" name="image_file" accept="image/*"></div>
+              <button type="submit" class="btn btn-primary">Save Showcase</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Saved Showcase Blocks</h3>
+            {% for s in showcases %}
+              <div class="open-item" style="display: flex; justify-content: space-between; align-items: center;">
+                <div><strong>{{ s.title }}</strong><br><span class="text-muted">{{ s.description|truncatechars:70 }}</span></div>
+                <form method="post" action="{% url 'viswik_admin_delete' 'showcase' s.pk %}">
+                  {% csrf_token %}<button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.78rem; color: #DC2626;">Delete</button>
+                </form>
+              </div>
+            {% empty %}<p class="text-muted">Using default Home showcase.</p>{% endfor %}
+          </div>
+        </div>
+
+      {% elif tab == 'services' %}
+        <h1 class="section-title">Manage Services</h1>
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <h3 class="card-title">Add Service Card</h3>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="add_service">
+              <div class="form-group"><label class="form-label">Badge (Optional)</label><input class="form-control" name="badge_label"></div>
+              <div class="form-group"><label class="form-label">Service Title *</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label class="form-label">Description *</label><textarea class="form-control" name="description" required></textarea></div>
+              <div class="form-group"><label class="form-label">Features (one per line)</label><textarea class="form-control" name="features"></textarea></div>
+              <div class="form-group"><label class="form-label">Tag 1</label><input class="form-control" name="tag_primary"></div>
+              <div class="form-group"><label class="form-label">Tag 2</label><input class="form-control" name="tag_secondary"></div>
+              <button type="submit" class="btn btn-primary">Save Service</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Saved Services</h3>
+            {% for svc in services %}
+              <div class="open-item" style="display: flex; justify-content: space-between; align-items: center;">
+                <div><strong>{{ svc.title }}</strong></div>
+                <form method="post" action="{% url 'viswik_admin_delete' 'service' svc.pk %}">
+                  {% csrf_token %}<button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.78rem; color: #DC2626;">Delete</button>
+                </form>
+              </div>
+            {% empty %}<p class="text-muted">Using default services.</p>{% endfor %}
+          </div>
+        </div>
+
+      {% elif tab == 'stages' %}
+        <h1 class="section-title">Manage 6 Project Stages</h1>
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <h3 class="card-title">Add Project Stage</h3>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="add_stage">
+              <div class="form-group"><label class="form-label">Stage Number (1-6) *</label><input class="form-control" type="number" name="stage_number" min="1" max="10" required></div>
+              <div class="form-group"><label class="form-label">Title *</label><input class="form-control" name="title" required></div>
+              <div class="form-group"><label class="form-label">Description *</label><textarea class="form-control" name="description" required></textarea></div>
+              <button type="submit" class="btn btn-primary">Save Stage</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Saved Stages</h3>
+            {% for st in stages %}
+              <div class="open-item" style="display: flex; justify-content: space-between; align-items: center;">
+                <div><strong>{{ st.stage_number }}. {{ st.title }}</strong></div>
+                <form method="post" action="{% url 'viswik_admin_delete' 'stage' st.pk %}">
+                  {% csrf_token %}<button type="submit" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.78rem; color: #DC2626;">Delete</button>
+                </form>
+              </div>
+            {% empty %}<p class="text-muted">Using default 6 stages.</p>{% endfor %}
+          </div>
+        </div>
+
+      {% elif tab == 'about' %}
+        <h1 class="section-title">Edit About Page</h1>
+        <div class="card mt-16" style="max-width: 720px;">
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="save_about">
+            <div class="form-group"><label class="form-label">Heading *</label><input class="form-control" name="heading" value="{{ about_obj.heading|default:'Helping People Build Their Own Software & Hardware' }}" required></div>
+            <div class="form-group"><label class="form-label">Paragraph 1 *</label><textarea class="form-control" name="paragraph_1" required>{{ about_obj.paragraph_1|default:'' }}</textarea></div>
+            <div class="form-group"><label class="form-label">Paragraph 2 (Optional)</label><textarea class="form-control" name="paragraph_2">{{ about_obj.paragraph_2|default:'' }}</textarea></div>
+            <button type="submit" class="btn btn-primary">Save About Content</button>
+          </form>
+        </div>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>
