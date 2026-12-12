@@ -1684,11 +1684,16 @@ textarea.form-control {
 
 @media (max-width: 768px) {
   .nav-toggle {
-    display: inline-block;
+    display: inline-flex;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   .header-bar {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
   }
 
   .nav-zone {

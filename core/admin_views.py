@@ -1,5 +1,6 @@
+import os
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -22,6 +23,21 @@ def _is_staff(user):
 def admin_login(request):
     if _is_staff(request.user):
         return redirect("viswik_admin")
+
+    # Ensure Render env-configured admin user exists on first login attempt
+    env_user = os.environ.get("ADMIN_USERNAME", "").strip()
+    env_pass = os.environ.get("ADMIN_PASSWORD", "").strip()
+    if env_user and env_pass:
+        User = get_user_model()
+        u, _ = User.objects.get_or_create(
+            username=env_user,
+            defaults={"email": "contact@viswik.in", "is_staff": True, "is_superuser": True},
+        )
+        if not u.is_staff or not u.check_password(env_pass):
+            u.is_staff = True
+            u.is_superuser = True
+            u.set_password(env_pass)
+            u.save()
 
     if request.method == "POST":
         username = (request.POST.get("username") or "").strip()
