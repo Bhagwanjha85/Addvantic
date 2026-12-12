@@ -14,6 +14,64 @@ from .models import (
     ServiceItem,
     Testimonial,
 )
+from .views import DEFAULT_PORTFOLIO_ITEMS
+
+
+def _seed_defaults_if_empty():
+    """Populate default website data into DB once so Admin shows all existing content."""
+    if not PortfolioProject.objects.exists():
+        for idx, item in enumerate(DEFAULT_PORTFOLIO_ITEMS, start=1):
+            PortfolioProject.objects.create(display_order=idx, **item)
+
+    if not Testimonial.objects.exists():
+        defaults = [
+            ("Aarav Kumar", "Engineering Student", "AK", "Viswik delivered our student portal and dashboard on time with clean, easy-to-follow documentation."),
+            ("Rohit Sharma", "Business Owner", "RS", "Our wholesale e-commerce website and stock tracker run smoothly every day. Great support!"),
+            ("Dr. Priya Mehta", "Clinic Director", "PM", "Viswik built our clinic appointment software cleanly and quickly. Our staff learned it on day one."),
+            ("Neha Verma", "R&D Consultant", "NV", "Excellent patent-ready PoC documentation and reliable maintenance support whenever we need updates."),
+            ("Vikram Gupta", "Startup Founder", "VG", "Starting at INR 2,000 + hosting made it easy for our startup to launch fast with zero hidden costs."),
+        ]
+        for idx, (name, occ, init, quote) in enumerate(defaults, start=1):
+            Testimonial.objects.create(name=name, occupation=occ, initials=init, quote=quote, display_order=idx)
+
+    if not HomeSolutionShowcase.objects.exists():
+        HomeSolutionShowcase.objects.create(
+            title="Websites, Applications & Custom Software",
+            description="Clean, scalable digital products starting from INR 2,000 + hosting charges.",
+            highlight_points="Websites & Portals: Business, educational, and personal websites\nWeb & Mobile Apps: Management dashboards, e-commerce, and ordering\nBackend & Automation: Databases, APIs, and workflow scripts",
+            image_url="/static/images/project-web.svg",
+            display_order=1,
+        )
+
+    if not ServiceItem.objects.exists():
+        services = [
+            ("SERVICE 01 • FROM ₹2,000", "Website Development", "Simple, fast, and responsive websites & software starting from INR 2,000 + hosting charges only.", "Company & organization websites\nPersonal portfolios & resumes\nEducational & event portals", "From ₹2,000 + Hosting", "Django / HTML"),
+            ("SERVICE 02", "Custom Software & Web Apps", "Tailored software systems designed to manage data, users, billing, inventory, and operations.", "Desktop & browser-based tools\nAdmin dashboards & reporting\nDatabase design & APIs", "Web Apps", "Databases"),
+            ("SERVICE 03", "Mobile & Client Applications", "Practical applications built for customers, field staff, students, and internal teams.", "Android & cross-platform apps\nBooking, tracking & service apps\nOffline-friendly field utilities", "Mobile Apps", "Utilities"),
+            ("SERVICE 04", "Business Suggestion & Planning", "Practical guidance to help you turn a rough idea into a clear, cost-effective software plan.", "Choosing the right tech & budget\nFeature roadmap & scope clarity\nDigital workflow suggestions", "Consulting", "Planning"),
+            ("SERVICE 05", "Maintenance & Ongoing Support", "Long-term reliability after launch—keeping your websites and software running smoothly.", "Website updates, backups & security\nSoftware bug fixes & additions\nDatabase tuning & hosting support", "Maintenance", "Support"),
+        ]
+        for idx, (badge, title, desc, feat, t1, t2) in enumerate(services, start=1):
+            ServiceItem.objects.create(badge_label=badge, title=title, description=desc, features=feat, tag_primary=t1, tag_secondary=t2, display_order=idx)
+
+    if not ProjectStage.objects.exists():
+        stages = [
+            (1, "Discovery", "Discuss your goal, share business suggestions, and map the right software path."),
+            (2, "Proposal", "Clear feature list, timeline, and transparent cost starting INR 2,000 + hosting."),
+            (3, "Blueprint", "Design page layouts, database models, and architecture before coding."),
+            (4, "Development", "Write clean, secure code module by module with regular progress updates."),
+            (5, "Testing & QA", "Verify security, speed, and real workflows, then share a live preview."),
+            (6, "Maintenance", "Deploy live with clear documentation and ongoing maintenance support."),
+        ]
+        for num, title, desc in stages:
+            ProjectStage.objects.create(stage_number=num, title=title, description=desc)
+
+    if not AboutContent.objects.exists():
+        AboutContent.objects.create(
+            heading="Helping People Build Their Own Software & Hardware",
+            paragraph_1="Many students, small businesses, and working professionals need custom websites and software tools, yet find large agencies too slow or complicated.",
+            paragraph_2="We started Viswik with one clear focus: to listen carefully to each client's demand and deliver custom software, websites, and applications in an organized, honest, and easy-to-use manner.",
+        )
 
 
 def _is_staff(user):
@@ -60,7 +118,9 @@ def admin_logout(request):
 @login_required
 @user_passes_test(_is_staff)
 def admin_dashboard(request):
+    _seed_defaults_if_empty()
     tab = request.GET.get("tab", "inquiries")
+    edit_id = request.GET.get("edit")
 
     if request.method == "POST":
         action = request.POST.get("action")
@@ -134,8 +194,76 @@ def admin_dashboard(request):
             messages.success(request, "About page content updated.")
             return redirect("/admin/?tab=about")
 
+        if action == "edit_item":
+            model_name = request.POST.get("model_name")
+            pk = request.POST.get("pk")
+            if model_name == "testimonial":
+                obj = get_object_or_404(Testimonial, pk=pk)
+                obj.name = request.POST.get("name", obj.name).strip()
+                obj.occupation = request.POST.get("occupation", obj.occupation).strip()
+                obj.quote = request.POST.get("quote", obj.quote).strip()
+                if request.FILES.get("image_file"):
+                    obj.image_file = request.FILES.get("image_file")
+                if request.FILES.get("video_file"):
+                    obj.video_file = request.FILES.get("video_file")
+                obj.save()
+                messages.success(request, "Testimonial updated.")
+                return redirect("/admin/?tab=testimonials")
+            if model_name == "portfolio":
+                obj = get_object_or_404(PortfolioProject, pk=pk)
+                obj.title = request.POST.get("title", obj.title).strip()
+                obj.summary = request.POST.get("summary", obj.summary).strip()
+                obj.sector_tag = request.POST.get("sector_tag", obj.sector_tag).strip()
+                if request.FILES.get("image_file"):
+                    obj.image_file = request.FILES.get("image_file")
+                if request.FILES.get("video_file"):
+                    obj.video_file = request.FILES.get("video_file")
+                obj.save()
+                messages.success(request, "Portfolio item updated.")
+                return redirect("/admin/?tab=portfolio")
+            if model_name == "showcase":
+                obj = get_object_or_404(HomeSolutionShowcase, pk=pk)
+                obj.title = request.POST.get("title", obj.title).strip()
+                obj.description = request.POST.get("description", obj.description).strip()
+                obj.highlight_points = request.POST.get("highlight_points", obj.highlight_points).strip()
+                if request.FILES.get("image_file"):
+                    obj.image_file = request.FILES.get("image_file")
+                obj.save()
+                messages.success(request, "Showcase updated.")
+                return redirect("/admin/?tab=showcase")
+            if model_name == "service":
+                obj = get_object_or_404(ServiceItem, pk=pk)
+                obj.title = request.POST.get("title", obj.title).strip()
+                obj.description = request.POST.get("description", obj.description).strip()
+                obj.features = request.POST.get("features", obj.features).strip()
+                obj.save()
+                messages.success(request, "Service updated.")
+                return redirect("/admin/?tab=services")
+            if model_name == "stage":
+                obj = get_object_or_404(ProjectStage, pk=pk)
+                obj.stage_number = int(request.POST.get("stage_number") or obj.stage_number)
+                obj.title = request.POST.get("title", obj.title).strip()
+                obj.description = request.POST.get("description", obj.description).strip()
+                obj.save()
+                messages.success(request, "Stage updated.")
+                return redirect("/admin/?tab=stages")
+
+    edit_obj = None
+    if edit_id:
+        edit_map = {
+            "testimonials": Testimonial,
+            "portfolio": PortfolioProject,
+            "showcase": HomeSolutionShowcase,
+            "services": ServiceItem,
+            "stages": ProjectStage,
+        }
+        cls = edit_map.get(tab)
+        if cls:
+            edit_obj = cls.objects.filter(pk=edit_id).first()
+
     context = {
         "tab": tab,
+        "edit_obj": edit_obj,
         "inquiries": ContactInquiry.objects.all(),
         "testimonials": Testimonial.objects.all(),
         "portfolio_items": PortfolioProject.objects.all(),
@@ -165,6 +293,29 @@ def admin_delete_item(request, model_name, pk):
         obj = get_object_or_404(model_cls, pk=pk)
         obj.delete()
         messages.success(request, "Item deleted.")
+        return redirect(f"/admin/?tab={tab}")
+    return redirect("viswik_admin")
+
+
+@login_required
+@user_passes_test(_is_staff)
+@require_POST
+def admin_bulk_delete(request, model_name):
+    model_map = {
+        "inquiry": (ContactInquiry, "inquiries"),
+        "testimonial": (Testimonial, "testimonials"),
+        "portfolio": (PortfolioProject, "portfolio"),
+        "showcase": (HomeSolutionShowcase, "showcase"),
+        "service": (ServiceItem, "services"),
+        "stage": (ProjectStage, "stages"),
+    }
+    entry = model_map.get(model_name)
+    if entry:
+        model_cls, tab = entry
+        ids = request.POST.getlist("selected_ids")
+        if ids:
+            deleted_count, _ = model_cls.objects.filter(pk__in=ids).delete()
+            messages.success(request, f"Deleted {deleted_count} selected item(s).")
         return redirect(f"/admin/?tab={tab}")
     return redirect("viswik_admin")
 
