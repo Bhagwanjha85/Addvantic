@@ -15,16 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
       if (hamIcon) hamIcon.hidden = isOpen;
       if (closeIcon) closeIcon.hidden = !isOpen;
     });
-
-    // Close open mobile menu on scroll so only the navbar + hamburger stays fixed
-    window.addEventListener("scroll", function () {
-      if (navZone.classList.contains("open")) {
-        navZone.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-        if (hamIcon) hamIcon.hidden = false;
-        if (closeIcon) closeIcon.hidden = true;
-      }
-    }, { passive: true });
   }
 
   // 2. Portfolio Category Filter
