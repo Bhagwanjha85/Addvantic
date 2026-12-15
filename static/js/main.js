@@ -14,7 +14,24 @@ document.addEventListener("DOMContentLoaded", function () {
       navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       if (hamIcon) hamIcon.hidden = isOpen;
       if (closeIcon) closeIcon.hidden = !isOpen;
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   // 2. Portfolio Category Filter
@@ -28,7 +45,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         filterButtons.forEach(function (b) {
           b.classList.remove("active");
-        });
+          // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
         btn.classList.add("active");
 
         portfolioItems.forEach(function (item) {
@@ -38,9 +72,60 @@ document.addEventListener("DOMContentLoaded", function () {
           } else {
             item.classList.add("hidden");
           }
-        });
-      });
-    });
+          // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   // 3. Alert & Status Auto-Hide after 15 seconds (latest message only)
@@ -56,7 +141,24 @@ document.addEventListener("DOMContentLoaded", function () {
           el.style.display = "none";
           el.classList.remove("visible");
         }
-      });
+        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
     }, 15000);
   }
 
@@ -65,7 +167,24 @@ document.addEventListener("DOMContentLoaded", function () {
     // Keep only the latest server alert visible
     serverAlerts.slice(0, -1).forEach(function (oldEl) {
       oldEl.style.display = "none";
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
     serverAlerts = [serverAlerts[serverAlerts.length - 1]];
   }
   if (serverAlerts.length > 0) {
@@ -75,7 +194,24 @@ document.addEventListener("DOMContentLoaded", function () {
   function showClientError(box, msg) {
     serverAlerts.forEach(function (el) {
       el.style.display = "none";
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
     box.textContent = msg;
     box.style.display = "block";
     box.classList.add("visible");
@@ -103,7 +239,24 @@ document.addEventListener("DOMContentLoaded", function () {
           "Please fill in your name, email address, and project details before submitting."
         );
       }
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   // 5. Client-side Guard for Home Hero Quick Form
@@ -127,7 +280,24 @@ document.addEventListener("DOMContentLoaded", function () {
           "Please enter your Name, Email, and Mobile Number."
         );
       }
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   // 6. Viswik Chatbot Widget (FAQ/Contact Full-Area Dropdowns, Search, Mic, File Upload)
@@ -143,9 +313,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var chatInput = document.getElementById("chatSearchInput");
   var chatFileBtn = document.getElementById("chatFileBtn");
   var chatUploadMenu = document.getElementById("chatUploadMenu");
-  var uploadMediaBtn = document.getElementById("uploadMediaBtn");
+  var uploadPhotoBtn = document.getElementById("uploadPhotoBtn");
+  var uploadVideoBtn = document.getElementById("uploadVideoBtn");
   var uploadDocBtn = document.getElementById("uploadDocBtn");
-  var chatMediaInput = document.getElementById("chatMediaInput");
+  var chatPhotoInput = document.getElementById("chatPhotoInput");
+  var chatVideoInput = document.getElementById("chatVideoInput");
   var chatDocInput = document.getElementById("chatDocInput");
   var chatMicBtn = document.getElementById("chatMicBtn");
   var micWaveBar = document.getElementById("micWaveBar");
@@ -178,14 +350,48 @@ document.addEventListener("DOMContentLoaded", function () {
       var isHidden = popup.hidden;
       popup.hidden = !isHidden;
       launcher.setAttribute("aria-expanded", isHidden ? "true" : "false");
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   if (closeBtn && popup) {
     closeBtn.addEventListener("click", function () {
       popup.hidden = true;
       if (launcher) launcher.setAttribute("aria-expanded", "false");
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   if (faqBtn && faqPanel) {
@@ -198,7 +404,24 @@ document.addEventListener("DOMContentLoaded", function () {
         faqBtn.setAttribute("aria-expanded", "true");
         if (chatMessages) chatMessages.style.display = "none";
       }
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   if (contactBtn && contactPanel) {
@@ -211,7 +434,24 @@ document.addEventListener("DOMContentLoaded", function () {
         contactBtn.setAttribute("aria-expanded", "true");
         if (chatMessages) chatMessages.style.display = "none";
       }
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   function askViswikBot(question) {
@@ -237,14 +477,65 @@ document.addEventListener("DOMContentLoaded", function () {
       })
       .catch(function () {
         appendChatMsg("Unable to reach assistant right now. Please email contact@viswik.in.", "bot");
-      });
+        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   document.querySelectorAll(".chat-faq-q").forEach(function (btn) {
     btn.addEventListener("click", function () {
       askViswikBot(btn.getAttribute("data-q"));
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+});
+    // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
 
   if (chatForm && chatInput) {
     chatForm.addEventListener("submit", function (e) {
@@ -252,7 +543,24 @@ document.addEventListener("DOMContentLoaded", function () {
       var val = chatInput.value;
       chatInput.value = "";
       askViswikBot(val);
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   function handleFileSelected(inputEl, label) {
@@ -272,25 +580,145 @@ document.addEventListener("DOMContentLoaded", function () {
       var willOpen = chatUploadMenu.hidden;
       chatUploadMenu.hidden = !willOpen;
       chatFileBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
-  if (uploadMediaBtn && chatMediaInput) {
-    uploadMediaBtn.addEventListener("click", function () {
-      chatMediaInput.click();
-    });
-    chatMediaInput.addEventListener("change", function () {
-      handleFileSelected(chatMediaInput, "Photo/Video");
-    });
+  if (uploadPhotoBtn && chatPhotoInput) {
+    uploadPhotoBtn.addEventListener("click", function () { chatPhotoInput.click();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+    chatPhotoInput.addEventListener("change", function () { handleFileSelected(chatPhotoInput, "Photo");   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+  }
+
+  if (uploadVideoBtn && chatVideoInput) {
+    uploadVideoBtn.addEventListener("click", function () { chatVideoInput.click();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+    chatVideoInput.addEventListener("change", function () { handleFileSelected(chatVideoInput, "Video");   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   if (uploadDocBtn && chatDocInput) {
     uploadDocBtn.addEventListener("click", function () {
       chatDocInput.click();
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
     chatDocInput.addEventListener("change", function () {
       handleFileSelected(chatDocInput, "File");
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   if (chatMicBtn && chatInput) {
@@ -341,7 +769,24 @@ document.addEventListener("DOMContentLoaded", function () {
         stopMic();
       };
       activeRecognition.start();
-    });
+      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
   }
 
   // 7. Infinite-Loop Testimonial Carousel (4 visible on desktop, auto + left/right arrows)
@@ -388,8 +833,42 @@ document.addEventListener("DOMContentLoaded", function () {
           setTimeout(function () {
             isAnimating = false;
           }, 360);
-        });
-      });
+          // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
     }
 
     function startAuto() {
@@ -404,11 +883,79 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    if (nextBtn) nextBtn.addEventListener("click", function () { stopAuto(); slideNext(); startAuto(); });
-    if (prevBtn) prevBtn.addEventListener("click", function () { stopAuto(); slidePrev(); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { stopAuto(); slideNext(); startAuto();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+    if (prevBtn) prevBtn.addEventListener("click", function () { stopAuto(); slidePrev(); startAuto();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
     viewport.addEventListener("mouseenter", stopAuto);
     viewport.addEventListener("mouseleave", startAuto);
 
     startAuto();
+    // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
+  });
+});
+  // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
+  document.querySelectorAll(".media-slider").forEach(function (slider) {
+    var slides = slider.querySelectorAll(".media-slide");
+    var prev = slider.querySelector(".media-arrow-prev");
+    var next = slider.querySelector(".media-arrow-next");
+    if (slides.length <= 1) return;
+    var idx = 0;
+
+    function showSlide(n) {
+      slides[idx].classList.remove("active");
+      idx = (n + slides.length) % slides.length;
+      slides[idx].classList.add("active");
+    }
+
+    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
+    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
 });

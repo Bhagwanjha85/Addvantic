@@ -132,8 +132,22 @@
           {% endfor %}
         </div>
         <div>
-          {% if item.image_file %}
-            <img src="{{ item.image_file.url }}" alt="{{ item.title }}" class="project-thumb" style="height: 250px;">
+          {% if item.media_items %}
+            <div class="media-slider">
+              {% for m in item.media_items %}
+                <div class="media-slide {% if forloop.first %}active{% endif %}">
+                  {% if m.media_type == 'video' %}
+                    <video class="project-thumb" style="height: 250px;" autoplay muted loop playsinline controls><source src="{{ m.url }}" type="video/mp4"></video>
+                  {% else %}
+                    <img src="{{ m.url }}" alt="{{ item.title }}" class="project-thumb" style="height: 250px;">
+                  {% endif %}
+                </div>
+              {% endfor %}
+              {% if item.media_items|length > 1 %}
+                <button type="button" class="media-arrow media-arrow-prev" aria-label="Previous media">&lsaquo;</button>
+                <button type="button" class="media-arrow media-arrow-next" aria-label="Next media">&rsaquo;</button>
+              {% endif %}
+            </div>
           {% else %}
             <img src="{{ item.image_url }}" alt="{{ item.title }}" class="project-thumb" style="height: 250px;">
           {% endif %}

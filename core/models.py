@@ -27,6 +27,15 @@ class PortfolioProject(models.Model):
     class Meta:
         ordering = ["display_order", "id"]
 
+    def media_items(self):
+        items = list(MediaAsset.objects.filter(section="portfolio", object_id=self.pk))
+        if not items:
+            if self.video_file:
+                return [{"media_type": "video", "url": self.video_file.url}]
+            if self.image_file:
+                return [{"media_type": "image", "url": self.image_file.url}]
+        return [{"media_type": m.media_type, "url": m.file.url} for m in items]
+
     def __str__(self):
         return f"{self.sequence_label} - {self.title}"
 
@@ -128,6 +137,15 @@ class Testimonial(models.Model):
     class Meta:
         ordering = ["display_order", "id"]
 
+    def media_items(self):
+        items = list(MediaAsset.objects.filter(section="testimonial", object_id=self.pk))
+        if not items:
+            if self.video_file:
+                return [{"media_type": "video", "url": self.video_file.url}]
+            if self.image_file:
+                return [{"media_type": "image", "url": self.image_file.url}]
+        return [{"media_type": m.media_type, "url": m.file.url} for m in items]
+
     def __str__(self):
         return f"{self.name} ({self.occupation})"
 
@@ -156,6 +174,12 @@ class HomeSolutionShowcase(models.Model):
 
     def points_list(self):
         return [line.strip() for line in self.highlight_points.splitlines() if line.strip()]
+
+    def media_items(self):
+        items = list(MediaAsset.objects.filter(section="showcase", object_id=self.pk))
+        if not items and self.image_file:
+            return [{"media_type": "image", "url": self.image_file.url}]
+        return [{"media_type": m.media_type, "url": m.file.url} for m in items]
 
     def __str__(self):
         return self.title
@@ -210,3 +234,29 @@ class AboutContent(models.Model):
 
     def __str__(self):
         return self.heading
+
+
+class MediaAsset(models.Model):
+    """Multiple uploaded images or videos linked to Testimonials, Portfolio, or Home Showcase."""
+
+    SECTION_CHOICES = [
+        ("testimonial", "Testimonial"),
+        ("portfolio", "Portfolio"),
+        ("showcase", "Home Showcase"),
+    ]
+    MEDIA_TYPES = [
+        ("image", "Image"),
+        ("video", "Video"),
+    ]
+
+    section = models.CharField(max_length=20, choices=SECTION_CHOICES)
+    object_id = models.PositiveIntegerField()
+    media_type = models.CharField(max_length=10, choices=MEDIA_TYPES, default="image")
+    file = models.FileField(upload_to="uploads/%Y/%m/")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"{self.section} #{self.object_id} ({self.media_type})"

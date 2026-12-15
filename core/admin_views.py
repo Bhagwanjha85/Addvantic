@@ -9,11 +9,19 @@ from .models import (
     AboutContent,
     ContactInquiry,
     HomeSolutionShowcase,
+    MediaAsset,
     PortfolioProject,
     ProjectStage,
     ServiceItem,
     Testimonial,
 )
+
+
+def _save_multiple_media(request, section, object_id):
+    for f in request.FILES.getlist("media_files"):
+        ctype = (getattr(f, "content_type", "") or "").lower()
+        mtype = "video" if ctype.startswith("video/") or f.name.lower().endswith((".mp4", ".webm", ".mov")) else "image"
+        MediaAsset.objects.create(section=section, object_id=object_id, media_type=mtype, file=f)
 from .views import DEFAULT_PORTFOLIO_ITEMS
 
 
@@ -98,13 +106,22 @@ def admin_login(request):
             u.save()
 
     if request.method == "POST":
-        username = (request.POST.get("username") or "").strip()
+        identifier = (request.POST.get("username") or "").strip()
         password = request.POST.get("password") or ""
-        user = authenticate(request, username=username, password=password)
+
+        # Allow login with either Username OR Email
+        User = get_user_model()
+        login_username = identifier
+        if "@" in identifier:
+            matched = User.objects.filter(email__iexact=identifier, is_staff=True).first()
+            if matched:
+                login_username = matched.username
+
+        user = authenticate(request, username=login_username, password=password)
         if user is not None and user.is_staff:
             login(request, user)
             return redirect("viswik_admin")
-        messages.error(request, "Invalid username or password, or account lacks staff access.")
+        messages.error(request, "Invalid username/email or password, or account lacks staff access.")
 
     return render(request, "admin_panel/login.html")
 
@@ -126,7 +143,7 @@ def admin_dashboard(request):
         action = request.POST.get("action")
 
         if action == "add_testimonial":
-            Testimonial.objects.create(
+            obj = Testimonial.objects.create(
                 name=request.POST.get("name", "").strip(),
                 occupation=request.POST.get("occupation", "").strip(),
                 initials=(request.POST.get("initials", "VW").strip() or "VW")[:4].upper(),
@@ -136,11 +153,12 @@ def admin_dashboard(request):
                 video_file=request.FILES.get("video_file"),
                 is_active=True,
             )
+            _save_multiple_media(request, "testimonial", obj.pk)
             messages.success(request, "Testimonial added successfully.")
             return redirect("/admin/?tab=testimonials")
 
         if action == "add_portfolio":
-            PortfolioProject.objects.create(
+            obj = PortfolioProject.objects.create(
                 sequence_label=request.POST.get("sequence_label", "PROJECT").strip(),
                 title=request.POST.get("title", "").strip(),
                 summary=request.POST.get("summary", "").strip(),
@@ -151,16 +169,18 @@ def admin_dashboard(request):
                 image_file=request.FILES.get("image_file"),
                 video_file=request.FILES.get("video_file"),
             )
+            _save_multiple_media(request, "portfolio", obj.pk)
             messages.success(request, "Portfolio item added successfully.")
             return redirect("/admin/?tab=portfolio")
 
         if action == "add_showcase":
-            HomeSolutionShowcase.objects.create(
+            obj = HomeSolutionShowcase.objects.create(
                 title=request.POST.get("title", "").strip(),
                 description=request.POST.get("description", "").strip(),
                 highlight_points=request.POST.get("highlight_points", "").strip(),
                 image_file=request.FILES.get("image_file"),
             )
+            _save_multiple_media(request, "showcase", obj.pk)
             messages.success(request, "Home showcase item added successfully.")
             return redirect("/admin/?tab=showcase")
 
