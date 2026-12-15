@@ -1,3 +1,4 @@
+import base64
 import os
 from django.contrib import messages
 from django.contrib.auth import authenticate, get_user_model, login, logout
@@ -21,7 +22,13 @@ def _save_multiple_media(request, section, object_id):
     for f in request.FILES.getlist("media_files"):
         ctype = (getattr(f, "content_type", "") or "").lower()
         mtype = "video" if ctype.startswith("video/") or f.name.lower().endswith((".mp4", ".webm", ".mov")) else "image"
-        MediaAsset.objects.create(section=section, object_id=object_id, media_type=mtype, file=f)
+        data_uri = ""
+        if mtype == "image" and f.size <= 5 * 1024 * 1024:
+            mime = ctype if ctype.startswith("image/") else "image/png"
+            encoded = base64.b64encode(f.read()).decode("ascii")
+            data_uri = f"data:{mime};base64,{encoded}"
+            f.seek(0)
+        MediaAsset.objects.create(section=section, object_id=object_id, media_type=mtype, file=f, external_url=data_uri)
 
     for raw_url in (request.POST.get("media_urls") or "").splitlines():
         url = raw_url.strip()
