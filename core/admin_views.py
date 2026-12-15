@@ -22,6 +22,12 @@ def _save_multiple_media(request, section, object_id):
         ctype = (getattr(f, "content_type", "") or "").lower()
         mtype = "video" if ctype.startswith("video/") or f.name.lower().endswith((".mp4", ".webm", ".mov")) else "image"
         MediaAsset.objects.create(section=section, object_id=object_id, media_type=mtype, file=f)
+
+    for raw_url in (request.POST.get("media_urls") or "").splitlines():
+        url = raw_url.strip()
+        if url:
+            mtype = "video" if url.lower().endswith((".mp4", ".webm", ".mov")) else "image"
+            MediaAsset.objects.create(section=section, object_id=object_id, media_type=mtype, external_url=url)
 from .views import DEFAULT_PORTFOLIO_ITEMS
 
 

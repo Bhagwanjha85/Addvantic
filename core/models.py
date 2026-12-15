@@ -34,7 +34,7 @@ class PortfolioProject(models.Model):
                 return [{"media_type": "video", "url": self.video_file.url}]
             if self.image_file:
                 return [{"media_type": "image", "url": self.image_file.url}]
-        return [{"media_type": m.media_type, "url": m.file.url} for m in items]
+        return [{"media_type": m.media_type, "url": m.external_url or m.file.url} for m in items]
 
     def __str__(self):
         return f"{self.sequence_label} - {self.title}"
@@ -144,7 +144,7 @@ class Testimonial(models.Model):
                 return [{"media_type": "video", "url": self.video_file.url}]
             if self.image_file:
                 return [{"media_type": "image", "url": self.image_file.url}]
-        return [{"media_type": m.media_type, "url": m.file.url} for m in items]
+        return [{"media_type": m.media_type, "url": m.external_url or m.file.url} for m in items]
 
     def __str__(self):
         return f"{self.name} ({self.occupation})"
@@ -179,7 +179,7 @@ class HomeSolutionShowcase(models.Model):
         items = list(MediaAsset.objects.filter(section="showcase", object_id=self.pk))
         if not items and self.image_file:
             return [{"media_type": "image", "url": self.image_file.url}]
-        return [{"media_type": m.media_type, "url": m.file.url} for m in items]
+        return [{"media_type": m.media_type, "url": m.external_url or m.file.url} for m in items]
 
     def __str__(self):
         return self.title
@@ -252,7 +252,8 @@ class MediaAsset(models.Model):
     section = models.CharField(max_length=20, choices=SECTION_CHOICES)
     object_id = models.PositiveIntegerField()
     media_type = models.CharField(max_length=10, choices=MEDIA_TYPES, default="image")
-    file = models.FileField(upload_to="uploads/%Y/%m/")
+    file = models.FileField(upload_to="uploads/%Y/%m/", blank=True, null=True)
+    external_url = models.CharField(max_length=500, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
