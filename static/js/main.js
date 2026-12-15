@@ -31,6 +31,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -62,6 +99,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
         btn.classList.add("active");
 
@@ -89,6 +163,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
         // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -107,6 +218,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
       // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -125,6 +273,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -158,6 +343,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     }, 15000);
   }
@@ -184,6 +406,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     serverAlerts = [serverAlerts[serverAlerts.length - 1]];
   }
@@ -211,6 +470,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     box.textContent = msg;
     box.style.display = "block";
@@ -256,6 +552,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -297,6 +630,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -367,6 +737,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -391,6 +798,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -421,6 +865,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -451,6 +932,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -494,6 +1012,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -517,6 +1072,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -535,6 +1127,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
 
   if (chatForm && chatInput) {
@@ -560,6 +1189,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -597,6 +1263,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -618,6 +1321,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     chatPhotoInput.addEventListener("change", function () { handleFileSelected(chatPhotoInput, "Photo");   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -636,6 +1376,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -657,6 +1434,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     chatVideoInput.addEventListener("change", function () { handleFileSelected(chatVideoInput, "Video");   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -675,6 +1489,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -698,6 +1549,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     chatDocInput.addEventListener("change", function () {
       handleFileSelected(chatDocInput, "File");
@@ -718,6 +1606,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -786,6 +1711,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   }
 
@@ -850,6 +1812,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
         // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -868,6 +1867,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     }
 
@@ -900,6 +1936,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     if (prevBtn) prevBtn.addEventListener("click", function () { stopAuto(); slidePrev(); startAuto();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -918,6 +1991,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
     viewport.addEventListener("mouseenter", stopAuto);
     viewport.addEventListener("mouseleave", startAuto);
@@ -940,6 +2050,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
@@ -958,4 +2105,41 @@ document.addEventListener("DOMContentLoaded", function () {
     if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
+
+  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
+  function alignZigzagWave() {
+    var wrap = document.querySelector(".zigzag-wrap");
+    var svg = document.querySelector(".zigzag-wave");
+    if (!wrap || !svg) return;
+    var circles = wrap.querySelectorAll(".zz-circle");
+    var path = svg.querySelector("path");
+    if (circles.length < 2 || !path) return;
+
+    var wrapRect = wrap.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
+    svg.style.height = wrapRect.height + "px";
+    svg.style.top = "0";
+    svg.style.transform = "none";
+
+    var pts = [];
+    circles.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      pts.push({
+        x: r.left - wrapRect.left + r.width / 2,
+        y: r.top - wrapRect.top + r.height / 2
+      });
+    });
+
+    var d = "M " + pts[0].x + " " + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p1 = pts[i];
+      var p2 = pts[i + 1];
+      var cx = (p1.x + p2.x) / 2;
+      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+    }
+    path.setAttribute("d", d);
+  }
+
+  alignZigzagWave();
+  window.addEventListener("resize", alignZigzagWave);
 });
