@@ -1385,6 +1385,93 @@ textarea.form-control {
 
 .media-arrow-prev { left: 8px; }
 .media-arrow-next { right: 8px; }
+
+/* Full-Zoom Image & Description Lightbox */
+.zoom-toggle-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(11, 23, 48, 0.85);
+  color: #FFFFFF;
+  border: 1px solid #38BDF8;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 6;
+}
+
+.zoom-toggle-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 23, 48, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 500;
+}
+
+.media-lightbox[hidden] {
+  display: none;
+}
+
+.media-lightbox-card {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  max-height: 92vh;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.media-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: #FFFFFF;
+  border: 1px solid var(--accent);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.media-lightbox-img-wrap {
+  background: #0B1730;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 62vh;
+  overflow: auto;
+}
+
+.media-lightbox-img {
+  max-width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+}
+
+.media-lightbox-body {
+  padding: 18px 22px;
+}
+
+.media-lightbox-body .card-text {
+  white-space: pre-line;
+}
   border-color: var(--primary);
   color: var(--primary);
 }

@@ -39,7 +39,8 @@
                   {% if m.media_type == 'video' %}
                     <video class="project-thumb" autoplay muted loop playsinline controls><source src="{{ m.url }}" type="video/mp4"></video>
                   {% else %}
-                    <img src="{{ m.url }}" alt="{{ item.title }}" class="project-thumb">
+                    <img src="{{ m.url }}" alt="{{ item.title }}" class="project-thumb js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}" style="cursor: zoom-in;">
+                    <button type="button" class="zoom-toggle-btn js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}">View Full</button>
                   {% endif %}
                 </div>
               {% endfor %}

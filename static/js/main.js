@@ -566,4 +566,44 @@ document.addEventListener("DOMContentLoaded", function () {
     applyQrTheme();
     setInterval(applyQrTheme, 10000);
   }
+
+  // 10. Full-Zoom Image & Description Lightbox Toggle
+  var lightbox = document.getElementById("mediaLightbox");
+  var lbImg = document.getElementById("lightboxImg");
+  var lbTitle = document.getElementById("lightboxTitle");
+  var lbDesc = document.getElementById("lightboxDesc");
+  var lbClose = document.getElementById("lightboxClose");
+  var lbDescToggle = document.getElementById("lightboxDescToggle");
+
+  function closeLightbox() {
+    if (lightbox) lightbox.hidden = true;
+    if (lbImg) lbImg.src = "";
+  }
+
+  if (lightbox && lbImg) {
+    document.querySelectorAll(".js-zoom-trigger").forEach(function (el) {
+      el.addEventListener("click", function () {
+        lbImg.src = el.getAttribute("data-full-src") || el.getAttribute("src") || "";
+        if (lbTitle) lbTitle.textContent = el.getAttribute("data-title") || "";
+        if (lbDesc) {
+          lbDesc.textContent = el.getAttribute("data-desc") || "";
+          lbDesc.hidden = false;
+        }
+        lightbox.hidden = false;
+      });
+    });
+
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbDescToggle && lbDesc) {
+      lbDescToggle.addEventListener("click", function () {
+        lbDesc.hidden = !lbDesc.hidden;
+      });
+    }
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+  }
 });
