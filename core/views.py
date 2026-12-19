@@ -10,6 +10,7 @@ from .chatbot_kb import get_chatbot_reply
 from .forms import ContactInquiryForm, QuickHomeInquiryForm
 from .models import (
     AboutContent,
+    ContactInquiry,
     HomeSolutionShowcase,
     OngoingProject,
     PortfolioProject,
@@ -333,3 +334,33 @@ def chatbot_api(request):
     except (ValueError, UnicodeDecodeError):
         question = ""
     return JsonResponse({"reply": get_chatbot_reply(question)})
+
+
+@require_POST
+def enquiry_api(request):
+    """Save a backup copy of FormSubmit enquiries into Django / Neon DB."""
+    if _is_rate_limited(request, key="enquiry_api_times", max_requests=10, window_seconds=60):
+        return JsonResponse({"ok": False, "error": "Too many requests."}, status=429)
+
+    name = (request.POST.get("name") or "").strip()[:120]
+    email = (request.POST.get("email") or "").strip()[:180]
+    mobile = (request.POST.get("mobile") or "").strip()[:40]
+    requirement = (request.POST.get("requirement") or "").strip()[:80]
+    message_text = (request.POST.get("message") or "").strip()[:2000]
+
+    if not name or not email or not mobile or not requirement:
+        return JsonResponse({"ok": False, "error": "Missing required fields."}, status=400)
+
+    try:
+        ContactInquiry.objects.create(
+            full_name=name,
+            email=email,
+            phone=mobile,
+            client_type="Business / Organization",
+            solution_type=requirement,
+            field_sector="Other",
+            project_details=message_text or "(No additional message)",
+        )
+        return JsonResponse({"ok": True})
+    except (OperationalError, ProgrammingError):
+        return JsonResponse({"ok": False, "error": "Database unavailable."}, status=503)

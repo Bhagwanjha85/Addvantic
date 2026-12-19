@@ -82,116 +82,144 @@ document.addEventListener("DOMContentLoaded", function () {
     scheduleAlertDismiss([box], 15000);
   }
 
-  // 4. FormSubmit Enquiry Form (Contact Page) — 150-Word Limit + Flat Green Alert (8s)
-  var enquiryForm = document.getElementById("projectInquiryForm");
-  var enquiryAlert = document.getElementById("enquiryAlert");
-  var enqMessage = document.getElementById("enqMessage");
-  var wordCountDisplay = document.getElementById("wordCountDisplay");
-  var enquirySubmitBtn = document.getElementById("enquirySubmitBtn");
+  // 4. FormSubmit Enquiry Forms (Home Hero + Contact Page) — Fast FormData + DB Backup + Flat Green Alert (8s)
   var MAX_WORDS = 150;
-  var enquiryTimer = null;
 
   function getWords(text) {
     var trimmed = (text || "").trim();
     return trimmed ? trimmed.split(/\s+/) : [];
   }
 
-  function showEnquiryBanner(msg, isError) {
-    if (!enquiryAlert) return;
-    if (enquiryTimer) clearTimeout(enquiryTimer);
-    enquiryAlert.textContent = msg;
-    enquiryAlert.classList.toggle("is-error", !!isError);
-    enquiryAlert.hidden = false;
-    enquiryAlert.style.display = "block";
-    // Show simple flat green/red message for 8 seconds (within 5–10s)
-    enquiryTimer = setTimeout(function () {
-      enquiryAlert.hidden = true;
-      enquiryAlert.style.display = "none";
-    }, 8000);
-  }
+  document.querySelectorAll(".js-enquiry-form").forEach(function (form) {
+    var cardScope = form.closest("aside, .card, .enquiry-card") || form.parentElement;
+    var alertBox = cardScope ? cardScope.querySelector(".js-enquiry-alert") : null;
+    var msgEl = form.querySelector(".js-enquiry-message");
+    var counterEl = form.querySelector(".js-word-counter");
+    var submitBtn = form.querySelector(".js-enquiry-submit");
+    var bannerTimer = null;
 
-  if (enqMessage && wordCountDisplay) {
-    enqMessage.addEventListener("input", function () {
-      var words = getWords(enqMessage.value);
-      if (words.length > MAX_WORDS) {
-        enqMessage.value = words.slice(0, MAX_WORDS).join(" ");
-        words = getWords(enqMessage.value);
-      }
-      wordCountDisplay.textContent = words.length + " / " + MAX_WORDS + " words";
-      wordCountDisplay.classList.toggle("limit-hit", words.length >= MAX_WORDS);
-    });
-  }
+    function showBanner(msg, isError) {
+      if (!alertBox) return;
+      if (bannerTimer) clearTimeout(bannerTimer);
+      alertBox.textContent = msg;
+      alertBox.classList.toggle("is-error", !!isError);
+      alertBox.hidden = false;
+      alertBox.style.display = "block";
+      bannerTimer = setTimeout(function () {
+        alertBox.hidden = true;
+        alertBox.style.display = "none";
+      }, 8000);
+    }
 
-  if (enquiryForm) {
-    enquiryForm.addEventListener("submit", function (event) {
+    if (msgEl && counterEl) {
+      msgEl.addEventListener("input", function () {
+        var words = getWords(msgEl.value);
+        if (words.length > MAX_WORDS) {
+          msgEl.value = words.slice(0, MAX_WORDS).join(" ");
+          words = getWords(msgEl.value);
+        }
+        counterEl.textContent = words.length + " / " + MAX_WORDS + " words";
+        counterEl.classList.toggle("limit-hit", words.length >= MAX_WORDS);
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      var nameVal = (document.getElementById("enqName").value || "").trim();
-      var emailVal = (document.getElementById("enqEmail").value || "").trim();
-      var mobileVal = (document.getElementById("enqMobile").value || "").trim();
-      var reqVal = (document.getElementById("enqRequirement").value || "").trim();
-      var msgVal = enqMessage ? enqMessage.value.trim() : "";
+      var nameEl = form.querySelector("input[name='name']");
+      var emailEl = form.querySelector("input[name='email']");
+      var mobileEl = form.querySelector("input[name='mobile']");
+      var reqEl = form.querySelector("select[name='requirement']");
+
+      var nameVal = nameEl ? nameEl.value.trim() : "";
+      var emailVal = emailEl ? emailEl.value.trim() : "";
+      var mobileVal = mobileEl ? mobileEl.value.trim() : "";
+      var reqVal = reqEl ? reqEl.value.trim() : "";
+      var msgVal = msgEl ? msgEl.value.trim() : "";
 
       if (!nameVal || !emailVal || !mobileVal || !reqVal) {
-        showEnquiryBanner("Please fill in your Name, Email, Mobile Number, and Requirements.", true);
+        showBanner("Please fill in your Name, Email, Mobile Number, and Requirements.", true);
         return;
       }
 
       if (getWords(msgVal).length > MAX_WORDS) {
-        showEnquiryBanner("Your message cannot exceed 150 words.", true);
+        showBanner("Your message cannot exceed 150 words.", true);
         return;
       }
 
-      if (enquirySubmitBtn) {
-        enquirySubmitBtn.disabled = true;
-        enquirySubmitBtn.textContent = "Sending...";
+      var originalText = submitBtn ? submitBtn.textContent : "Submit Enquiry";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
       }
 
-      fetch("https://formsubmit.co/ajax/viswiksoftware@gmail.com", {
+      var csrfInput = form.querySelector("input[name='csrfmiddlewaretoken']");
+      var csrfToken = csrfInput ? csrfInput.value : "";
+
+      // Prepare FormData (avoids slow JSON CORS preflight with FormSubmit)
+      var fsData = new FormData();
+      fsData.append("name", nameVal);
+      fsData.append("email", emailVal);
+      fsData.append("mobile", mobileVal);
+      fsData.append("requirement", reqVal);
+      fsData.append("message", msgVal || "(No additional message)");
+      fsData.append("_subject", "New Project Enquiry — Viswik Website");
+      fsData.append("_template", "table");
+      fsData.append("_captcha", "false");
+
+      // Also save backup copy in Django / Neon DB
+      var dbData = new FormData();
+      dbData.append("name", nameVal);
+      dbData.append("email", emailVal);
+      dbData.append("mobile", mobileVal);
+      dbData.append("requirement", reqVal);
+      dbData.append("message", msgVal || "(No additional message)");
+
+      var saveDb = fetch("/api/enquiry/", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          name: nameVal,
-          email: emailVal,
-          mobile: mobileVal,
-          requirement: reqVal,
-          message: msgVal || "(No additional message)",
-          _subject: "New Project Enquiry — Viswik Website",
-          _template: "table"
-        })
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("Submit failed");
-          return res.json();
-        })
-        .then(function () {
-          enquiryForm.reset();
-          if (wordCountDisplay) {
-            wordCountDisplay.textContent = "0 / " + MAX_WORDS + " words";
-            wordCountDisplay.classList.remove("limit-hit");
+        headers: { "X-CSRFToken": csrfToken },
+        body: dbData
+      }).catch(function () { return null; });
+
+      var sendEmail = fetch("https://formsubmit.co/ajax/viswiksoftware@gmail.com", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: fsData
+      }).then(function (res) {
+        return res.json().catch(function () { return { success: res.ok ? "true" : "false" }; });
+      }).catch(function () { return { success: "false" }; });
+
+      Promise.all([saveDb, sendEmail])
+        .then(function (results) {
+          var dbOk = results[0] && results[0].ok;
+          var mailData = results[1] || {};
+          var mailOk = mailData.success === true || mailData.success === "true";
+
+          if (mailOk || dbOk) {
+            form.reset();
+            if (counterEl) {
+              counterEl.textContent = "0 / " + MAX_WORDS + " words";
+              counterEl.classList.remove("limit-hit");
+            }
+            showBanner(
+              "Thank you, " + nameVal + "! Your enquiry has been submitted successfully. We will contact you shortly.",
+              false
+            );
+          } else {
+            showBanner(
+              "Could not submit right now. Please try again or email viswiksoftware@gmail.com.",
+              true
+            );
           }
-          showEnquiryBanner(
-            "Thank you, " + nameVal + "! Your enquiry has been sent successfully. We will contact you shortly.",
-            false
-          );
-        })
-        .catch(function () {
-          showEnquiryBanner(
-            "Could not send right now. Please try again or email viswiksoftware@gmail.com directly.",
-            true
-          );
         })
         .finally(function () {
-          if (enquirySubmitBtn) {
-            enquirySubmitBtn.disabled = false;
-            enquirySubmitBtn.textContent = "Submit Enquiry";
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
           }
         });
     });
-  }
+  });
 
   // 5. Client-side Guard for Home Hero Quick Form
   var homeQuickForm = document.getElementById("homeQuickForm");

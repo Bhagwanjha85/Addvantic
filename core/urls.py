@@ -12,6 +12,7 @@ urlpatterns = [
     path("process/", views.process, name="process"),
     path("contact/", views.contact, name="contact"),
     path("api/chatbot/", views.chatbot_api, name="chatbot_api"),
+    path("api/enquiry/", views.enquiry_api, name="enquiry_api"),
     # Custom Viswik Admin Panel
     path("admin/", admin_views.admin_dashboard, name="viswik_admin"),
     path("admin/login/", admin_views.admin_login, name="viswik_admin_login"),

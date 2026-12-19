@@ -33,39 +33,44 @@
         <strong>Starting INR 2,000 + Hosting</strong>
       </div>
 
-      {% if messages %}
-        {% for message in messages %}
-          <div class="alert-box {% if 'error' in message.tags %}alert-error{% endif %}" role="status">
-            {{ message }}
-          </div>
-        {% endfor %}
-      {% endif %}
+      <div class="enquiry-flat-alert js-enquiry-alert" role="status" aria-live="polite" hidden></div>
 
-      <form id="homeQuickForm" method="post" action="{% url 'home' %}" novalidate>
+      <form class="js-enquiry-form" action="https://formsubmit.co/viswiksoftware@gmail.com" method="POST" novalidate>
         {% csrf_token %}
+        <input type="hidden" name="_subject" value="New Project Enquiry — Viswik Home Page">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
         <div class="hero-form-group">
-          {{ quick_form.full_name }}
-          {{ quick_form.full_name.errors }}
+          <input type="text" name="name" class="hero-form-input" placeholder="Full Name *" required>
         </div>
         <div class="hero-form-group">
-          {{ quick_form.email }}
-          {{ quick_form.email.errors }}
+          <input type="email" name="email" class="hero-form-input" placeholder="Email Address *" required>
         </div>
         <div class="hero-form-group">
-          {{ quick_form.phone }}
-          {{ quick_form.phone.errors }}
+          <input type="tel" name="mobile" class="hero-form-input" placeholder="Mobile Number *" required>
         </div>
         <div class="hero-form-group">
-          {{ quick_form.solution_type }}
-          {{ quick_form.solution_type.errors }}
+          <select name="requirement" class="hero-form-input" required>
+            <option value="" disabled selected>Select your requirement *</option>
+            <option value="Website Development">Website Development</option>
+            <option value="App Development">App Development</option>
+            <option value="Web Designing">Web Designing</option>
+            <option value="SEO">SEO</option>
+            <option value="Hardware/Robotics/IOT System">Hardware/Robotics/IOT System</option>
+            <option value="Both hardware and software combined">Both hardware and software combined</option>
+          </select>
+        </div>
+        <div class="hero-form-group">
+          <textarea name="message" class="hero-form-input js-enquiry-message" rows="3" placeholder="Your Message (Max 150 words)..."></textarea>
+          <div class="js-word-counter" style="font-size: 0.74rem; color: #CBD5E1; text-align: right; margin-top: 3px;">0 / 150 words</div>
         </div>
 
-        <button type="submit" class="hero-submit-btn">REGISTER REQUEST NOW</button>
-        <div id="homeClientValidation" class="form-status" role="alert"></div>
+        <button type="submit" class="hero-submit-btn js-enquiry-submit">Submit Enquiry</button>
       </form>
 
       <div class="hero-card-phone">
-        &#9742; +91 90000 00000 &bull; contact@viswik.in (Contact Anytime)
+        &#9742; +91 90000 00000 &bull; viswiksoftware@gmail.com (Contact Anytime)
       </div>
     </aside>
   </div>

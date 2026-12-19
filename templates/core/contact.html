@@ -29,9 +29,10 @@
         {% endfor %}
       {% endif %}
 
-      <div id="enquiryAlert" class="enquiry-flat-alert" role="status" aria-live="polite" hidden></div>
+      <div id="enquiryAlert" class="enquiry-flat-alert js-enquiry-alert" role="status" aria-live="polite" hidden></div>
 
-      <form id="projectInquiryForm" action="https://formsubmit.co/viswiksoftware@gmail.com" method="POST" novalidate>
+      <form id="projectInquiryForm" class="js-enquiry-form" action="https://formsubmit.co/viswiksoftware@gmail.com" method="POST" novalidate>
+        {% csrf_token %}
         <input type="hidden" name="_subject" value="New Project Enquiry — Viswik Website">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -71,12 +72,12 @@
         <div class="form-group">
           <div class="label-with-counter">
             <label class="form-label" for="enqMessage">Your Message (Max 150 words)</label>
-            <span id="wordCountDisplay" class="word-counter">0 / 150 words</span>
+            <span id="wordCountDisplay" class="word-counter js-word-counter">0 / 150 words</span>
           </div>
-          <textarea id="enqMessage" name="message" class="form-control" rows="6" placeholder="Briefly describe your idea, goals, or timeline (maximum 150 words)..."></textarea>
+          <textarea id="enqMessage" name="message" class="form-control js-enquiry-message" rows="6" placeholder="Briefly describe your idea, goals, or timeline (maximum 150 words)..."></textarea>
         </div>
 
-        <button id="enquirySubmitBtn" type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
+        <button id="enquirySubmitBtn" type="submit" class="btn btn-primary js-enquiry-submit" style="width: 100%;">Submit Enquiry</button>
       </form>
     </div>
 
