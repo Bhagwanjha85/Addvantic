@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Contact Us | Viswik — Contact Anytime{% endblock %}
 
@@ -8,16 +9,17 @@
     <div class="breadcrumb">Home / Contact Us</div>
     <h1 class="page-banner-title">Contact Us</h1>
     <p class="page-banner-desc">
-      Share what you want to build in simple words. Inquiries are saved directly to our Django database for review.
+      Share your project requirement below. Your enquiry is delivered directly to <strong>viswiksoftware@gmail.com</strong> so our team can respond quickly.
     </p>
   </div>
 </section>
 
 <section class="section section-white">
   <div class="container grid-2">
-    <!-- Django ModelForm -->
-    <div class="card">
-      <h2 class="card-title mb-16"><span class="hl-accent">Tell Us About Your Requirement</span></h2>
+    <!-- FormSubmit Enquiry Form -->
+    <div class="card enquiry-card">
+      <h2 class="card-title mb-16"><span class="hl-accent">Send Your Enquiry</span></h2>
+      <p class="card-text mb-16">Fields marked with * are required. Write your message in up to 150 words.</p>
 
       {% if messages %}
         {% for message in messages %}
@@ -27,63 +29,75 @@
         {% endfor %}
       {% endif %}
 
-      <form id="projectInquiryForm" method="post" action="{% url 'contact' %}" novalidate>
-        {% csrf_token %}
+      <div id="enquiryAlert" class="enquiry-flat-alert" role="status" aria-live="polite" hidden></div>
 
-        <div class="form-group">
-          <label class="form-label" for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
-          {{ form.full_name }}
-          {{ form.full_name.errors }}
+      <form id="projectInquiryForm" action="https://formsubmit.co/viswiksoftware@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New Project Enquiry — Viswik Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="enqName">Full Name *</label>
+            <input type="text" id="enqName" name="name" class="form-control" placeholder="Your Full Name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="enqEmail">Email Address *</label>
+            <input type="email" id="enqEmail" name="email" class="form-control" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="enqMobile">Mobile Number *</label>
+            <input type="tel" id="enqMobile" name="mobile" class="form-control" placeholder="+91 00000 00000" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="enqRequirement">Requirements *</label>
+            <select id="enqRequirement" name="requirement" class="form-control" required>
+              <option value="" disabled selected>Select your requirement</option>
+              <option value="Website Development">Website Development</option>
+              <option value="App Development">App Development</option>
+              <option value="Web Designing">Web Designing</option>
+              <option value="SEO">SEO</option>
+              <option value="Hardware/Robotics/IOT System">Hardware/Robotics/IOT System</option>
+              <option value="Both hardware and software combined">Both hardware and software combined</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
-          {{ form.email }}
-          {{ form.email.errors }}
+          <div class="label-with-counter">
+            <label class="form-label" for="enqMessage">Your Message (Max 150 words)</label>
+            <span id="wordCountDisplay" class="word-counter">0 / 150 words</span>
+          </div>
+          <textarea id="enqMessage" name="message" class="form-control" rows="6" placeholder="Briefly describe your idea, goals, or timeline (maximum 150 words)..."></textarea>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
-          {{ form.phone }}
-          {{ form.phone.errors }}
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="{{ form.client_type.id_for_label }}">{{ form.client_type.label }}</label>
-          {{ form.client_type }}
-          {{ form.client_type.errors }}
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="{{ form.solution_type.id_for_label }}">{{ form.solution_type.label }}</label>
-          {{ form.solution_type }}
-          {{ form.solution_type.errors }}
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="{{ form.field_sector.id_for_label }}">{{ form.field_sector.label }}</label>
-          {{ form.field_sector }}
-          {{ form.field_sector.errors }}
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="{{ form.project_details.id_for_label }}">{{ form.project_details.label }}</label>
-          {{ form.project_details }}
-          {{ form.project_details.errors }}
-        </div>
-
-        <button type="submit" class="btn btn-primary">Submit Requirement</button>
-        <div id="clientValidationMsg" class="form-status" role="alert"></div>
+        <button id="enquirySubmitBtn" type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
       </form>
     </div>
 
-    <!-- Direct Contact & Sequence Info -->
+    <!-- Direct Contact, Process & Scan-to-Enquire QR Code -->
     <div>
+      <div class="card-soft mb-24 qr-card-wrap">
+        <h2 class="card-title"><span class="hl-sub">Scan to Enquire on Mobile</span></h2>
+        <p class="card-text">Open your phone camera and scan this QR code to jump straight to our enquiry form.</p>
+        <div class="qr-box-shell js-dynamic-qr" data-size="200">
+          <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;ecc=H&amp;color=0B1730&amp;bgcolor=FFFFFF&amp;data=https%3A%2F%2Fviswik.onrender.com%2Fcontact%2F" alt="Scan QR Code to open Viswik Enquiry Form" width="200" height="200">
+          <div class="qr-center-logo">
+            <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Logo" width="40" height="40">
+          </div>
+        </div>
+        <div class="qr-caption">Theme updates every 10 seconds &bull; <strong>viswik.onrender.com/contact/</strong></div>
+      </div>
+
       <div class="card-soft mb-24">
         <h2 class="card-title"><span class="hl-sub">Reach Us Directly</span></h2>
-        <p class="card-text">Prefer direct communication? Use the details below anytime.</p>
         <ul class="clean-list">
-          <li><strong>Email:</strong> contact@viswik.in</li>
+          <li><strong>Email:</strong> viswiksoftware@gmail.com</li>
           <li><strong>Phone / Desk:</strong> +91 90000 00000 (Contact Anytime)</li>
           <li><strong>Availability:</strong> Open for inquiries anytime &mdash; 24/7 online support</li>
           <li><strong>Service Mode:</strong> Online consultations worldwide &amp; hardware dispatch/setup</li>
@@ -93,7 +107,7 @@
       <div class="card">
         <h2 class="card-title"><span class="hl-sub">After You Send Your Message</span></h2>
         <ul class="clean-list">
-          <li>We review your requirement and field within 24 hours.</li>
+          <li>We review your requirement within 24 hours.</li>
           <li>We arrange a quick call or chat to clarify scope.</li>
           <li>We share a clear plan, cost estimate, and delivery date.</li>
           <li>Work begins immediately once you approve.</li>

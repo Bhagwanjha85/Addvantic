@@ -1,4 +1,4 @@
-/* Minimal, purposeful JavaScript for Viswik (no flashy animations) */
+/* Minimal, clean JavaScript for Viswik */
 
 document.addEventListener("DOMContentLoaded", function () {
   // 1. Mobile Navigation Toggle (3-Dash Hamburger <-> Cross Icon)
@@ -14,61 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
       navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       if (hamIcon) hamIcon.hidden = isOpen;
       if (closeIcon) closeIcon.hidden = !isOpen;
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   // 2. Portfolio Category Filter
@@ -82,61 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         filterButtons.forEach(function (b) {
           b.classList.remove("active");
-          // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
+        });
         btn.classList.add("active");
 
         portfolioItems.forEach(function (item) {
@@ -146,177 +38,15 @@ document.addEventListener("DOMContentLoaded", function () {
           } else {
             item.classList.add("hidden");
           }
-          // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
+        });
       });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   // 3. Alert & Status Auto-Hide after 15 seconds (latest message only)
   var activeAlertTimer = null;
 
-  function scheduleAlertDismiss(elements) {
+  function scheduleAlertDismiss(elements, durationMs) {
     if (activeAlertTimer) {
       clearTimeout(activeAlertTimer);
     }
@@ -324,272 +54,143 @@ document.addEventListener("DOMContentLoaded", function () {
       elements.forEach(function (el) {
         if (el) {
           el.style.display = "none";
+          el.hidden = true;
           el.classList.remove("visible");
         }
-        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
       });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-    }, 15000);
+    }, durationMs || 15000);
   }
 
   var serverAlerts = Array.prototype.slice.call(document.querySelectorAll(".alert-box"));
   if (serverAlerts.length > 1) {
-    // Keep only the latest server alert visible
     serverAlerts.slice(0, -1).forEach(function (oldEl) {
       oldEl.style.display = "none";
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
     serverAlerts = [serverAlerts[serverAlerts.length - 1]];
   }
   if (serverAlerts.length > 0) {
-    scheduleAlertDismiss(serverAlerts);
+    scheduleAlertDismiss(serverAlerts, 15000);
   }
 
   function showClientError(box, msg) {
     serverAlerts.forEach(function (el) {
       el.style.display = "none";
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
     box.textContent = msg;
     box.style.display = "block";
     box.classList.add("visible");
-    scheduleAlertDismiss([box]);
+    scheduleAlertDismiss([box], 15000);
   }
 
-  // 4. Client-side Guard before Django POST (Contact page)
-  var contactForm = document.getElementById("projectInquiryForm");
-  var clientErrorBox = document.getElementById("clientValidationMsg");
+  // 4. FormSubmit Enquiry Form (Contact Page) — 150-Word Limit + Flat Green Alert (8s)
+  var enquiryForm = document.getElementById("projectInquiryForm");
+  var enquiryAlert = document.getElementById("enquiryAlert");
+  var enqMessage = document.getElementById("enqMessage");
+  var wordCountDisplay = document.getElementById("wordCountDisplay");
+  var enquirySubmitBtn = document.getElementById("enquirySubmitBtn");
+  var MAX_WORDS = 150;
+  var enquiryTimer = null;
 
-  if (contactForm && clientErrorBox) {
-    contactForm.addEventListener("submit", function (event) {
-      var fullName = document.getElementById("fullName");
-      var email = document.getElementById("email");
-      var details = document.getElementById("projectDetails");
+  function getWords(text) {
+    var trimmed = (text || "").trim();
+    return trimmed ? trimmed.split(/\s+/) : [];
+  }
 
-      var nameVal = fullName ? fullName.value.trim() : "";
-      var emailVal = email ? email.value.trim() : "";
-      var detailsVal = details ? details.value.trim() : "";
+  function showEnquiryBanner(msg, isError) {
+    if (!enquiryAlert) return;
+    if (enquiryTimer) clearTimeout(enquiryTimer);
+    enquiryAlert.textContent = msg;
+    enquiryAlert.classList.toggle("is-error", !!isError);
+    enquiryAlert.hidden = false;
+    enquiryAlert.style.display = "block";
+    // Show simple flat green/red message for 8 seconds (within 5–10s)
+    enquiryTimer = setTimeout(function () {
+      enquiryAlert.hidden = true;
+      enquiryAlert.style.display = "none";
+    }, 8000);
+  }
 
-      if (!nameVal || !emailVal || !detailsVal) {
-        event.preventDefault();
-        showClientError(
-          clientErrorBox,
-          "Please fill in your name, email address, and project details before submitting."
-        );
+  if (enqMessage && wordCountDisplay) {
+    enqMessage.addEventListener("input", function () {
+      var words = getWords(enqMessage.value);
+      if (words.length > MAX_WORDS) {
+        enqMessage.value = words.slice(0, MAX_WORDS).join(" ");
+        words = getWords(enqMessage.value);
       }
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
+      wordCountDisplay.textContent = words.length + " / " + MAX_WORDS + " words";
+      wordCountDisplay.classList.toggle("limit-hit", words.length >= MAX_WORDS);
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
   }
 
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
+  if (enquiryForm) {
+    enquiryForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var nameVal = (document.getElementById("enqName").value || "").trim();
+      var emailVal = (document.getElementById("enqEmail").value || "").trim();
+      var mobileVal = (document.getElementById("enqMobile").value || "").trim();
+      var reqVal = (document.getElementById("enqRequirement").value || "").trim();
+      var msgVal = enqMessage ? enqMessage.value.trim() : "";
+
+      if (!nameVal || !emailVal || !mobileVal || !reqVal) {
+        showEnquiryBanner("Please fill in your Name, Email, Mobile Number, and Requirements.", true);
+        return;
+      }
+
+      if (getWords(msgVal).length > MAX_WORDS) {
+        showEnquiryBanner("Your message cannot exceed 150 words.", true);
+        return;
+      }
+
+      if (enquirySubmitBtn) {
+        enquirySubmitBtn.disabled = true;
+        enquirySubmitBtn.textContent = "Sending...";
+      }
+
+      fetch("https://formsubmit.co/ajax/viswiksoftware@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          mobile: mobileVal,
+          requirement: reqVal,
+          message: msgVal || "(No additional message)",
+          _subject: "New Project Enquiry — Viswik Website",
+          _template: "table"
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Submit failed");
+          return res.json();
+        })
+        .then(function () {
+          enquiryForm.reset();
+          if (wordCountDisplay) {
+            wordCountDisplay.textContent = "0 / " + MAX_WORDS + " words";
+            wordCountDisplay.classList.remove("limit-hit");
+          }
+          showEnquiryBanner(
+            "Thank you, " + nameVal + "! Your enquiry has been sent successfully. We will contact you shortly.",
+            false
+          );
+        })
+        .catch(function () {
+          showEnquiryBanner(
+            "Could not send right now. Please try again or email viswiksoftware@gmail.com directly.",
+            true
+          );
+        })
+        .finally(function () {
+          if (enquirySubmitBtn) {
+            enquirySubmitBtn.disabled = false;
+            enquirySubmitBtn.textContent = "Submit Enquiry";
+          }
+        });
+    });
   }
 
   // 5. Client-side Guard for Home Hero Quick Form
@@ -613,64 +214,10 @@ document.addEventListener("DOMContentLoaded", function () {
           "Please enter your Name, Email, and Mobile Number."
         );
       }
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
   }
 
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-  }
-
-  // 6. Viswik Chatbot Widget (FAQ/Contact Full-Area Dropdowns, Search, Mic, File Upload)
+  // 6. Viswik Chatbot Widget (FAQ/Contact Panels, ChatGPT Bar, Mic Wave, Photo/Video/File Upload)
   var launcher = document.getElementById("chatbotLauncher");
   var popup = document.getElementById("viswikChatbot");
   var closeBtn = document.getElementById("chatCloseBtn");
@@ -720,122 +267,14 @@ document.addEventListener("DOMContentLoaded", function () {
       var isHidden = popup.hidden;
       popup.hidden = !isHidden;
       launcher.setAttribute("aria-expanded", isHidden ? "true" : "false");
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   if (closeBtn && popup) {
     closeBtn.addEventListener("click", function () {
       popup.hidden = true;
       if (launcher) launcher.setAttribute("aria-expanded", "false");
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   if (faqBtn && faqPanel) {
@@ -848,61 +287,7 @@ document.addEventListener("DOMContentLoaded", function () {
         faqBtn.setAttribute("aria-expanded", "true");
         if (chatMessages) chatMessages.style.display = "none";
       }
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   if (contactBtn && contactPanel) {
@@ -915,61 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
         contactBtn.setAttribute("aria-expanded", "true");
         if (chatMessages) chatMessages.style.display = "none";
       }
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   function askViswikBot(question) {
@@ -991,180 +322,18 @@ document.addEventListener("DOMContentLoaded", function () {
     })
       .then(function (res) { return res.json(); })
       .then(function (data) {
-        appendChatMsg(data.reply || "Please contact contact@viswik.in for details.", "bot");
+        appendChatMsg(data.reply || "Please email viswiksoftware@gmail.com for details.", "bot");
       })
       .catch(function () {
-        appendChatMsg("Unable to reach assistant right now. Please email contact@viswik.in.", "bot");
-        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
+        appendChatMsg("Unable to reach assistant right now. Please email viswiksoftware@gmail.com.", "bot");
       });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   document.querySelectorAll(".chat-faq-q").forEach(function (btn) {
     btn.addEventListener("click", function () {
       askViswikBot(btn.getAttribute("data-q"));
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-    // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
 
   if (chatForm && chatInput) {
     chatForm.addEventListener("submit", function (e) {
@@ -1172,61 +341,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var val = chatInput.value;
       chatInput.value = "";
       askViswikBot(val);
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   function handleFileSelected(inputEl, label) {
@@ -1236,7 +351,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (chatFileBtn) chatFileBtn.setAttribute("aria-expanded", "false");
       closeTopPanels();
       appendChatMsg("Uploaded " + label + ": " + f.name + " (" + Math.ceil(f.size / 1024) + " KB)", "user");
-      appendChatMsg("Received " + f.name + ". Please share your name & email on the Contact page or here so our team can review it.", "bot");
+      appendChatMsg("Received " + f.name + ". Please share your name & email on the Contact page so our team can review it.", "bot");
       inputEl.value = "";
     }
   }
@@ -1246,404 +361,22 @@ document.addEventListener("DOMContentLoaded", function () {
       var willOpen = chatUploadMenu.hidden;
       chatUploadMenu.hidden = !willOpen;
       chatFileBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   if (uploadPhotoBtn && chatPhotoInput) {
-    uploadPhotoBtn.addEventListener("click", function () { chatPhotoInput.click();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-    chatPhotoInput.addEventListener("change", function () { handleFileSelected(chatPhotoInput, "Photo");   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
+    uploadPhotoBtn.addEventListener("click", function () { chatPhotoInput.click(); });
+    chatPhotoInput.addEventListener("change", function () { handleFileSelected(chatPhotoInput, "Photo"); });
   }
 
   if (uploadVideoBtn && chatVideoInput) {
-    uploadVideoBtn.addEventListener("click", function () { chatVideoInput.click();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-    chatVideoInput.addEventListener("change", function () { handleFileSelected(chatVideoInput, "Video");   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
+    uploadVideoBtn.addEventListener("click", function () { chatVideoInput.click(); });
+    chatVideoInput.addEventListener("change", function () { handleFileSelected(chatVideoInput, "Video"); });
   }
 
   if (uploadDocBtn && chatDocInput) {
-    uploadDocBtn.addEventListener("click", function () {
-      chatDocInput.click();
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-    chatDocInput.addEventListener("change", function () {
-      handleFileSelected(chatDocInput, "File");
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
+    uploadDocBtn.addEventListener("click", function () { chatDocInput.click(); });
+    chatDocInput.addEventListener("change", function () { handleFileSelected(chatDocInput, "File"); });
   }
 
   if (chatMicBtn && chatInput) {
@@ -1657,7 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
       chatMicBtn.setAttribute("aria-pressed", "false");
       if (micWaveBar) micWaveBar.hidden = true;
       if (activeRecognition) {
-        try { activeRecognition.stop(); } catch (e) {}
+        try { activeRecognition.stop(); } catch (err) {}
         activeRecognition = null;
       }
     }
@@ -1681,11 +414,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       activeRecognition = new SpeechRecognition();
       activeRecognition.lang = "en-IN";
+      activeRecognition.interimResults = true;
       activeRecognition.onresult = function (evt) {
-        var transcript = evt.results[0][0].transcript;
+        var transcript = "";
+        for (var i = 0; i < evt.results.length; i++) {
+          transcript += evt.results[i][0].transcript;
+        }
         chatInput.value = transcript;
-        stopMic();
-        askViswikBot(transcript);
       };
       activeRecognition.onend = function () {
         stopMic();
@@ -1694,61 +429,7 @@ document.addEventListener("DOMContentLoaded", function () {
         stopMic();
       };
       activeRecognition.start();
-      // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
     });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   }
 
   // 7. Infinite-Loop Testimonial Carousel (4 visible on desktop, auto + left/right arrows)
@@ -1795,116 +476,8 @@ document.addEventListener("DOMContentLoaded", function () {
           setTimeout(function () {
             isAnimating = false;
           }, 360);
-          // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
+        });
       });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-        // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
     }
 
     function startAuto() {
@@ -1919,175 +492,14 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    if (nextBtn) nextBtn.addEventListener("click", function () { stopAuto(); slideNext(); startAuto();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
-    if (prevBtn) prevBtn.addEventListener("click", function () { stopAuto(); slidePrev(); startAuto();   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
-  });
-
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
+    if (nextBtn) nextBtn.addEventListener("click", function () { stopAuto(); slideNext(); startAuto(); });
+    if (prevBtn) prevBtn.addEventListener("click", function () { stopAuto(); slidePrev(); startAuto(); });
     viewport.addEventListener("mouseenter", stopAuto);
     viewport.addEventListener("mouseleave", startAuto);
 
     startAuto();
-    // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
-  document.querySelectorAll(".media-slider").forEach(function (slider) {
-    var slides = slider.querySelectorAll(".media-slide");
-    var prev = slider.querySelector(".media-arrow-prev");
-    var next = slider.querySelector(".media-arrow-next");
-    if (slides.length <= 1) return;
-    var idx = 0;
-
-    function showSlide(n) {
-      slides[idx].classList.remove("active");
-      idx = (n + slides.length) % slides.length;
-      slides[idx].classList.add("active");
-    }
-
-    if (prev) prev.addEventListener("click", function () { showSlide(idx - 1); });
-    if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
 
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
-
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
-      });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
-    }
-    path.setAttribute("d", d);
-  }
-
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
-});
   // 8. Multi-Media Sliders (Left/Right Arrows for multiple uploaded images/videos)
   document.querySelectorAll(".media-slider").forEach(function (slider) {
     var slides = slider.querySelectorAll(".media-slide");
@@ -2106,40 +518,39 @@ document.addEventListener("DOMContentLoaded", function () {
     if (next) next.addEventListener("click", function () { showSlide(idx + 1); });
   });
 
-  // 9. Pixel-Perfect Zig-Zag Wave Connector on Process Page
-  function alignZigzagWave() {
-    var wrap = document.querySelector(".zigzag-wrap");
-    var svg = document.querySelector(".zigzag-wave");
-    if (!wrap || !svg) return;
-    var circles = wrap.querySelectorAll(".zz-circle");
-    var path = svg.querySelector("path");
-    if (circles.length < 2 || !path) return;
+  // 9. Dynamic QR Code Theme Rotation (Changes every 10 seconds)
+  var qrShells = document.querySelectorAll(".js-dynamic-qr");
+  if (qrShells.length > 0) {
+    var qrThemes = [
+      { fg: "0B1730", bg: "FFFFFF", border: "#2563EB" },
+      { fg: "2563EB", bg: "FFFFFF", border: "#0B1730" },
+      { fg: "0284C7", bg: "F8FAFC", border: "#38BDF8" },
+      { fg: "1E293B", bg: "EFF6FF", border: "#2563EB" },
+      { fg: "0F172A", bg: "FFFFFF", border: "#0284C7" }
+    ];
+    var qrIdx = 0;
+    var targetUrl = (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")
+      ? "https://viswik.onrender.com/contact/"
+      : (window.location.origin + "/contact/");
 
-    var wrapRect = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", "0 0 " + wrapRect.width + " " + wrapRect.height);
-    svg.style.height = wrapRect.height + "px";
-    svg.style.top = "0";
-    svg.style.transform = "none";
-
-    var pts = [];
-    circles.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      pts.push({
-        x: r.left - wrapRect.left + r.width / 2,
-        y: r.top - wrapRect.top + r.height / 2
+    function applyQrTheme() {
+      var theme = qrThemes[qrIdx % qrThemes.length];
+      qrShells.forEach(function (shell) {
+        var size = shell.getAttribute("data-size") || "200";
+        var img = shell.querySelector(".qr-img");
+        shell.style.borderColor = theme.border;
+        shell.style.backgroundColor = "#" + theme.bg;
+        if (img) {
+          img.src =
+            "https://api.qrserver.com/v1/create-qr-code/?size=" + size + "x" + size +
+            "&ecc=H&color=" + theme.fg + "&bgcolor=" + theme.bg +
+            "&data=" + encodeURIComponent(targetUrl);
+        }
       });
-    });
-
-    var d = "M " + pts[0].x + " " + pts[0].y;
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p1 = pts[i];
-      var p2 = pts[i + 1];
-      var cx = (p1.x + p2.x) / 2;
-      d += " C " + cx + " " + p1.y + ", " + cx + " " + p2.y + ", " + p2.x + " " + p2.y;
+      qrIdx++;
     }
-    path.setAttribute("d", d);
-  }
 
-  alignZigzagWave();
-  window.addEventListener("resize", alignZigzagWave);
+    applyQrTheme();
+    setInterval(applyQrTheme, 10000);
+  }
 });

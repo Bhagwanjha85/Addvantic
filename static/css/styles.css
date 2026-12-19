@@ -1533,6 +1533,138 @@ textarea.form-control {
   margin-top: 28px;
 }
 
+/* ==========================================================================
+   FormSubmit Enquiry Form & Dynamic QR Code (Viswik Theme)
+   ========================================================================== */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.label-with-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.label-with-counter .form-label {
+  margin-bottom: 0;
+}
+
+.word-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.word-counter.limit-hit {
+  color: var(--error);
+}
+
+/* Simple flat green/red alert — NO border, NO border-radius */
+.enquiry-flat-alert {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 0;
+  background-color: #7ED957;
+  color: #0B1730;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.enquiry-flat-alert.is-error {
+  background-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.enquiry-flat-alert[hidden] {
+  display: none;
+}
+
+/* Dynamic Theme-Changing QR Code with Centered Viswik Logo */
+.qr-card-wrap {
+  text-align: center;
+}
+
+.qr-box-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border: 3px solid var(--primary);
+  border-radius: 8px;
+  margin: 12px auto 10px;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 6px 18px rgba(11, 23, 48, 0.12);
+}
+
+.qr-box-sm {
+  padding: 8px;
+  margin: 8px 0 0;
+  border-width: 2px;
+}
+
+.qr-img {
+  display: block;
+  border-radius: 4px;
+}
+
+.qr-center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(11, 23, 48, 0.25);
+}
+
+.qr-center-logo-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  padding: 3px;
+}
+
+.qr-caption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.footer-qr-wrap {
+  margin-top: 16px;
+}
+
+.footer-qr-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .client-logo-item {
   display: flex;
   align-items: center;
