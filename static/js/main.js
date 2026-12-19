@@ -156,18 +156,6 @@ document.addEventListener("DOMContentLoaded", function () {
       var csrfInput = form.querySelector("input[name='csrfmiddlewaretoken']");
       var csrfToken = csrfInput ? csrfInput.value : "";
 
-      // Prepare FormData (avoids slow JSON CORS preflight with FormSubmit)
-      var fsData = new FormData();
-      fsData.append("name", nameVal);
-      fsData.append("email", emailVal);
-      fsData.append("mobile", mobileVal);
-      fsData.append("requirement", reqVal);
-      fsData.append("message", msgVal || "(No additional message)");
-      fsData.append("_subject", "New Project Enquiry — Viswik Website");
-      fsData.append("_template", "table");
-      fsData.append("_captcha", "false");
-
-      // Also save backup copy in Django / Neon DB
       var dbData = new FormData();
       dbData.append("name", nameVal);
       dbData.append("email", emailVal);
@@ -175,27 +163,18 @@ document.addEventListener("DOMContentLoaded", function () {
       dbData.append("requirement", reqVal);
       dbData.append("message", msgVal || "(No additional message)");
 
-      var saveDb = fetch("/api/enquiry/", {
+      fetch("/api/enquiry/", {
         method: "POST",
         headers: { "X-CSRFToken": csrfToken },
         body: dbData
-      }).catch(function () { return null; });
-
-      var sendEmail = fetch("https://formsubmit.co/ajax/viswiksoftware@gmail.com", {
-        method: "POST",
-        headers: { "Accept": "application/json" },
-        body: fsData
-      }).then(function (res) {
-        return res.json().catch(function () { return { success: res.ok ? "true" : "false" }; });
-      }).catch(function () { return { success: "false" }; });
-
-      Promise.all([saveDb, sendEmail])
-        .then(function (results) {
-          var dbOk = results[0] && results[0].ok;
-          var mailData = results[1] || {};
-          var mailOk = mailData.success === true || mailData.success === "true";
-
-          if (mailOk || dbOk) {
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok && data.ok, error: data.error };
+          });
+        })
+        .then(function (result) {
+          if (result.ok) {
             form.reset();
             if (counterEl) {
               counterEl.textContent = "0 / " + MAX_WORDS + " words";
@@ -207,10 +186,16 @@ document.addEventListener("DOMContentLoaded", function () {
             );
           } else {
             showBanner(
-              "Could not submit right now. Please try again or email viswiksoftware@gmail.com.",
+              result.error || "Could not submit right now. Please try again or email viswiksoftware@gmail.com.",
               true
             );
           }
+        })
+        .catch(function () {
+          showBanner(
+            "Could not submit right now. Please try again or email viswiksoftware@gmail.com.",
+            true
+          );
         })
         .finally(function () {
           if (submitBtn) {

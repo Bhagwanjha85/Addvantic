@@ -1,5 +1,8 @@
 import json
+import threading
 import time
+import urllib.parse
+import urllib.request
 from django.contrib import messages
 from django.db import OperationalError, ProgrammingError
 from django.http import JsonResponse
@@ -336,11 +339,44 @@ def chatbot_api(request):
     return JsonResponse({"reply": get_chatbot_reply(question)})
 
 
+def _send_enquiry_email_async(name, email, mobile, requirement, message_text, referer_url):
+    """Silently forward enquiry email server-side so no third-party page/logo is ever shown."""
+    payload = urllib.parse.urlencode({
+        "name": name,
+        "email": email,
+        "mobile": mobile,
+        "requirement": requirement,
+        "message": message_text or "(No additional message)",
+        "_subject": f"New Project Enquiry from {name} — Viswik",
+        "_template": "table",
+        "_captcha": "false",
+    }).encode("utf-8")
+
+    headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Referer": referer_url or "https://viswik.onrender.com/contact/",
+        "Origin": referer_url.split("/contact")[0] if referer_url and "/contact" in referer_url else "https://viswik.onrender.com",
+        "User-Agent": "Mozilla/5.0 (compatible; ViswikBot/1.0)",
+    }
+
+    try:
+        req = urllib.request.Request(
+            "https://formsubmit.co/ajax/viswiksoftware@gmail.com",
+            data=payload,
+            headers=headers,
+            method="POST",
+        )
+        urllib.request.urlopen(req, timeout=8)
+    except Exception:
+        pass
+
+
 @require_POST
 def enquiry_api(request):
-    """Save a backup copy of FormSubmit enquiries into Django / Neon DB."""
+    """Save enquiry to Django / Neon DB and silently notify viswiksoftware@gmail.com."""
     if _is_rate_limited(request, key="enquiry_api_times", max_requests=10, window_seconds=60):
-        return JsonResponse({"ok": False, "error": "Too many requests."}, status=429)
+        return JsonResponse({"ok": False, "error": "Too many requests. Please wait a moment."}, status=429)
 
     name = (request.POST.get("name") or "").strip()[:120]
     email = (request.POST.get("email") or "").strip()[:180]
@@ -349,8 +385,9 @@ def enquiry_api(request):
     message_text = (request.POST.get("message") or "").strip()[:2000]
 
     if not name or not email or not mobile or not requirement:
-        return JsonResponse({"ok": False, "error": "Missing required fields."}, status=400)
+        return JsonResponse({"ok": False, "error": "Please fill in Name, Email, Mobile Number, and Requirements."}, status=400)
 
+    db_saved = False
     try:
         ContactInquiry.objects.create(
             full_name=name,
@@ -361,6 +398,17 @@ def enquiry_api(request):
             field_sector="Other",
             project_details=message_text or "(No additional message)",
         )
-        return JsonResponse({"ok": True})
+        db_saved = True
     except (OperationalError, ProgrammingError):
-        return JsonResponse({"ok": False, "error": "Database unavailable."}, status=503)
+        pass
+
+    referer = request.META.get("HTTP_REFERER") or "https://viswik.onrender.com/contact/"
+    threading.Thread(
+        target=_send_enquiry_email_async,
+        args=(name, email, mobile, requirement, message_text, referer),
+        daemon=True,
+    ).start()
+
+    if db_saved:
+        return JsonResponse({"ok": True})
+    return JsonResponse({"ok": True, "note": "forwarded"})

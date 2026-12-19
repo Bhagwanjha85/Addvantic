@@ -253,7 +253,7 @@ class MediaAsset(models.Model):
     object_id = models.PositiveIntegerField()
     media_type = models.CharField(max_length=10, choices=MEDIA_TYPES, default="image")
     file = models.FileField(upload_to="uploads/%Y/%m/", blank=True, null=True)
-    external_url = models.CharField(max_length=500, blank=True)
+    external_url = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

@@ -35,11 +35,8 @@
 
       <div class="enquiry-flat-alert js-enquiry-alert" role="status" aria-live="polite" hidden></div>
 
-      <form class="js-enquiry-form" action="https://formsubmit.co/viswiksoftware@gmail.com" method="POST" novalidate>
+      <form class="js-enquiry-form" action="{% url 'enquiry_api' %}" method="POST" novalidate>
         {% csrf_token %}
-        <input type="hidden" name="_subject" value="New Project Enquiry — Viswik Home Page">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
 
         <div class="hero-form-group">
           <input type="text" name="name" class="hero-form-input" placeholder="Full Name *" required>

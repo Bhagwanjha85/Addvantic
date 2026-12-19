@@ -240,6 +240,7 @@ def admin_dashboard(request):
                 if request.FILES.get("video_file"):
                     obj.video_file = request.FILES.get("video_file")
                 obj.save()
+                _save_multiple_media(request, "testimonial", obj.pk)
                 messages.success(request, "Testimonial updated.")
                 return redirect("/admin/?tab=testimonials")
             if model_name == "portfolio":
@@ -252,6 +253,7 @@ def admin_dashboard(request):
                 if request.FILES.get("video_file"):
                     obj.video_file = request.FILES.get("video_file")
                 obj.save()
+                _save_multiple_media(request, "portfolio", obj.pk)
                 messages.success(request, "Portfolio item updated.")
                 return redirect("/admin/?tab=portfolio")
             if model_name == "showcase":
@@ -262,6 +264,7 @@ def admin_dashboard(request):
                 if request.FILES.get("image_file"):
                     obj.image_file = request.FILES.get("image_file")
                 obj.save()
+                _save_multiple_media(request, "showcase", obj.pk)
                 messages.success(request, "Showcase updated.")
                 return redirect("/admin/?tab=showcase")
             if model_name == "service":

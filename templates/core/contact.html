@@ -16,7 +16,7 @@
 
 <section class="section section-white">
   <div class="container grid-2">
-    <!-- FormSubmit Enquiry Form -->
+    <!-- Enquiry Form -->
     <div class="card enquiry-card">
       <h2 class="card-title mb-16"><span class="hl-accent">Send Your Enquiry</span></h2>
       <p class="card-text mb-16">Fields marked with * are required. Write your message in up to 150 words.</p>
@@ -31,11 +31,8 @@
 
       <div id="enquiryAlert" class="enquiry-flat-alert js-enquiry-alert" role="status" aria-live="polite" hidden></div>
 
-      <form id="projectInquiryForm" class="js-enquiry-form" action="https://formsubmit.co/viswiksoftware@gmail.com" method="POST" novalidate>
+      <form id="projectInquiryForm" class="js-enquiry-form" action="{% url 'enquiry_api' %}" method="POST" novalidate>
         {% csrf_token %}
-        <input type="hidden" name="_subject" value="New Project Enquiry — Viswik Website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
 
         <div class="form-row-2">
           <div class="form-group">
