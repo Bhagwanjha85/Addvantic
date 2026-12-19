@@ -8,11 +8,11 @@
   <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
-    .admin-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
-    .admin-side { background: #0B1730; color: #FFFFFF; padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .admin-shell { display: grid; grid-template-columns: 240px 1fr; height: 100vh; overflow: hidden; }
+    .admin-side { background: #0B1730; color: #FFFFFF; padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; height: 100vh; overflow-y: auto; position: sticky; top: 0; }
     .admin-nav-btn { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; color: #CBD5E1; }
     .admin-nav-btn:hover, .admin-nav-btn.active { background: #2563EB; color: #FFFFFF; }
-    .admin-main { padding: 28px 32px; background: #F8FAFC; }
+    .admin-main { padding: 28px 32px; background: #F8FAFC; height: 100vh; overflow-y: auto; }
     .bulk-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #CBD5E1; }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
     .del-modal-backdrop { position: fixed; inset: 0; background: rgba(11, 23, 48, 0.65); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 20px; }
@@ -26,7 +26,7 @@
     .fmt-btn { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px; padding: 3px 9px; font-size: 0.8rem; font-weight: 700; color: #0B1730; cursor: pointer; }
     .fmt-btn:hover { background: #EFF6FF; border-color: #2563EB; color: #2563EB; }
     .fmt-hint { font-size: 0.72rem; color: #64748B; margin-top: 3px; }
-    @media (max-width: 860px) { .admin-shell { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .admin-shell { grid-template-columns: 1fr; height: auto; overflow: visible; } .admin-side, .admin-main { height: auto; position: static; overflow-y: visible; } }
   </style>
 </head>
 <body>
