@@ -18,7 +18,16 @@ from .models import (
 )
 
 
-def _save_multiple_media(request, section, object_id):
+def _has_new_media(request):
+    if request.FILES.getlist("media_files"):
+        return True
+    return any(line.strip() for line in (request.POST.get("media_urls") or "").splitlines())
+
+
+def _save_multiple_media(request, section, object_id, replace=False):
+    if replace and _has_new_media(request):
+        MediaAsset.objects.filter(section=section, object_id=object_id).delete()
+
     for f in request.FILES.getlist("media_files"):
         ctype = (getattr(f, "content_type", "") or "").lower()
         mtype = "video" if ctype.startswith("video/") or f.name.lower().endswith((".mp4", ".webm", ".mov")) else "image"
@@ -159,6 +168,7 @@ def admin_dashboard(request):
             obj = Testimonial.objects.create(
                 name=request.POST.get("name", "").strip(),
                 occupation=request.POST.get("occupation", "").strip(),
+                country=request.POST.get("country", "").strip() or "India",
                 initials=(request.POST.get("initials", "VW").strip() or "VW")[:4].upper(),
                 rating=request.POST.get("rating", "5.0").strip() or "5.0",
                 quote=request.POST.get("quote", "").strip(),
@@ -234,13 +244,17 @@ def admin_dashboard(request):
                 obj = get_object_or_404(Testimonial, pk=pk)
                 obj.name = request.POST.get("name", obj.name).strip()
                 obj.occupation = request.POST.get("occupation", obj.occupation).strip()
+                obj.country = request.POST.get("country", obj.country).strip()
                 obj.quote = request.POST.get("quote", obj.quote).strip()
                 if request.FILES.get("image_file"):
                     obj.image_file = request.FILES.get("image_file")
                 if request.FILES.get("video_file"):
                     obj.video_file = request.FILES.get("video_file")
+                if _has_new_media(request):
+                    obj.image_file = None
+                    obj.video_file = None
                 obj.save()
-                _save_multiple_media(request, "testimonial", obj.pk)
+                _save_multiple_media(request, "testimonial", obj.pk, replace=True)
                 messages.success(request, "Testimonial updated.")
                 return redirect("/admin/?tab=testimonials")
             if model_name == "portfolio":
@@ -252,8 +266,11 @@ def admin_dashboard(request):
                     obj.image_file = request.FILES.get("image_file")
                 if request.FILES.get("video_file"):
                     obj.video_file = request.FILES.get("video_file")
+                if _has_new_media(request):
+                    obj.image_file = None
+                    obj.video_file = None
                 obj.save()
-                _save_multiple_media(request, "portfolio", obj.pk)
+                _save_multiple_media(request, "portfolio", obj.pk, replace=True)
                 messages.success(request, "Portfolio item updated.")
                 return redirect("/admin/?tab=portfolio")
             if model_name == "showcase":
@@ -263,8 +280,10 @@ def admin_dashboard(request):
                 obj.highlight_points = request.POST.get("highlight_points", obj.highlight_points).strip()
                 if request.FILES.get("image_file"):
                     obj.image_file = request.FILES.get("image_file")
+                if _has_new_media(request):
+                    obj.image_file = None
                 obj.save()
-                _save_multiple_media(request, "showcase", obj.pk)
+                _save_multiple_media(request, "showcase", obj.pk, replace=True)
                 messages.success(request, "Showcase updated.")
                 return redirect("/admin/?tab=showcase")
             if model_name == "service":

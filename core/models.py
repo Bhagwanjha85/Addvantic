@@ -124,6 +124,7 @@ class Testimonial(models.Model):
 
     name = models.CharField(max_length=100)
     occupation = models.CharField(max_length=120)
+    country = models.CharField(max_length=80, blank=True, default="India")
     initials = models.CharField(max_length=4, help_text="e.g. AK")
     rating = models.CharField(max_length=10, default="5.0")
     quote = models.TextField()

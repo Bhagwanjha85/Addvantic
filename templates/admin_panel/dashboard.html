@@ -108,6 +108,7 @@
               {% endif %}
               <div class="form-group"><label class="form-label">Client Name *</label><input class="form-control" name="name" value="{{ edit_obj.name|default:'' }}" required></div>
               <div class="form-group"><label class="form-label">Occupation / Role *</label><input class="form-control" name="occupation" value="{{ edit_obj.occupation|default:'' }}" required></div>
+              <div class="form-group"><label class="form-label">Country</label><input class="form-control" name="country" value="{{ edit_obj.country|default:'India' }}" placeholder="e.g. India, USA, UK, UAE"></div>
               <div class="form-group"><label class="form-label">Review Message *</label><textarea class="form-control" name="quote" required>{{ edit_obj.quote|default:'' }}</textarea></div>
               <div class="form-group"><label class="form-label">Upload Multiple Photos / Videos</label><input class="form-control" type="file" name="media_files" multiple accept="image/*,video/*"></div>
               <div class="form-group"><label class="form-label">Or Paste Image / Video Links (one per line)</label><textarea class="form-control" name="media_urls" placeholder="https://example.com/photo.jpg"></textarea></div>
@@ -128,7 +129,7 @@
                 <div class="open-item" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
                   <label style="display: flex; align-items: center; gap: 8px;">
                     <input type="checkbox" name="selected_ids" value="{{ t.pk }}">
-                    <span><strong>{{ t.name }}</strong> ({{ t.occupation }})<br><span class="text-muted">{{ t.quote|truncatechars:60 }}</span></span>
+                    <span><strong>{{ t.name }}</strong> ({{ t.occupation }}{% if t.country %}, {{ t.country }}{% endif %})<br><span class="text-muted">{{ t.quote|truncatechars:60 }}</span></span>
                   </label>
                   <a href="/admin/?tab=testimonials&edit={{ t.pk }}" class="btn btn-outline btn-sm">Edit</a>
                 </div>

@@ -51,14 +51,14 @@
                   <span class="hc-mini-avatar">{{ t.initials }}</span>
                   <div>
                     <strong>{{ t.name }}</strong>
-                    <span>{{ t.occupation }}</span>
+                    <span>{{ t.occupation }}{% if t.country %} &bull; {{ t.country }}{% endif %}</span>
                   </div>
                 </div>
               </div>
             </div>
             <div class="hc-meta">
               <span class="hc-name">{{ t.name }}</span>
-              <span class="hc-role">{{ t.occupation }}</span>
+              <span class="hc-role">{{ t.occupation }}{% if t.country %}<br><small style="color: #2563EB; font-weight: 700;">{{ t.country }}</small>{% endif %}</span>
             </div>
           </article>
           {% endfor %}
