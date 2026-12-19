@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static format_text %}
 
 {% block title %}Portfolio | Viswik — Completed Software &amp; Hardware Work{% endblock %}
 
@@ -58,7 +58,11 @@
           {% endif %}
           <span class="seq-num">{{ item.sequence_label }}</span>
           <h3 class="card-title"><span class="hl-sub">{{ item.title }}</span></h3>
-          <p class="card-text">{{ item.summary }}</p>
+          <p class="card-text card-clamp">{{ item.summary }}</p>
+          {% if item.summary|length > 110 %}
+            <button type="button" class="read-more-link js-read-more" data-title="{{ item.title }}">Read More &rarr;</button>
+          {% endif %}
+          <div class="js-full-content" hidden>{{ item.summary|simple_format }}</div>
           <ul class="clean-list">
             <li><strong>Client:</strong> {{ item.client_type }}</li>
             <li><strong>Deliverable:</strong> {{ item.deliverables }}</li>

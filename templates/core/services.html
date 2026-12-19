@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load format_text %}
 
 {% block title %}Our Services | Viswik — Software Starting from INR 2,000 + Hosting{% endblock %}
 
@@ -27,7 +28,11 @@
           <div>
             {% if svc.badge_label %}<span class="seq-num">{{ svc.badge_label }}</span>{% endif %}
             <h3 class="card-title"><span class="hl-sub">{{ svc.title }}</span></h3>
-            <p class="card-text">{{ svc.description }}</p>
+            <p class="card-text card-clamp">{{ svc.description }}</p>
+            {% if svc.description|length > 110 %}
+              <button type="button" class="read-more-link js-read-more" data-title="{{ svc.title }}">Read More &rarr;</button>
+            {% endif %}
+            <div class="js-full-content" hidden>{{ svc.description|simple_format }}</div>
             {% if svc.features_list %}
               <ul class="clean-list">
                 {% for f in svc.features_list %}

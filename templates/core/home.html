@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static format_text %}
 
 {% block title %}Home | Viswik — Software Starting from INR 2,000 + Hosting{% endblock %}
 
@@ -128,7 +128,11 @@
       <div class="editorial-grid {% if not forloop.first %}mt-32{% endif %} mb-24">
         <div>
           <h3 class="card-title"><span class="hl-sub">{{ item.title }}</span></h3>
-          <p class="card-text">{{ item.description }}</p>
+          <p class="card-text card-clamp">{{ item.description }}</p>
+          {% if item.description|length > 130 %}
+            <button type="button" class="read-more-link js-read-more" data-title="{{ item.title }}">Read More &rarr;</button>
+          {% endif %}
+          <div class="js-full-content" hidden>{{ item.description|simple_format }}</div>
           {% for pt in item.points_list %}
             <div class="open-item">{{ pt }}</div>
           {% endfor %}

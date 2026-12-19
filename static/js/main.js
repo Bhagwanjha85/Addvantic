@@ -651,4 +651,35 @@ document.addEventListener("DOMContentLoaded", function () {
       if (e.key === "ArrowRight") stepLightbox(1);
     });
   }
+
+  // 11. Full Reading Mode Modal (for long formatted descriptions)
+  var readingModal = document.getElementById("readingModal");
+  var readingTitle = document.getElementById("readingTitle");
+  var readingContent = document.getElementById("readingContent");
+  var readingClose = document.getElementById("readingClose");
+
+  function closeReadingModal() {
+    if (readingModal) readingModal.hidden = true;
+    if (readingContent) readingContent.innerHTML = "";
+  }
+
+  if (readingModal && readingContent) {
+    document.querySelectorAll(".js-read-more").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var scope = btn.closest("article, .card, .editorial-grid > div") || btn.parentElement;
+        var fullHtmlEl = scope ? scope.querySelector(".js-full-content") : null;
+        if (readingTitle) readingTitle.textContent = btn.getAttribute("data-title") || "Details";
+        readingContent.innerHTML = fullHtmlEl ? fullHtmlEl.innerHTML : "";
+        readingModal.hidden = false;
+      });
+    });
+
+    if (readingClose) readingClose.addEventListener("click", closeReadingModal);
+    readingModal.addEventListener("click", function (e) {
+      if (e.target === readingModal) closeReadingModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !readingModal.hidden) closeReadingModal();
+    });
+  }
 });

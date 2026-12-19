@@ -244,6 +244,17 @@
     </div>
   </div>
 
+  <!-- Full Reading Mode Modal (Long Descriptions) -->
+  <div id="readingModal" class="media-lightbox" role="dialog" aria-modal="true" aria-labelledby="readingTitle" hidden>
+    <div class="media-lightbox-card reading-modal-card">
+      <button id="readingClose" type="button" class="media-lightbox-close" aria-label="Close reading mode">&times;</button>
+      <div class="reading-modal-body">
+        <h3 id="readingTitle" class="section-title" style="font-size: 1.55rem; margin-bottom: 14px; padding-right: 36px;"></h3>
+        <div id="readingContent" class="reading-content"></div>
+      </div>
+    </div>
+  </div>
+
   <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

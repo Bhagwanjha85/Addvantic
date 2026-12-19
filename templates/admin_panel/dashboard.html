@@ -22,6 +22,10 @@
     @keyframes redGradAnim { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     .del-modal-body { padding: 20px; color: #1E293B; font-size: 0.95rem; }
     .del-modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 0 20px 20px; }
+    .fmt-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .fmt-btn { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px; padding: 3px 9px; font-size: 0.8rem; font-weight: 700; color: #0B1730; cursor: pointer; }
+    .fmt-btn:hover { background: #EFF6FF; border-color: #2563EB; color: #2563EB; }
+    .fmt-hint { font-size: 0.72rem; color: #64748B; margin-top: 3px; }
     @media (max-width: 860px) { .admin-shell { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -372,6 +376,45 @@
         if (pendingForm) pendingForm.submit();
       });
     }
+
+    // Simple Text Formatting Toolbar for Admin Description Textareas
+    var fmtFields = ["quote", "summary", "description", "paragraph_1", "paragraph_2"];
+    document.querySelectorAll("textarea").forEach(function (ta) {
+      if (fmtFields.indexOf(ta.getAttribute("name")) === -1) return;
+      var bar = document.createElement("div");
+      bar.className = "fmt-toolbar";
+      var buttons = [
+        { label: "B", title: "Bold (**text**)", before: "**", after: "**", ph: "bold text" },
+        { label: "I", title: "Italic (*text*)", before: "*", after: "*", ph: "italic text" },
+        { label: "U", title: "Underline (__text__)", before: "__", after: "__", ph: "underlined text" },
+        { label: "H", title: "Heading (## Heading)", before: "## ", after: "", ph: "Heading" },
+        { label: "• List", title: "Bullet list (- item)", before: "- ", after: "", ph: "List item" },
+        { label: "Link", title: "Link ([text](https://...))", before: "[", after: "](https://)", ph: "Link text" }
+      ];
+      buttons.forEach(function (b) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fmt-btn";
+        btn.title = b.title;
+        btn.textContent = b.label;
+        btn.addEventListener("click", function () {
+          var start = ta.selectionStart || 0;
+          var end = ta.selectionEnd || 0;
+          var val = ta.value;
+          var selected = val.slice(start, end) || b.ph;
+          ta.value = val.slice(0, start) + b.before + selected + b.after + val.slice(end);
+          ta.focus();
+          var cursor = start + b.before.length + selected.length + b.after.length;
+          ta.setSelectionRange(cursor, cursor);
+        });
+        bar.appendChild(btn);
+      });
+      ta.parentNode.insertBefore(bar, ta);
+      var hint = document.createElement("div");
+      hint.className = "fmt-hint";
+      hint.textContent = "Formatting: **bold**, *italic*, __underline__, ## heading, - bullet, [label](https://...)";
+      ta.parentNode.insertBefore(hint, ta.nextSibling);
+    });
   </script>
 </body>
 </html>
