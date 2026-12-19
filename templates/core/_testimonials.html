@@ -30,9 +30,11 @@
                   <source src="{{ t.video_url }}" type="video/mp4">
                 </video>
               {% elif t.image_file %}
-                <img src="{{ t.image_file.url }}" alt="{{ t.name }}" class="hc-video">
+                <img src="{{ t.image_file.url }}" alt="{{ t.name }}" class="hc-video js-zoom-trigger" data-full-src="{{ t.image_file.url }}" data-title="{{ t.name }} — {{ t.occupation }}" data-desc="{{ t.quote }}" style="cursor: zoom-in;">
+                <button type="button" class="zoom-toggle-btn js-zoom-trigger" data-full-src="{{ t.image_file.url }}" data-title="{{ t.name }} — {{ t.occupation }}" data-desc="{{ t.quote }}">View Full</button>
               {% elif t.image_url %}
-                <img src="{{ t.image_url }}" alt="{{ t.name }}" class="hc-video">
+                <img src="{{ t.image_url }}" alt="{{ t.name }}" class="hc-video js-zoom-trigger" data-full-src="{{ t.image_url }}" data-title="{{ t.name }} — {{ t.occupation }}" data-desc="{{ t.quote }}" style="cursor: zoom-in;">
+                <button type="button" class="zoom-toggle-btn js-zoom-trigger" data-full-src="{{ t.image_url }}" data-title="{{ t.name }} — {{ t.occupation }}" data-desc="{{ t.quote }}">View Full</button>
               {% else %}
                 <svg width="130" height="150" viewBox="0 0 120 140" aria-hidden="true">
                   <circle cx="60" cy="44" r="26" fill="#0B1730"/>
