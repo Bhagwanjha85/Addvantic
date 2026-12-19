@@ -69,12 +69,24 @@ TEMPLATES = [
 WSGI_APPLICATION = "forge_site.wsgi.application"
 ASGI_APPLICATION = "forge_site.asgi.application"
 
-DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+_raw_db_url = (os.environ.get("DATABASE_URL") or "").strip()
+if _raw_db_url:
+    # Strip options incompatible with some psycopg2/libpq builds on Render
+    _raw_db_url = _raw_db_url.replace("&channel_binding=require", "").replace("?channel_binding=require&", "?").replace("?channel_binding=require", "")
+    _db_config = dj_database_url.parse(
+        _raw_db_url,
         conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=True,
     )
-}
+    DATABASES = {"default": _db_config}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
