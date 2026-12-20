@@ -245,6 +245,7 @@ def admin_dashboard(request):
                 obj.name = request.POST.get("name", obj.name).strip()
                 obj.occupation = request.POST.get("occupation", obj.occupation).strip()
                 obj.country = request.POST.get("country", obj.country).strip()
+                obj.rating = request.POST.get("rating", obj.rating).strip() or "5.0"
                 obj.quote = request.POST.get("quote", obj.quote).strip()
                 if request.FILES.get("image_file"):
                     obj.image_file = request.FILES.get("image_file")

@@ -43,19 +43,29 @@
                   <path d="M16 132 C16 96, 104 96, 104 132 Z" fill="#2563EB"/>
                 </svg>
               {% endif %}
-              <div class="hc-overlay">
+              <div class="hc-overlay js-read-more" data-title="{{ t.name }} — {{ t.occupation }}" style="cursor: pointer;">
                 <div class="hc-overlay-top">
-                  <span class="hc-overlay-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="hc-overlay-stars">{{ t.star_icons }}</span>
                   <span>{{ t.rating }} Rating</span>
                 </div>
                 <p class="hc-overlay-quote">"{{ t.quote }}"</p>
                 <div class="hc-overlay-author">
-                  <span class="hc-mini-avatar">{{ t.initials }}</span>
+                  {% if t.media_items and t.media_items.0.media_type == 'image' %}
+                    <img src="{{ t.media_items.0.url }}" alt="{{ t.name }}" class="hc-mini-avatar hc-mini-avatar-img">
+                  {% elif t.image_url %}
+                    <img src="{{ t.image_url }}" alt="{{ t.name }}" class="hc-mini-avatar hc-mini-avatar-img">
+                  {% else %}
+                    <span class="hc-mini-avatar">{{ t.initials }}</span>
+                  {% endif %}
                   <div>
                     <strong>{{ t.name }} <img src="https://flagcdn.com/24x18/{{ t.country_code }}.png" alt="" class="hc-flag-icon" title="{{ t.country }}"></strong>
                     <span>{{ t.occupation }}</span>
                   </div>
                 </div>
+              </div>
+              <div class="js-full-content" hidden>
+                <p style="color: #2563EB; font-weight: 700; margin-bottom: 10px;">{{ t.star_icons }} &nbsp; {{ t.rating }} / 5.0</p>
+                <p>"{{ t.quote }}"</p>
               </div>
             </div>
             <div class="hc-meta">

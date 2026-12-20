@@ -176,6 +176,14 @@ class Testimonial(models.Model):
         }
         return mapping.get(c, c if len(c) == 2 and c.isalpha() else "in")
 
+    def star_icons(self):
+        try:
+            count = int(round(float(self.rating or 5)))
+        except (TypeError, ValueError):
+            count = 5
+        count = max(1, min(5, count))
+        return ("★" * count) + ("☆" * (5 - count))
+
     def __str__(self):
         return f"{self.name} ({self.occupation})"
 

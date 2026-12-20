@@ -1972,6 +1972,10 @@ textarea.form-control {
   font-size: 0.86rem;
   line-height: 1.5;
   color: #F8FAFC;
+  max-height: 145px;
+  overflow-y: auto;
+  padding-right: 4px;
+  word-break: break-word;
 }
 
 .hc-overlay-author {
@@ -1992,6 +1996,12 @@ textarea.form-control {
   font-weight: 800;
   font-size: 0.78rem;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.hc-mini-avatar-img {
+  object-fit: cover;
+  border: 1.5px solid #FFFFFF;
 }
 
 .hc-overlay-author strong {

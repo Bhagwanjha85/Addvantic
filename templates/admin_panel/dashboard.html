@@ -109,6 +109,15 @@
               <div class="form-group"><label class="form-label">Client Name *</label><input class="form-control" name="name" value="{{ edit_obj.name|default:'' }}" required></div>
               <div class="form-group"><label class="form-label">Occupation / Role *</label><input class="form-control" name="occupation" value="{{ edit_obj.occupation|default:'' }}" required></div>
               <div class="form-group"><label class="form-label">Country</label><input class="form-control" name="country" value="{{ edit_obj.country|default:'India' }}" placeholder="e.g. India, USA, UK, UAE"></div>
+              <div class="form-group"><label class="form-label">Star Rating</label>
+                <select class="form-control" name="rating">
+                  <option value="5.0" {% if edit_obj.rating == '5.0' or not edit_obj %}selected{% endif %}>&#9733;&#9733;&#9733;&#9733;&#9733; (5 Stars)</option>
+                  <option value="4.0" {% if edit_obj.rating == '4.0' %}selected{% endif %}>&#9733;&#9733;&#9733;&#9733;&#9734; (4 Stars)</option>
+                  <option value="3.0" {% if edit_obj.rating == '3.0' %}selected{% endif %}>&#9733;&#9733;&#9733;&#9734;&#9734; (3 Stars)</option>
+                  <option value="2.0" {% if edit_obj.rating == '2.0' %}selected{% endif %}>&#9733;&#9733;&#9734;&#9734;&#9734; (2 Stars)</option>
+                  <option value="1.0" {% if edit_obj.rating == '1.0' %}selected{% endif %}>&#9733;&#9734;&#9734;&#9734;&#9734; (1 Star)</option>
+                </select>
+              </div>
               <div class="form-group"><label class="form-label">Review Message *</label><textarea class="form-control" name="quote" required>{{ edit_obj.quote|default:'' }}</textarea></div>
               <div class="form-group"><label class="form-label">Upload Multiple Photos / Videos</label><input class="form-control" type="file" name="media_files" multiple accept="image/*,video/*"></div>
               <div class="form-group"><label class="form-label">Or Paste Image / Video Links (one per line)</label><textarea class="form-control" name="media_urls" placeholder="https://example.com/photo.jpg"></textarea></div>
@@ -376,6 +385,16 @@
       confirmBtn.addEventListener("click", function () {
         if (pendingForm) pendingForm.submit();
       });
+    }
+
+    // Auto-hide admin success/error banners after 12 seconds
+    var adminAlerts = document.querySelectorAll(".admin-main .alert-box");
+    if (adminAlerts.length > 0) {
+      setTimeout(function () {
+        adminAlerts.forEach(function (el) {
+          el.style.display = "none";
+        });
+      }, 12000);
     }
 
     // Simple Text Formatting Toolbar for Admin Description Textareas
