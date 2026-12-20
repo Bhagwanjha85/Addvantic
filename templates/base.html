@@ -189,6 +189,9 @@
             <li><a href="{% url 'portfolio' %}">Work &amp; Portfolio</a></li>
             <li><a href="{% url 'careers' %}">Careers</a></li>
             <li><a href="{% url 'process' %}">Process &amp; FAQ</a></li>
+            <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
+            <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+            <li><a href="{% url 'refund_policy' %}">Refund Policy</a></li>
           </ul>
         </div>
 
@@ -199,6 +202,12 @@
             <li>Email: viswiksoftware@gmail.com</li>
             <li>Phone: +91 90000 00000</li>
             <li>Availability: Contact Anytime</li>
+            <li>
+              <a href="https://www.linkedin.com/company/viswik/home/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                LinkedIn Page
+              </a>
+            </li>
           </ul>
           <div class="footer-qr-wrap">
             <div class="footer-qr-label">Scan to Enquire</div>
@@ -314,6 +323,21 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie Preferences" hidden>
+    <div class="cookie-banner-inner">
+      <p>
+        We use cookies to keep Viswik secure and improve your experience. Read our
+        <a href="{% url 'privacy' %}" style="color: #38BDF8; text-decoration: underline;">Privacy Policy</a> and
+        <a href="{% url 'terms' %}" style="color: #38BDF8; text-decoration: underline;">Terms</a>.
+      </p>
+      <div class="cookie-actions">
+        <button id="cookieDeclineBtn" type="button" class="cookie-btn cookie-btn-outline">Decline</button>
+        <button id="cookieAcceptBtn" type="button" class="cookie-btn cookie-btn-primary">Accept</button>
+      </div>
     </div>
   </div>
 
