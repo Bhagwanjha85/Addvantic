@@ -1853,6 +1853,328 @@ textarea.form-control {
   font-weight: 700;
 }
 
+/* ==========================================================================
+   Home Hero Schedule Button & Sharp Black/White Editorial Section
+   ========================================================================== */
+.hero-meet-btn {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 16px;
+  background-color: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.hero-meet-btn:hover {
+  background-color: var(--accent);
+  color: var(--secondary);
+}
+
+.home-black-band {
+  background-color: #000000;
+  color: #FFFFFF;
+  padding: 68px 0;
+  border-radius: 0;
+}
+
+.home-black-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+  max-width: 720px;
+}
+
+.home-black-text {
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: #E2E8F0;
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.home-black-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-black-cta {
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 2px solid #FFFFFF;
+  border-radius: 0;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-black-cta:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.home-black-link {
+  color: #FFFFFF;
+  font-size: 0.96rem;
+  font-weight: 600;
+  border-bottom: 1px solid #FFFFFF;
+  padding-bottom: 2px;
+}
+
+/* ==========================================================================
+   Interactive Meeting Scheduler Calendar Modal (White Theme, Colorful Accents)
+   ========================================================================== */
+.meeting-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 23, 48, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 520;
+}
+
+.meeting-backdrop[hidden] {
+  display: none;
+}
+
+.meeting-modal-card {
+  width: 100%;
+  max-width: 780px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+}
+
+.meeting-modal-head {
+  background: linear-gradient(90deg, #0B1730, #2563EB);
+  color: #FFFFFF;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meeting-modal-head h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.meeting-modal-head span {
+  font-size: 0.82rem;
+  color: #BAE6FD;
+}
+
+.meeting-close-btn {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.meeting-body {
+  padding: 20px 22px 24px;
+}
+
+.meeting-two-col {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cal-panel {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--secondary);
+}
+
+.cal-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: var(--secondary);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.cal-nav-btn:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.cal-weekdays span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+}
+
+.cal-weekdays .is-sun {
+  color: #DC2626;
+}
+
+.cal-day {
+  padding: 8px 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: #F8FAFC;
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+.cal-day:hover:not(:disabled) {
+  background: #DBEAFE;
+  color: var(--primary);
+  border-color: var(--accent);
+}
+
+.cal-day.is-today {
+  border-color: var(--accent);
+  color: var(--primary);
+}
+
+.cal-day.is-selected {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.cal-day:disabled {
+  background: #F1F5F9;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+.cal-day.is-sunday {
+  background: #FEF2F2;
+  color: #FCA5A5;
+}
+
+.cal-day.is-empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.cal-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.leg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.leg-avail { background: #DBEAFE; border: 1px solid #38BDF8; }
+.leg-sel { background: var(--primary); }
+.leg-sun { background: #FCA5A5; }
+
+.time-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.time-slot-btn {
+  padding: 7px 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+.time-slot-btn:hover {
+  background: #EFF6FF;
+  border-color: var(--accent);
+  color: var(--primary);
+}
+
+.time-slot-btn.is-selected {
+  background: linear-gradient(135deg, #2563EB, #0284C7);
+  color: #FFFFFF;
+  border-color: #2563EB;
+}
+
+.meeting-selection-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #EFF6FF;
+  padding: 7px 10px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .meeting-two-col {
+    grid-template-columns: 1fr;
+  }
+  .home-black-title {
+    font-size: 1.75rem;
+  }
+}
+
 .client-logo-item {
   display: flex;
   align-items: center;

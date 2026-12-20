@@ -682,4 +682,208 @@ document.addEventListener("DOMContentLoaded", function () {
       if (e.key === "Escape" && !readingModal.hidden) closeReadingModal();
     });
   }
+
+  // 12. Interactive Meeting Scheduler Calendar (Mon–Sat, 9 AM – 8 PM)
+  var meetingModal = document.getElementById("meetingModal");
+  var meetingCloseBtn = document.getElementById("meetingCloseBtn");
+  var calPrevBtn = document.getElementById("calPrevBtn");
+  var calNextBtn = document.getElementById("calNextBtn");
+  var calMonthLabel = document.getElementById("calMonthLabel");
+  var calDaysGrid = document.getElementById("calDaysGrid");
+  var selectionText = document.getElementById("meetingSelectionText");
+  var meetingForm = document.getElementById("meetingForm");
+  var meetingAlert = document.getElementById("meetingAlert");
+  var meetingSubmitBtn = document.getElementById("meetingSubmitBtn");
+
+  if (meetingModal && calDaysGrid) {
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var viewYear = today.getFullYear();
+    var viewMonth = today.getMonth();
+    var selectedDateStr = "";
+    var selectedTimeStr = "";
+    var meetTimer = null;
+
+    function showMeetingAlert(msg, isError) {
+      if (!meetingAlert) return;
+      if (meetTimer) clearTimeout(meetTimer);
+      meetingAlert.textContent = msg;
+      meetingAlert.classList.toggle("is-error", !!isError);
+      meetingAlert.hidden = false;
+      meetingAlert.style.display = "block";
+      meetTimer = setTimeout(function () {
+        meetingAlert.hidden = true;
+        meetingAlert.style.display = "none";
+      }, 8000);
+    }
+
+    function updateSelectionLabel() {
+      if (!selectionText) return;
+      if (selectedDateStr && selectedTimeStr) {
+        selectionText.textContent = "Selected: " + selectedDateStr + " at " + selectedTimeStr;
+      } else if (selectedDateStr) {
+        selectionText.textContent = "Date: " + selectedDateStr + " — Now pick a time";
+      } else if (selectedTimeStr) {
+        selectionText.textContent = "Time: " + selectedTimeStr + " — Now pick a date (Mon–Sat)";
+      } else {
+        selectionText.textContent = "No date & time selected yet";
+      }
+    }
+
+    function renderCalendar() {
+      if (calMonthLabel) {
+        calMonthLabel.textContent = months[viewMonth] + " " + viewYear;
+      }
+      calDaysGrid.innerHTML = "";
+      var firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (var e = 0; e < firstDay; e++) {
+        var empty = document.createElement("span");
+        empty.className = "cal-day is-empty";
+        calDaysGrid.appendChild(empty);
+      }
+
+      for (var d = 1; d <= daysInMonth; d++) {
+        var dt = new Date(viewYear, viewMonth, d);
+        var isSun = dt.getDay() === 0;
+        var isPast = dt < today;
+        var dateStr = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day";
+        btn.textContent = String(d);
+        if (dt.getTime() === today.getTime()) btn.classList.add("is-today");
+        if (isSun) {
+          btn.classList.add("is-sunday");
+          btn.title = "Closed on Sundays";
+          btn.disabled = true;
+        } else if (isPast) {
+          btn.disabled = true;
+        }
+        if (selectedDateStr === dateStr) btn.classList.add("is-selected");
+
+        (function (ds) {
+          btn.addEventListener("click", function () {
+            selectedDateStr = ds;
+            updateSelectionLabel();
+            renderCalendar();
+          });
+        })(dateStr);
+
+        calDaysGrid.appendChild(btn);
+      }
+    }
+
+    document.querySelectorAll(".js-open-meeting").forEach(function (openBtn) {
+      openBtn.addEventListener("click", function () {
+        renderCalendar();
+        meetingModal.hidden = false;
+      });
+    });
+
+    if (meetingCloseBtn) {
+      meetingCloseBtn.addEventListener("click", function () {
+        meetingModal.hidden = true;
+      });
+    }
+    meetingModal.addEventListener("click", function (ev) {
+      if (ev.target === meetingModal) meetingModal.hidden = true;
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !meetingModal.hidden) meetingModal.hidden = true;
+    });
+
+    if (calPrevBtn) {
+      calPrevBtn.addEventListener("click", function () {
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        renderCalendar();
+      });
+    }
+    if (calNextBtn) {
+      calNextBtn.addEventListener("click", function () {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderCalendar();
+      });
+    }
+
+    document.querySelectorAll(".time-slot-btn").forEach(function (tBtn) {
+      tBtn.addEventListener("click", function () {
+        document.querySelectorAll(".time-slot-btn").forEach(function (b) { b.classList.remove("is-selected"); });
+        tBtn.classList.add("is-selected");
+        selectedTimeStr = tBtn.getAttribute("data-time") || "";
+        updateSelectionLabel();
+      });
+    });
+
+    if (meetingForm) {
+      meetingForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var mName = (document.getElementById("meetName").value || "").trim();
+        var mEmail = (document.getElementById("meetEmail").value || "").trim();
+        var mMobile = (document.getElementById("meetMobile").value || "").trim();
+
+        if (!selectedDateStr) {
+          showMeetingAlert("Please select a meeting date (Monday to Saturday).", true);
+          return;
+        }
+        if (!selectedTimeStr) {
+          showMeetingAlert("Please select a time slot between 9:00 AM and 8:00 PM.", true);
+          return;
+        }
+        if (!mName || !mEmail || !mMobile) {
+          showMeetingAlert("Please fill in your Name, Email, and Mobile Number.", true);
+          return;
+        }
+
+        if (meetingSubmitBtn) {
+          meetingSubmitBtn.disabled = true;
+          meetingSubmitBtn.textContent = "Booking...";
+        }
+
+        var csrfInput = meetingForm.querySelector("input[name='csrfmiddlewaretoken']");
+        var csrfToken = csrfInput ? csrfInput.value : "";
+
+        var fd = new FormData();
+        fd.append("name", mName);
+        fd.append("email", mEmail);
+        fd.append("mobile", mMobile);
+        fd.append("requirement", "Meeting Scheduled");
+        fd.append("message", "Scheduled Meeting on " + selectedDateStr + " at " + selectedTimeStr + " (Office hours Mon–Sat, 9 AM–8 PM).");
+
+        fetch("/api/enquiry/", {
+          method: "POST",
+          headers: { "X-CSRFToken": csrfToken },
+          body: fd
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok, error: d.error }; }); })
+          .then(function (res) {
+            if (res.ok) {
+              meetingForm.reset();
+              selectedDateStr = "";
+              selectedTimeStr = "";
+              document.querySelectorAll(".time-slot-btn").forEach(function (b) { b.classList.remove("is-selected"); });
+              updateSelectionLabel();
+              renderCalendar();
+              showMeetingAlert("Meeting confirmed for " + mName + "! We will contact you shortly.", false);
+            } else {
+              showMeetingAlert(res.error || "Could not book meeting. Please try again.", true);
+            }
+          })
+          .catch(function () {
+            showMeetingAlert("Could not book meeting right now. Please try again.", true);
+          })
+          .finally(function () {
+            if (meetingSubmitBtn) {
+              meetingSubmitBtn.disabled = false;
+              meetingSubmitBtn.textContent = "Confirm Meeting";
+            }
+          });
+      });
+    }
+  }
 });

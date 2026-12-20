@@ -255,6 +255,76 @@
     </div>
   </div>
 
+  <!-- Interactive Meeting Scheduler Calendar Modal (Mon–Sat, 9 AM – 8 PM) -->
+  <div id="meetingModal" class="meeting-backdrop" role="dialog" aria-modal="true" aria-labelledby="meetingModalTitle" hidden>
+    <div class="meeting-modal-card">
+      <div class="meeting-modal-head">
+        <div>
+          <h3 id="meetingModalTitle">Schedule a Meeting</h3>
+          <span>Mon &ndash; Sat &bull; 9:00 AM &ndash; 8:00 PM (Sundays Closed)</span>
+        </div>
+        <button id="meetingCloseBtn" type="button" class="meeting-close-btn" aria-label="Close scheduler">&times;</button>
+      </div>
+
+      <div id="meetingAlert" class="enquiry-flat-alert" role="status" aria-live="polite" hidden style="margin: 12px 20px 0;"></div>
+
+      <form id="meetingForm" class="meeting-body" novalidate>
+        {% csrf_token %}
+        <div class="meeting-two-col">
+          <!-- Interactive Calendar -->
+          <div class="cal-panel">
+            <div class="cal-head">
+              <button id="calPrevBtn" type="button" class="cal-nav-btn" aria-label="Previous month">&lsaquo;</button>
+              <strong id="calMonthLabel"></strong>
+              <button id="calNextBtn" type="button" class="cal-nav-btn" aria-label="Next month">&rsaquo;</button>
+            </div>
+            <div class="cal-weekdays">
+              <span class="is-sun">Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="calDaysGrid" class="cal-days"></div>
+            <div class="cal-legend">
+              <span class="cal-leg-item"><i class="leg-dot leg-avail"></i>Available</span>
+              <span class="cal-leg-item"><i class="leg-dot leg-sel"></i>Selected</span>
+              <span class="cal-leg-item"><i class="leg-dot leg-sun"></i>Sunday (Off)</span>
+            </div>
+          </div>
+
+          <!-- Time Slots + Details -->
+          <div class="meeting-right-col">
+            <label class="form-label">Select Time Slot (9:00 AM &ndash; 8:00 PM) *</label>
+            <div id="timeSlotGrid" class="time-slot-grid">
+              <button type="button" class="time-slot-btn" data-time="9:00 AM">9:00 AM</button>
+              <button type="button" class="time-slot-btn" data-time="10:00 AM">10:00 AM</button>
+              <button type="button" class="time-slot-btn" data-time="11:00 AM">11:00 AM</button>
+              <button type="button" class="time-slot-btn" data-time="12:00 PM">12:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="1:00 PM">1:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="2:00 PM">2:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="3:00 PM">3:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="4:00 PM">4:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="5:00 PM">5:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="6:00 PM">6:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="7:00 PM">7:00 PM</button>
+              <button type="button" class="time-slot-btn" data-time="8:00 PM">8:00 PM</button>
+            </div>
+            <div id="meetingSelectionText" class="meeting-selection-pill">No date &amp; time selected yet</div>
+
+            <div class="form-group" style="margin-top: 12px; margin-bottom: 10px;">
+              <input id="meetName" type="text" class="form-control" placeholder="Your Full Name *" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 10px;">
+              <input id="meetEmail" type="email" class="form-control" placeholder="Email Address *" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <input id="meetMobile" type="tel" class="form-control" placeholder="Mobile Number *" required>
+            </div>
+
+            <button id="meetingSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%;">Confirm Meeting</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
