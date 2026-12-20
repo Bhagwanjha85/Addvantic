@@ -78,7 +78,7 @@ p {
 
 .section {
   padding: 58px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: none;
 }
 
 .section-white {
@@ -138,8 +138,8 @@ p {
 }
 
 .hl-sub {
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 2px;
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .text-muted {
@@ -427,7 +427,7 @@ p {
    ========================================================================== */
 .hero-ref {
   background-color: var(--card-bg);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: none;
   padding: 52px 0 60px;
 }
 
@@ -470,19 +470,22 @@ p {
 
 .hero-arrow-list li {
   position: relative;
-  padding-left: 20px;
-  margin-bottom: 8px;
+  padding-left: 22px;
+  margin-bottom: 10px;
   font-size: 0.96rem;
   color: var(--text-main);
 }
 
 .hero-arrow-list li::before {
-  content: "▸";
+  content: "";
   position: absolute;
   left: 0;
-  top: 0;
-  color: var(--primary);
-  font-size: 0.98rem;
+  top: 0.58em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
 
 /* Right Navy Quick-Start Card */
@@ -562,7 +565,7 @@ p {
 /* Inner Page Banners */
 .page-banner {
   background-color: var(--bg-offwhite);
-  border-bottom: 2px solid var(--primary);
+  border-bottom: none;
   padding: 40px 0;
 }
 
@@ -621,8 +624,8 @@ p {
 }
 
 .open-item {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 9px 0;
+  border-bottom: none;
 }
 
 .card {
@@ -682,23 +685,26 @@ p {
 
 .clean-list li {
   position: relative;
-  padding-left: 16px;
-  margin-bottom: 7px;
+  padding-left: 20px;
+  margin-bottom: 9px;
   font-size: 0.93rem;
 }
 
 .clean-list li::before {
-  content: "▸";
+  content: "";
   position: absolute;
   left: 0;
-  top: 0;
-  font-size: 0.82rem;
-  color: var(--primary);
+  top: 0.58em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background-color: var(--primary);
 }
 
 .section-navy .clean-list li::before,
 .card-navy .clean-list li::before {
-  color: var(--accent);
+  background-color: var(--accent);
 }
 
 /* Badges / Tags */
