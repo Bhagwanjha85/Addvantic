@@ -1721,6 +1721,36 @@ textarea.form-control {
   margin-top: 28px;
 }
 
+.sectors-grid-band {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+    linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.sectors-box-grid {
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.sector-box {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 1px;
+  padding: 18px 14px;
+  opacity: 1;
+  color: var(--secondary);
+  font-weight: 700;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.sector-box:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: #F8FAFC;
+}
+
 /* ==========================================================================
    FormSubmit Enquiry Form & Dynamic QR Code (Viswik Theme)
    ========================================================================== */
