@@ -13,6 +13,7 @@ from .chatbot_kb import get_chatbot_reply
 from .forms import ContactInquiryForm, QuickHomeInquiryForm
 from .models import (
     AboutContent,
+    CareerApplication,
     ContactInquiry,
     HomeSolutionShowcase,
     OngoingProject,
@@ -370,6 +371,43 @@ def _send_enquiry_email_async(name, email, mobile, requirement, message_text, re
         urllib.request.urlopen(req, timeout=8)
     except Exception:
         pass
+
+
+def careers(request):
+    if request.method == "POST":
+        if _is_rate_limited(request, key="career_times", max_requests=6, window_seconds=60):
+            messages.error(request, "Too many applications submitted recently. Please wait a minute.")
+            return redirect("careers")
+
+        full_name = (request.POST.get("full_name") or "").strip()[:120]
+        email = (request.POST.get("email") or "").strip()[:180]
+        phone = (request.POST.get("phone") or "").strip()[:40]
+        duration = (request.POST.get("duration") or "2 Months").strip()[:30]
+        college_or_city = (request.POST.get("college_or_city") or "").strip()[:160]
+        resume_url = (request.POST.get("portfolio_or_resume_url") or "").strip()[:400]
+        cover_note = (request.POST.get("cover_note") or "").strip()[:1500]
+
+        if not full_name or not email or not phone:
+            messages.error(request, "Please fill in your Full Name, Email, and Mobile Number.")
+            return redirect("careers")
+
+        CareerApplication.objects.create(
+            full_name=full_name,
+            email=email,
+            phone=phone,
+            position="Software Sales and Marketing Intern",
+            duration=duration if duration in ("45 Days", "2 Months", "3 Months") else "2 Months",
+            college_or_city=college_or_city,
+            portfolio_or_resume_url=resume_url,
+            cover_note=cover_note,
+        )
+        messages.success(
+            request,
+            f"Thank you, {full_name}! Your application for Software Sales and Marketing Intern ({duration}) has been submitted.",
+        )
+        return redirect("careers")
+
+    return render(request, "core/careers.html", {"active_page": "careers"})
 
 
 @require_POST

@@ -55,15 +55,7 @@
 
           <a href="{% url 'portfolio' %}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}" {% if active_page == 'portfolio' %}aria-current="page"{% endif %}>Work</a>
 
-          <div class="nav-dropdown">
-            <button type="button" class="nav-drop-btn nav-link {% if active_page == 'about' or active_page == 'clients' %}active{% endif %}">
-              Company &#9662;
-            </button>
-            <div class="nav-drop-menu">
-              <a href="{% url 'about' %}" class="nav-drop-item">About Us</a>
-              <a href="{% url 'clients' %}" class="nav-drop-item">Clients</a>
-            </div>
-          </div>
+          <a href="{% url 'about' %}" class="nav-link {% if active_page == 'about' %}active{% endif %}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About</a>
 
           <a href="{% url 'contact' %}" class="nav-link {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
         </nav>
@@ -195,7 +187,7 @@
           <div class="footer-heading">Work</div>
           <ul class="footer-links">
             <li><a href="{% url 'portfolio' %}">Work &amp; Portfolio</a></li>
-            <li><a href="{% url 'clients' %}">Clients</a></li>
+            <li><a href="{% url 'careers' %}">Careers</a></li>
             <li><a href="{% url 'process' %}">Process &amp; FAQ</a></li>
           </ul>
         </div>

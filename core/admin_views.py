@@ -8,6 +8,7 @@ from django.views.decorators.http import require_POST
 
 from .models import (
     AboutContent,
+    CareerApplication,
     ContactInquiry,
     HomeSolutionShowcase,
     MediaAsset,
@@ -321,6 +322,7 @@ def admin_dashboard(request):
         "tab": tab,
         "edit_obj": edit_obj,
         "inquiries": ContactInquiry.objects.all(),
+        "careers": CareerApplication.objects.all(),
         "testimonials": Testimonial.objects.all(),
         "portfolio_items": PortfolioProject.objects.all(),
         "showcases": HomeSolutionShowcase.objects.all(),
@@ -337,6 +339,7 @@ def admin_dashboard(request):
 def admin_delete_item(request, model_name, pk):
     model_map = {
         "inquiry": (ContactInquiry, "inquiries"),
+        "career": (CareerApplication, "careers"),
         "testimonial": (Testimonial, "testimonials"),
         "portfolio": (PortfolioProject, "portfolio"),
         "showcase": (HomeSolutionShowcase, "showcase"),
@@ -359,6 +362,7 @@ def admin_delete_item(request, model_name, pk):
 def admin_bulk_delete(request, model_name):
     model_map = {
         "inquiry": (ContactInquiry, "inquiries"),
+        "career": (CareerApplication, "careers"),
         "testimonial": (Testimonial, "testimonials"),
         "portfolio": (PortfolioProject, "portfolio"),
         "showcase": (HomeSolutionShowcase, "showcase"),

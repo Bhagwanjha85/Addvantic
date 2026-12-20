@@ -299,3 +299,29 @@ class MediaAsset(models.Model):
 
     def __str__(self):
         return f"{self.section} #{self.object_id} ({self.media_type})"
+
+
+class CareerApplication(models.Model):
+    """Job/Internship applications submitted via the Careers page."""
+
+    DURATION_CHOICES = [
+        ("45 Days", "45 Days"),
+        ("2 Months", "2 Months"),
+        ("3 Months", "3 Months"),
+    ]
+
+    full_name = models.CharField(max_length=120)
+    email = models.EmailField()
+    phone = models.CharField(max_length=40)
+    position = models.CharField(max_length=120, default="Software Sales and Marketing Intern")
+    duration = models.CharField(max_length=30, choices=DURATION_CHOICES, default="2 Months")
+    college_or_city = models.CharField(max_length=160, blank=True)
+    portfolio_or_resume_url = models.CharField(max_length=400, blank=True)
+    cover_note = models.TextField(blank=True)
+    applied_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-applied_at"]
+
+    def __str__(self):
+        return f"{self.full_name} — {self.position} ({self.duration})"

@@ -41,6 +41,7 @@
           </div>
         </div>
         <a href="/admin/?tab=inquiries" class="admin-nav-btn {% if tab == 'inquiries' %}active{% endif %}">Inquiries ({{ inquiries.count }})</a>
+        <a href="/admin/?tab=careers" class="admin-nav-btn {% if tab == 'careers' %}active{% endif %}">Careers ({{ careers.count }})</a>
         <a href="/admin/?tab=testimonials" class="admin-nav-btn {% if tab == 'testimonials' %}active{% endif %}">Testimonials ({{ testimonials.count }})</a>
         <a href="/admin/?tab=portfolio" class="admin-nav-btn {% if tab == 'portfolio' %}active{% endif %}">Portfolio ({{ portfolio_items.count }})</a>
         <a href="/admin/?tab=showcase" class="admin-nav-btn {% if tab == 'showcase' %}active{% endif %}">Home Solutions ({{ showcases.count }})</a>
@@ -88,6 +89,38 @@
                 </tr>
                 {% empty %}
                 <tr><td colspan="6">No inquiries yet.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </form>
+
+      {% elif tab == 'careers' %}
+        <h1 class="section-title">Career Applications</h1>
+        <form id="bulkForm-career" method="post" action="{% url 'viswik_admin_bulk_delete' 'career' %}">
+          {% csrf_token %}
+          <div class="bulk-bar mt-16">
+            <label style="font-weight: 700; font-size: 0.9rem;"><input type="checkbox" class="select-all-box" data-target="bulkForm-career"> Select All</label>
+            <button type="button" class="btn btn-outline btn-sm open-del-modal" data-form="bulkForm-career" style="color: #DC2626; border-color: #DC2626;">Delete Selected</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th></th><th>Applicant</th><th>Contact</th><th>Position / Duration</th><th>College / City</th><th>Resume / Note</th></tr></thead>
+              <tbody>
+                {% for app in careers %}
+                <tr>
+                  <td><input type="checkbox" name="selected_ids" value="{{ app.pk }}"></td>
+                  <td><strong>{{ app.full_name }}</strong><br><span class="text-muted">{{ app.applied_at|date:"M d, Y" }}</span></td>
+                  <td>{{ app.email }}<br>{{ app.phone }}</td>
+                  <td><strong>{{ app.position }}</strong><br><span class="text-muted">{{ app.duration }}</span></td>
+                  <td>{{ app.college_or_city|default:"-" }}</td>
+                  <td>
+                    {% if app.portfolio_or_resume_url %}<a href="{{ app.portfolio_or_resume_url }}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 600;">View Link</a><br>{% endif %}
+                    {{ app.cover_note|default:"-" }}
+                  </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No career applications yet.</td></tr>
                 {% endfor %}
               </tbody>
             </table>
