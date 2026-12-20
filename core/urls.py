@@ -7,7 +7,6 @@ urlpatterns = [
     path("services/", views.services, name="services"),
     path("industries/", views.industries, name="industries"),
     path("portfolio/", views.portfolio, name="portfolio"),
-    path("projects/", views.projects, name="projects"),
     path("clients/", views.clients, name="clients"),
     path("process/", views.process, name="process"),
     path("contact/", views.contact, name="contact"),
