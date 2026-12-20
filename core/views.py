@@ -410,6 +410,18 @@ def careers(request):
     return render(request, "core/careers.html", {"active_page": "careers"})
 
 
+def terms(request):
+    return render(request, "core/terms.html", {"active_page": "terms"})
+
+
+def privacy(request):
+    return render(request, "core/privacy.html", {"active_page": "privacy"})
+
+
+def refund_policy(request):
+    return render(request, "core/refund_policy.html", {"active_page": "refund_policy"})
+
+
 @require_POST
 def enquiry_api(request):
     """Save enquiry to Django / Neon DB and silently notify viswiksoftware@gmail.com."""

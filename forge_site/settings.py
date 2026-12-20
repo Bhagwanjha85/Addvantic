@@ -125,6 +125,7 @@ SECURE_REFERRER_POLICY = "same-origin"
 
 # Enable HTTPS-only cookies automatically when DEBUG is False in production
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_SSL_REDIRECT = True

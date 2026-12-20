@@ -11,6 +11,9 @@ urlpatterns = [
     path("process/", views.process, name="process"),
     path("contact/", views.contact, name="contact"),
     path("careers/", views.careers, name="careers"),
+    path("terms/", views.terms, name="terms"),
+    path("privacy/", views.privacy, name="privacy"),
+    path("refund-policy/", views.refund_policy, name="refund_policy"),
     path("api/chatbot/", views.chatbot_api, name="chatbot_api"),
     path("api/enquiry/", views.enquiry_api, name="enquiry_api"),
     # Custom Viswik Admin Panel

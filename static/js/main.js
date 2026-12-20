@@ -886,4 +886,45 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+
+  // 13. Cookie Consent Banner
+  var cookieBanner = document.getElementById("cookieBanner");
+  var cookieAcceptBtn = document.getElementById("cookieAcceptBtn");
+  var cookieDeclineBtn = document.getElementById("cookieDeclineBtn");
+
+  if (cookieBanner) {
+    var savedChoice = null;
+    try { savedChoice = localStorage.getItem("viswik_cookie_choice"); } catch (e) {}
+    if (!savedChoice) {
+      cookieBanner.hidden = false;
+    }
+
+    function setCookieChoice(choice) {
+      try { localStorage.setItem("viswik_cookie_choice", choice); } catch (e) {}
+      cookieBanner.hidden = true;
+    }
+
+    if (cookieAcceptBtn) cookieAcceptBtn.addEventListener("click", function () { setCookieChoice("accepted"); });
+    if (cookieDeclineBtn) cookieDeclineBtn.addEventListener("click", function () { setCookieChoice("declined"); });
+  }
+
+  // 14. Confirmation Dialog when Closing Tab / Leaving Site
+  var isInternalNav = false;
+  document.addEventListener("click", function (ev) {
+    var link = ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (href.startsWith("/") || href.startsWith("#") || href.startsWith(window.location.origin)) {
+      isInternalNav = true;
+    }
+  });
+  document.addEventListener("submit", function () {
+    isInternalNav = true;
+  });
+  window.addEventListener("beforeunload", function (ev) {
+    if (isInternalNav) return;
+    ev.preventDefault();
+    ev.returnValue = "Are you sure you want to leave Viswik?";
+    return ev.returnValue;
+  });
 });
