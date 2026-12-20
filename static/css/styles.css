@@ -1940,7 +1940,7 @@ textarea.form-control {
 .hc-overlay {
   position: absolute;
   inset: 0;
-  background-color: #2E6F40;
+  background: linear-gradient(145deg, #0B1730 0%, #1E3A8A 65%, #2563EB 100%);
   color: #FFFFFF;
   padding: 20px 18px;
   display: flex;
@@ -1964,7 +1964,7 @@ textarea.form-control {
 }
 
 .hc-overlay-stars {
-  color: #FDE047;
+  color: #38BDF8;
   letter-spacing: 2px;
 }
 
@@ -1984,7 +1984,7 @@ textarea.form-control {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #FFFFFF;
+  background-color: var(--accent);
   color: #0B1730;
   display: inline-flex;
   align-items: center;
@@ -2001,7 +2001,18 @@ textarea.form-control {
 
 .hc-overlay-author span {
   font-size: 0.74rem;
-  color: #DCFCE7;
+  color: #BAE6FD;
+}
+
+.hc-flag-icon {
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-left: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .hc-meta {

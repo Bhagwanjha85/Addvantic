@@ -147,6 +147,35 @@ class Testimonial(models.Model):
                 return [{"media_type": "image", "url": self.image_file.url}]
         return [{"media_type": m.media_type, "url": m.external_url or m.file.url} for m in items]
 
+    def country_code(self):
+        c = (self.country or "").strip().lower()
+        mapping = {
+            "india": "in", "in": "in",
+            "usa": "us", "us": "us", "united states": "us", "america": "us",
+            "uk": "gb", "gb": "gb", "united kingdom": "gb", "england": "gb", "britain": "gb",
+            "uae": "ae", "dubai": "ae", "united arab emirates": "ae",
+            "canada": "ca", "ca": "ca",
+            "australia": "au", "au": "au",
+            "germany": "de", "de": "de",
+            "france": "fr", "fr": "fr",
+            "singapore": "sg", "sg": "sg",
+            "japan": "jp", "jp": "jp",
+            "china": "cn", "cn": "cn",
+            "nepal": "np", "np": "np",
+            "bangladesh": "bd", "bd": "bd",
+            "sri lanka": "lk", "lk": "lk",
+            "pakistan": "pk", "pk": "pk",
+            "russia": "ru", "ru": "ru",
+            "brazil": "br", "br": "br",
+            "south africa": "za", "za": "za",
+            "saudi arabia": "sa", "ksa": "sa",
+            "italy": "it", "it": "it",
+            "spain": "es", "es": "es",
+            "netherlands": "nl", "nl": "nl",
+            "new zealand": "nz", "nz": "nz",
+        }
+        return mapping.get(c, c if len(c) == 2 and c.isalpha() else "in")
+
     def __str__(self):
         return f"{self.name} ({self.occupation})"
 
