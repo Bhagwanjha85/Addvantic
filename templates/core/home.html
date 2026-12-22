@@ -74,108 +74,145 @@
   </div>
 </section>
 
-<!-- Who We Serve -->
+<!-- Our Services Overview (Full details on Services page) -->
 <section class="section section-offwhite">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">Built for Every</span> Ambition</h2>
-      <p class="section-subtitle">Focused solutions tailored to your goals, timeline, and budget.</p>
+      <h2 class="section-title"><span class="hl-accent">Our Services</span></h2>
+      <p class="section-subtitle">Complete IT solutions built for growth—click any service to explore full details on our Services page.</p>
     </div>
 
     <div class="grid-3">
-      <article class="card">
-        <div>
-          <h3 class="card-title"><span class="hl-sub">Students &amp; Learners</span></h3>
-          <p class="card-text">Final-year software, robotics, and IoT prototypes with clear documentation and walkthroughs.</p>
+      <a href="{% url 'services' %}" class="card home-service-card">
+        <div class="service-card-top">
+          <span class="service-icon-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
         </div>
-        <div class="mt-16">
-          <a href="{% url 'clients' %}" class="btn btn-outline">Student Solutions</a>
-        </div>
-      </article>
+        <h3 class="card-title">Web Development</h3>
+        <p class="card-text">Responsive, SEO-ready websites built for smooth experiences and lasting online growth.</p>
+        <span class="home-svc-link">View Details &rarr;</span>
+      </a>
 
-      <article class="card">
-        <div>
-          <h3 class="card-title"><span class="hl-sub">Businesses &amp; Organizations</span></h3>
-          <p class="card-text">Company websites, e-commerce stores, billing/CRM tools, and shop-floor automation.</p>
+      <a href="{% url 'services' %}" class="card home-service-card">
+        <div class="service-card-top">
+          <span class="service-icon-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </span>
         </div>
-        <div class="mt-16">
-          <a href="{% url 'clients' %}" class="btn btn-outline">Business Solutions</a>
-        </div>
-      </article>
+        <h3 class="card-title">App Development</h3>
+        <p class="card-text">Fast, secure, and engaging custom mobile apps designed to attract and retain users.</p>
+        <span class="home-svc-link">View Details &rarr;</span>
+      </a>
 
-      <article class="card">
-        <div>
-          <h3 class="card-title"><span class="hl-sub">Working Professionals</span></h3>
-          <p class="card-text">Personal brand portals, appointment tools, and custom productivity utilities.</p>
+      <a href="{% url 'services' %}" class="card home-service-card">
+        <div class="service-card-top">
+          <span class="service-icon-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </span>
         </div>
-        <div class="mt-16">
-          <a href="{% url 'clients' %}" class="btn btn-outline">Professional Solutions</a>
+        <h3 class="card-title">ERP Solutions</h3>
+        <p class="card-text">Smart ERP systems that simplify workflows, boost efficiency, and give real-time insights.</p>
+        <span class="home-svc-link">View Details &rarr;</span>
+      </a>
+
+      <a href="{% url 'services' %}" class="card home-service-card">
+        <div class="service-card-top">
+          <span class="service-icon-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
         </div>
-      </article>
+        <h3 class="card-title">CRM Solutions</h3>
+        <p class="card-text">Manage customers, automate sales follow-ups, and build stronger relationships easily.</p>
+        <span class="home-svc-link">View Details &rarr;</span>
+      </a>
+
+      <a href="{% url 'services' %}" class="card home-service-card">
+        <div class="service-card-top">
+          <span class="service-icon-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </span>
+        </div>
+        <h3 class="card-title">SEO</h3>
+        <p class="card-text">Proven strategies to rank higher on Google, grow organic traffic, and boost visibility.</p>
+        <span class="home-svc-link">View Details &rarr;</span>
+      </a>
+
+      <a href="{% url 'services' %}" class="card home-service-card">
+        <div class="service-card-top">
+          <span class="service-icon-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+        </div>
+        <h3 class="card-title">Social Media Marketing</h3>
+        <p class="card-text">Engaging campaigns that grow your brand voice, reach the right audience, and drive leads.</p>
+        <span class="home-svc-link">View Details &rarr;</span>
+      </a>
+    </div>
+
+    <div class="mt-24" style="text-align: center;">
+      <a href="{% url 'services' %}" class="btn btn-primary">Explore All Services &amp; Technologies</a>
     </div>
   </div>
 </section>
 
-<!-- Software & Digital Solutions Showcase -->
+<!-- Why Choose Us (with custom animated SVG illustration) -->
 <section class="section section-white">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">Software &amp; Digital Solutions</span> Built to Order</h2>
-      <p class="section-subtitle">Fast, secure, and user-friendly software tailored to your exact workflow.</p>
-    </div>
+    <div class="why-choose-grid">
+      <div>
+        <div class="section-header" style="margin-bottom: 22px;">
+          <h2 class="section-title"><span class="hl-accent">Why Choose Us</span></h2>
+          <p class="section-subtitle">Practical engineering, honest pricing, and direct communication from day one.</p>
+        </div>
 
-    {% if home_showcases %}
-      {% for item in home_showcases %}
-      <div class="editorial-grid {% if not forloop.first %}mt-32{% endif %} mb-24">
-        <div>
-          <h3 class="card-title"><span class="hl-sub">{{ item.title }}</span></h3>
-          <p class="card-text card-clamp">{{ item.description }}</p>
-          {% if item.description|length > 130 %}
-            <button type="button" class="read-more-link js-read-more" data-title="{{ item.title }}">Read More &rarr;</button>
-          {% endif %}
-          <div class="js-full-content" hidden>{{ item.description|simple_format }}</div>
-          {% for pt in item.points_list %}
-            <div class="open-item">{{ pt }}</div>
-          {% endfor %}
-        </div>
-        <div>
-          {% if item.media_items %}
-            <div class="media-slider">
-              {% for m in item.media_items %}
-                <div class="media-slide {% if forloop.first %}active{% endif %}">
-                  {% if m.media_type == 'video' %}
-                    <video class="project-thumb" style="height: 250px;" autoplay muted loop playsinline controls><source src="{{ m.url }}" type="video/mp4"></video>
-                  {% else %}
-                    <img src="{{ m.url }}" alt="{{ item.title }}" class="project-thumb js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.description }}" style="height: 250px; cursor: zoom-in;">
-                    <button type="button" class="zoom-toggle-btn js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.description }}">View Full</button>
-                  {% endif %}
-                </div>
-              {% endfor %}
-              {% if item.media_items|length > 1 %}
-                <button type="button" class="media-arrow media-arrow-prev" aria-label="Previous media">&lsaquo;</button>
-                <button type="button" class="media-arrow media-arrow-next" aria-label="Next media">&rsaquo;</button>
-              {% endif %}
+        <div class="why-points-list">
+          <div class="why-point">
+            <span class="why-point-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <strong>Built Around Your Real Goal</strong>
+              <p>We listen first and design simple, fast solutions tailored to your workflow—never bloated templates.</p>
             </div>
-          {% else %}
-            <img src="{{ item.image_url }}" alt="{{ item.title }}" class="project-thumb" style="height: 250px;">
-          {% endif %}
+          </div>
+
+          <div class="why-point">
+            <span class="why-point-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <strong>Secure, Clean &amp; Scalable</strong>
+              <p>Every website, app, ERP, or CRM follows strong security practices and clean code that grows with you.</p>
+            </div>
+          </div>
+
+          <div class="why-point">
+            <span class="why-point-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <strong>Transparent Pricing &amp; Timely Delivery</strong>
+              <p>Clear quotes upfront with software starting from INR 2,000 + hosting and honest milestone timelines.</p>
+            </div>
+          </div>
+
+          <div class="why-point">
+            <span class="why-point-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <strong>Direct One-on-One Support</strong>
+              <p>Talk directly to the people building your project—with updates, maintenance, and help anytime you need it.</p>
+            </div>
+          </div>
         </div>
       </div>
-      {% endfor %}
-    {% else %}
-    <div class="editorial-grid mb-24">
-      <div>
-        <h3 class="card-title"><span class="hl-sub">Websites, Applications &amp; Custom Software</span></h3>
-        <p class="card-text">Clean, scalable digital products built to match your exact goals.</p>
-        <div class="open-item"><strong>Websites &amp; Portals:</strong> Business, educational, and personal websites</div>
-        <div class="open-item"><strong>Web &amp; Mobile Apps:</strong> Management dashboards, e-commerce, and ordering</div>
-        <div class="open-item"><strong>Backend &amp; Automation:</strong> Databases, APIs, and workflow scripts</div>
-      </div>
-      <div>
-        <img src="{% static 'images/project-web.svg' %}" alt="Sample Software and Web Dashboard" class="project-thumb" style="height: 250px;">
+
+      <div class="why-visual-wrap">
+        <img src="{% static 'images/why-choose-viswik.svg' %}" alt="Animated Viswik IT solutions illustration" class="why-visual-img" width="540" height="420">
       </div>
     </div>
-    {% endif %}
   </div>
 </section>
 
