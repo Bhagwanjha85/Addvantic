@@ -35,11 +35,7 @@
             {% endif %}
             <div class="js-full-content" hidden>{{ svc.description|simple_format }}</div>
             {% if svc.features_list %}
-              <div class="service-feature-stack">
-                {% for f in svc.features_list %}
-                  <div class="service-feature-line">{{ f }}</div>
-                {% endfor %}
-              </div>
+              <p class="card-text mt-16">{% for f in svc.features_list %}{{ f }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
             {% endif %}
           </div>
         </article>

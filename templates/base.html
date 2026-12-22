@@ -57,27 +57,11 @@
       <div id="navZone" class="nav-zone">
         <nav id="siteNav" class="site-nav" aria-label="Primary Navigation">
           <a href="{% url 'home' %}" class="nav-link {% if active_page == 'home' %}active{% endif %}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
-
-          <div class="nav-dropdown">
-            <button type="button"
-              class="nav-link nav-drop-btn {% if active_page == 'services' or active_page == 'industries' or active_page == 'process' %}active{% endif %}">
-              <span>Services</span>
-              <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="nav-drop-menu">
-              <a href="{% url 'services' %}" class="nav-drop-item">Our Services</a>
-              <a href="{% url 'industries' %}" class="nav-drop-item">Industries</a>
-              <a href="{% url 'process' %}" class="nav-drop-item">Process &amp; FAQ</a>
-            </div>
-          </div>
-
+          <a href="{% url 'services' %}" class="nav-link {% if active_page == 'services' %}active{% endif %}" {% if active_page == 'services' %}aria-current="page"{% endif %}>Services</a>
           <a href="{% url 'portfolio' %}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}" {% if active_page == 'portfolio' %}aria-current="page"{% endif %}>Work</a>
-
+          <a href="{% url 'industries' %}" class="nav-link {% if active_page == 'industries' %}active{% endif %}" {% if active_page == 'industries' %}aria-current="page"{% endif %}>Industries</a>
+          <a href="{% url 'process' %}" class="nav-link {% if active_page == 'process' %}active{% endif %}" {% if active_page == 'process' %}aria-current="page"{% endif %}>Process</a>
           <a href="{% url 'about' %}" class="nav-link {% if active_page == 'about' %}active{% endif %}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About</a>
-
           <a href="{% url 'contact' %}" class="nav-link {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
         </nav>
       </div>
