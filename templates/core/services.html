@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% load format_text %}
 
-{% block title %}Our Services | Viswik — Software Starting from INR 2,000 + Hosting{% endblock %}
+{% block title %}Our Services | Viswik — Web, App, ERP, CRM, SEO &amp; IT Solutions{% endblock %}
+{% block meta_description %}We offer all kinds of IT solutions: responsive web development, custom mobile app development, ERP, CRM, SEO, social media marketing, IoT/robotics, and ongoing software maintenance.{% endblock %}
 
 {% block content %}
 <section class="page-banner">
@@ -9,7 +10,7 @@
     <div class="breadcrumb">Home / Our Services</div>
     <h1 class="page-banner-title">Our Services</h1>
     <p class="page-banner-desc">
-      Organized, step-by-step engineering services across software, websites, applications, and custom hardware—built strictly around client demand.
+      We are offering all kinds of IT solutions services—custom websites, mobile apps, ERP, CRM, SEO, and social media marketing built for real business growth.
     </p>
   </div>
 </section>
@@ -17,14 +18,14 @@
 <section class="section section-white">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">Complete Services:</span> Business Suggestion to Maintenance</h2>
-      <p class="section-subtitle">Choose a single service or complete end-to-end software support. Contact anytime.</p>
+      <h2 class="section-title"><span class="hl-accent">We are Offering All Kinds of</span> IT Solutions Services.</h2>
+      <p class="section-subtitle">Practical, SEO-ready digital products and growth services designed around your goals, timeline, and budget.</p>
     </div>
 
     <div class="grid-3">
       {% if service_items %}
         {% for svc in service_items %}
-        <article class="card">
+        <article class="card service-card-it">
           <div>
             {% if svc.badge_label %}<span class="seq-num">{{ svc.badge_label }}</span>{% endif %}
             <h3 class="card-title"><span class="hl-sub">{{ svc.title }}</span></h3>
@@ -48,147 +49,210 @@
         </article>
         {% endfor %}
       {% else %}
-      <article class="card">
+      <article class="card service-card-it">
         <div>
-          <span class="seq-num">SERVICE 01 &bull; FROM ₹2,000</span>
-          <h3 class="card-title"><span class="hl-sub">Website Development</span></h3>
-          <p class="card-text">Simple, fast, and responsive websites and custom software tailored for businesses, professionals, institutions, and students.</p>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="seq-num">01 &bull; FROM ₹2,000</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">Web Development</span></h3>
+          <p class="card-text">Responsive, SEO-ready websites that deliver smooth user experiences, load fast on every device, and help your business grow online.</p>
           <ul class="clean-list">
-            <li>Company &amp; organization websites</li>
-            <li>Personal portfolios &amp; resumes</li>
-            <li>Educational &amp; event portals</li>
-            <li>Clean layouts, zero clutter</li>
+            <li>Business websites, landing pages &amp; portals</li>
+            <li>Custom web apps &amp; e-commerce stores</li>
+            <li>Mobile-friendly, fast &amp; secure architecture</li>
+            <li>Clean UI built for search engine ranking</li>
           </ul>
         </div>
         <div class="tag-row">
           <span class="tag tag-yellow">From ₹2,000 + Hosting</span>
-          <span class="tag">Django / HTML</span>
+          <span class="tag">SEO-Ready</span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card service-card-it">
         <div>
-          <span class="seq-num">SERVICE 02</span>
-          <h3 class="card-title"><span class="hl-sub">Custom Software &amp; Web Apps</span></h3>
-          <p class="card-text">Tailored software systems designed to manage data, users, billing, inventory, and operations.</p>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </span>
+            <span class="seq-num">02 &bull; MOBILE APPS</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">App Development</span></h3>
+          <p class="card-text">Custom mobile apps that are fast, secure, and engaging—built to attract new users, simplify tasks, and keep customers coming back.</p>
           <ul class="clean-list">
-            <li>Desktop &amp; browser-based tools</li>
-            <li>Admin dashboards &amp; reporting</li>
-            <li>Database design &amp; APIs</li>
-            <li>Role-based user access</li>
+            <li>Android, iOS &amp; cross-platform mobile apps</li>
+            <li>Booking, delivery &amp; customer service apps</li>
+            <li>Offline-friendly utilities for field teams</li>
+            <li>Smooth onboarding &amp; app store readiness</li>
           </ul>
         </div>
         <div class="tag-row">
-          <span class="tag">Web Apps</span>
-          <span class="tag">Databases</span>
+          <span class="tag">Android &amp; iOS</span>
+          <span class="tag">Flutter</span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card service-card-it">
         <div>
-          <span class="seq-num">SERVICE 03</span>
-          <h3 class="card-title"><span class="hl-sub">Mobile &amp; Client Applications</span></h3>
-          <p class="card-text">Practical applications built for customers, field staff, students, and internal teams.</p>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </span>
+            <span class="seq-num">03 &bull; ENTERPRISE</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">ERP Solutions</span></h3>
+          <p class="card-text">Powerful ERP systems that simplify daily workflows, connect departments, boost team efficiency, and give you real-time business insights.</p>
           <ul class="clean-list">
-            <li>Android &amp; cross-platform apps</li>
-            <li>Booking, tracking &amp; service apps</li>
-            <li>Offline-friendly field utilities</li>
-            <li>Clean user onboarding</li>
+            <li>Inventory, billing &amp; purchase tracking</li>
+            <li>HR, attendance &amp; role-based approvals</li>
+            <li>Live dashboards &amp; automated reports</li>
+            <li>Secure database &amp; multi-branch access</li>
           </ul>
         </div>
         <div class="tag-row">
-          <span class="tag">Mobile Apps</span>
-          <span class="tag">Utilities</span>
+          <span class="tag">Workflow Automation</span>
+          <span class="tag">Real-Time Data</span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card service-card-it">
         <div>
-          <span class="seq-num">SERVICE 04</span>
-          <h3 class="card-title"><span class="hl-sub">Hardware &amp; Embedded Systems</span></h3>
-          <p class="card-text">Physical hardware builds, sensor networks, and custom electronics matched to your specifications.</p>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="seq-num">04 &bull; SALES &amp; LEADS</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">CRM Solutions</span></h3>
+          <p class="card-text">Smart CRM solutions that help you manage customers, automate sales follow-ups, track deal pipelines, and build stronger relationships.</p>
           <ul class="clean-list">
-            <li>Microcontroller &amp; IoT prototypes</li>
-            <li>Sensor integration &amp; calibration</li>
-            <li>Power, relay &amp; display modules</li>
-            <li>Hardware-to-cloud data sync</li>
+            <li>Lead capture, tagging &amp; pipeline stages</li>
+            <li>Automated reminders &amp; client follow-ups</li>
+            <li>Customer history &amp; support ticket logs</li>
+            <li>Conversion reports &amp; team performance</li>
           </ul>
         </div>
         <div class="tag-row">
-          <span class="tag">IoT</span>
-          <span class="tag">Embedded</span>
+          <span class="tag">Lead Management</span>
+          <span class="tag">Sales Automation</span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card service-card-it">
         <div>
-          <span class="seq-num">SERVICE 05</span>
-          <h3 class="card-title"><span class="hl-sub">Robotics &amp; Automation</span></h3>
-          <p class="card-text">Automated mechanical-digital setups for factories, labs, research teams, and academic projects.</p>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </span>
+            <span class="seq-num">05 &bull; SEARCH GROWTH</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">SEO</span></h3>
+          <p class="card-text">Proven search engine optimization strategies to rank higher on Google, attract steady organic traffic, and grow your brand visibility.</p>
           <ul class="clean-list">
-            <li>Motor control &amp; robotic assemblies</li>
-            <li>Process &amp; workflow automation</li>
-            <li>Monitoring &amp; safety alert rigs</li>
-            <li>Custom control interfaces</li>
+            <li>On-page, off-page &amp; technical SEO audits</li>
+            <li>Keyword research &amp; content optimization</li>
+            <li>Local SEO &amp; Google Business ranking</li>
+            <li>Page speed, indexing &amp; schema setup</li>
           </ul>
         </div>
         <div class="tag-row">
-          <span class="tag">Robotics</span>
+          <span class="tag tag-yellow">Google Ranking</span>
+          <span class="tag">Organic Traffic</span>
+        </div>
+      </article>
+
+      <article class="card service-card-it">
+        <div>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <span class="seq-num">06 &bull; BRAND REACH</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">Social Media Marketing</span></h3>
+          <p class="card-text">Engaging campaigns to grow your brand voice, reach the right audience, boost trust, and turn everyday followers into loyal customers.</p>
+          <ul class="clean-list">
+            <li>Content calendars &amp; scroll-stopping creatives</li>
+            <li>Instagram, Facebook &amp; LinkedIn campaigns</li>
+            <li>Targeted paid ads &amp; audience growth</li>
+            <li>Monthly reach, click &amp; lead reporting</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Brand Visibility</span>
+          <span class="tag">Lead Campaigns</span>
+        </div>
+      </article>
+
+      <article class="card service-card-it">
+        <div>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+            </span>
+            <span class="seq-num">07 &bull; SMART SYSTEMS</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">Hardware, IoT &amp; Robotics</span></h3>
+          <p class="card-text">Custom electronics, sensor networks, and automated robotics setups connected directly to live web dashboards for labs and industry.</p>
+          <ul class="clean-list">
+            <li>Microcontroller &amp; IoT device prototyping</li>
+            <li>Motor control &amp; workflow automation rigs</li>
+            <li>Sensor calibration &amp; safety alert systems</li>
+            <li>Hardware-to-cloud live data sync</li>
+          </ul>
+        </div>
+        <div class="tag-row">
+          <span class="tag">IoT &amp; Embedded</span>
           <span class="tag">Automation</span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card service-card-it">
         <div>
-          <span class="seq-num">SERVICE 06</span>
-          <h3 class="card-title"><span class="hl-sub">Student &amp; Research Projects</span></h3>
-          <p class="card-text">Structured project development and technical guidance for academic and research goals.</p>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <span class="seq-num">08 &bull; ACADEMIC &amp; R&amp;D</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">Student &amp; Patent-Ready R&amp;D</span></h3>
+          <p class="card-text">Structured software and hardware proof-of-concept builds with clear documentation, diagrams, and walkthroughs for academic and research teams.</p>
           <ul class="clean-list">
             <li>Final-year &amp; patent-ready PoC builds</li>
-            <li>Architecture diagrams &amp; technical claims support</li>
-            <li>Clear documentation &amp; code walkthroughs</li>
-            <li>Prototype demonstration prep</li>
+            <li>Architecture diagrams &amp; IP-safe workflows</li>
+            <li>Complete source code &amp; guided walkthroughs</li>
+            <li>Demo preparation &amp; testing support</li>
           </ul>
         </div>
         <div class="tag-row">
           <span class="tag">Academic</span>
-          <span class="tag">R&amp;D</span>
+          <span class="tag">Patent PoC</span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card service-card-it">
         <div>
-          <span class="seq-num">SERVICE 07</span>
-          <h3 class="card-title"><span class="hl-sub">Business Suggestion &amp; Planning</span></h3>
-          <p class="card-text">Practical guidance to help you turn a rough idea into a clear, cost-effective software or hardware plan.</p>
+          <div class="service-card-top">
+            <span class="service-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="seq-num">09 &bull; POST-LAUNCH</span>
+          </div>
+          <h3 class="card-title"><span class="hl-sub">Maintenance &amp; Support</span></h3>
+          <p class="card-text">Reliable ongoing support after launch—keeping your websites, software, ERP, CRM, and connected devices fast, updated, and secure.</p>
           <ul class="clean-list">
-            <li>Choosing the right tech &amp; budget</li>
-            <li>Feature roadmap &amp; scope clarity</li>
-            <li>Digital workflow suggestions for businesses</li>
-            <li>Hardware component &amp; feasibility advice</li>
-          </ul>
-        </div>
-        <div class="tag-row">
-          <span class="tag tag-yellow">Consulting</span>
-          <span class="tag">Planning</span>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="seq-num">SERVICE 08</span>
-          <h3 class="card-title"><span class="hl-sub">Maintenance &amp; Ongoing Support</span></h3>
-          <p class="card-text">Long-term reliability after launch—keeping your websites, software, and hardware running smoothly.</p>
-          <ul class="clean-list">
-            <li>Website updates, backups &amp; security checks</li>
-            <li>Software bug fixes &amp; feature additions</li>
-            <li>Database tuning &amp; hosting support</li>
+            <li>Regular updates, backups &amp; security checks</li>
+            <li>Bug fixes, feature upgrades &amp; UI tuning</li>
+            <li>Database optimization &amp; hosting help</li>
             <li>Hardware troubleshooting &amp; recalibration</li>
           </ul>
         </div>
         <div class="tag-row">
           <span class="tag tag-dark">Maintenance</span>
-          <span class="tag">Support</span>
+          <span class="tag">Ongoing Care</span>
         </div>
       </article>
       {% endif %}
@@ -196,57 +260,76 @@
   </div>
 </section>
 
-<section class="section section-sand-tint">
+<!-- Animated Technology Stack Section -->
+<section class="section section-offwhite tech-stack-section" aria-labelledby="techStackHeading">
   <div class="container">
-    <div class="section-header">
-      <span class="section-label">02 / SERVICE MATRIX</span>
-      <h2 class="section-title"><span class="hl-yellow">What You Receive</span> by Requirement Type</h2>
-      <p class="section-subtitle">A clear comparison of deliverables whether you need software only, hardware only, or both combined.</p>
+    <div class="section-header" style="margin-left: auto; margin-right: auto; text-align: center;">
+      <h2 id="techStackHeading" class="section-title"><span class="hl-accent">Technologies</span> We Build With</h2>
+      <p class="section-subtitle">Modern, battle-tested languages, frameworks, databases, and cloud tools powering every Viswik project.</p>
+    </div>
+  </div>
+
+  <div class="tech-marquee-wrap" aria-label="Technology icons showcase">
+    <!-- Row 1: Core Languages & Frameworks -->
+    <div class="tech-marquee-row">
+      <div class="tech-marquee-track">
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" loading="lazy" width="44" height="44"><span>Python</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="Django" loading="lazy" width="44" height="44"><span>Django</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" width="44" height="44"><span>HTML5</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" width="44" height="44"><span>CSS3</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" width="44" height="44"><span>JavaScript</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy" width="44" height="44"><span>TypeScript</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" loading="lazy" width="44" height="44"><span>React</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" width="44" height="44"><span>Node.js</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" loading="lazy" width="44" height="44"><span>Bootstrap</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy" width="44" height="44"><span>Tailwind</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter" loading="lazy" width="44" height="44"><span>Flutter</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="Android" loading="lazy" width="44" height="44"><span>Android</span></div>
+        <!-- Seamless loop clone -->
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy" width="44" height="44"><span>Python</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" alt="" loading="lazy" width="44" height="44"><span>Django</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy" width="44" height="44"><span>HTML5</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy" width="44" height="44"><span>CSS3</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy" width="44" height="44"><span>JavaScript</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy" width="44" height="44"><span>TypeScript</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy" width="44" height="44"><span>React</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" loading="lazy" width="44" height="44"><span>Node.js</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="" loading="lazy" width="44" height="44"><span>Bootstrap</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy" width="44" height="44"><span>Tailwind</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="" loading="lazy" width="44" height="44"><span>Flutter</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" alt="" loading="lazy" width="44" height="44"><span>Android</span></div>
+      </div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Service Track</th>
-            <th>Best For</th>
-            <th>Key Deliverables</th>
-            <th>Support Included</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Track 01: Website / Portal (Starting ₹2,000)</strong></td>
-            <td>Businesses, Professionals, Institutions, Students</td>
-            <td>Multi-page website, responsive layout, contact form, clean structure</td>
-            <td>Deployment help &amp; maintenance support</td>
-          </tr>
-          <tr>
-            <td><strong>Track 02: Software / Application</strong></td>
-            <td>SMEs, E-commerce, Healthcare, IT, Gov Units</td>
-            <td>Working application, database schema, user guide, tested source code</td>
-            <td>Bug fixes &amp; feature updates</td>
-          </tr>
-          <tr>
-            <td><strong>Track 03: Hardware Prototype</strong></td>
-            <td>Students, Research Labs, Robotics, Manufacturing</td>
-            <td>Assembled circuit/unit, firmware, component list, wiring diagram</td>
-            <td>Testing &amp; calibration guidance</td>
-          </tr>
-          <tr>
-            <td><strong>Track 04: Integrated System (Both)</strong></td>
-            <td>Automation, Telecom, Industrial, Smart Systems</td>
-            <td>Connected hardware device + dashboard software + live data flow</td>
-            <td>End-to-end setup &amp; maintenance</td>
-          </tr>
-          <tr>
-            <td><strong>Track 05: Business Suggestion &amp; Maintenance</strong></td>
-            <td>New Ideas &amp; Existing Website/Software Owners</td>
-            <td>Idea review, technical roadmap, upgrades, backups &amp; bug fixes</td>
-            <td>Ongoing monthly or on-demand support</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- Row 2: Databases, DevOps, Hardware & Growth Tools -->
+    <div class="tech-marquee-row">
+      <div class="tech-marquee-track tech-marquee-reverse">
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy" width="44" height="44"><span>PostgreSQL</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="SQLite" loading="lazy" width="44" height="44"><span>SQLite</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" width="44" height="44"><span>MySQL</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="Redis" loading="lazy" width="44" height="44"><span>Redis</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI" loading="lazy" width="44" height="44"><span>FastAPI</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" loading="lazy" width="44" height="44"><span>Docker</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" loading="lazy" width="44" height="44"><span>Git</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" loading="lazy" width="44" height="44"><span>GitHub</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux" loading="lazy" width="44" height="44"><span>Linux</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/arduino/arduino-original.svg" alt="Arduino" loading="lazy" width="44" height="44"><span>Arduino</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" loading="lazy" width="44" height="44"><span>Figma</span></div>
+        <div class="tech-icon-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" alt="Google SEO &amp; Analytics" loading="lazy" width="44" height="44"><span>Google SEO</span></div>
+        <!-- Seamless loop clone -->
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy" width="44" height="44"><span>PostgreSQL</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" alt="" loading="lazy" width="44" height="44"><span>SQLite</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy" width="44" height="44"><span>MySQL</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" loading="lazy" width="44" height="44"><span>Redis</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="" loading="lazy" width="44" height="44"><span>FastAPI</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy" width="44" height="44"><span>Docker</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy" width="44" height="44"><span>Git</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" loading="lazy" width="44" height="44"><span>GitHub</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" loading="lazy" width="44" height="44"><span>Linux</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/arduino/arduino-original.svg" alt="" loading="lazy" width="44" height="44"><span>Arduino</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" loading="lazy" width="44" height="44"><span>Figma</span></div>
+        <div class="tech-icon-card" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" alt="" loading="lazy" width="44" height="44"><span>Google SEO</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -255,7 +338,7 @@
   <div class="container">
     <h2 class="section-title">Need a Custom Combination?</h2>
     <p class="card-text" style="max-width: 680px;">
-      Tell us what you want to build—software, hardware, or both. We will reply with a simple, clear plan. Contact anytime.
+      Tell us what you want to build—a website, mobile app, ERP/CRM system, SEO campaign, or hardware setup. We will reply with a simple, clear plan. Contact anytime.
     </p>
     <div class="btn-group mt-24">
       <a href="{% url 'contact' %}" class="btn btn-primary">Discuss Your Requirement</a>

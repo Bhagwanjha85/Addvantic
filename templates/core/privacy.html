@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}Privacy Policy | Viswik{% endblock %}
+{% block title %}Privacy &amp; Refund Policy | Viswik{% endblock %}
 
 {% block content %}
 <section class="page-banner">
   <div class="container">
     <div class="breadcrumb">Home / Privacy Policy</div>
-    <h1 class="page-banner-title">Privacy Policy</h1>
-    <p class="page-banner-desc">How Viswik collects, uses, and protects your information when you visit our website.</p>
+    <h1 class="page-banner-title">Privacy &amp; Refund Policy</h1>
+    <p class="page-banner-desc">How Viswik collects, uses, and protects your information—along with our transparent fee and refund terms.</p>
   </div>
 </section>
 
@@ -25,8 +25,20 @@
     <h2 class="card-title mt-24">4. Data Security</h2>
     <p class="card-text">We apply industry-standard protections including encrypted database connections, CSRF protection, secure session cookies, input sanitization, and rate limiting.</p>
 
-    <h2 class="card-title mt-24">5. Data Removal &amp; Contact</h2>
-    <p class="card-text">To request access, correction, or deletion of your submitted information, email <strong>viswiksoftware@gmail.com</strong>.</p>
+    <div class="policy-callout mt-24" id="fee-refund-policy">
+      <h2 class="card-title">5. Fee &amp; Refund Policy</h2>
+      <p class="card-text">We keep pricing clear and fair for every software, website, app, SEO, and IT services project:</p>
+      <ul class="clean-list mt-16">
+        <li><strong>Before Work Begins:</strong> If you cancel a project before development starts, any advance fee paid for development may be refunded after deducting applicable transaction or third-party charges.</li>
+        <li><strong>Milestone &amp; Custom Work Fees:</strong> Custom software and digital services involve dedicated engineering time. Once a milestone is completed, delivered, or approved, the fee for that milestone is non-refundable. Remaining unstarted milestones can be cancelled upon written request.</li>
+        <li><strong>Third-Party Charges:</strong> Payments made for domain names, hosting, SSL certificates, paid APIs, plugins, ad spend, or external subscriptions are non-refundable as governed by each provider's policy.</li>
+        <li><strong>Refund Processing Time:</strong> Approved refunds are processed back to the original payment method within 5–7 business days.</li>
+      </ul>
+      <p class="card-text mt-16">For complete cancellation details, see our <a href="{% url 'refund_policy' %}" class="fmt-link">Refund &amp; Cancellation Policy</a>.</p>
+    </div>
+
+    <h2 class="card-title mt-24">6. Data Removal &amp; Contact</h2>
+    <p class="card-text">To request access, correction, or deletion of your submitted information—or for any billing and refund questions—email <strong>viswiksoftware@gmail.com</strong>.</p>
   </div>
 </section>
 {% endblock %}
