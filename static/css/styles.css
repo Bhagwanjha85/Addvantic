@@ -2912,17 +2912,25 @@ textarea.career-bw-input {
    ========================================================================== */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(26px);
+  transform: translateY(34px) scale(0.98);
   transition:
-    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 
+.scroll-reveal.reveal-from-right {
+  transform: translateX(36px) scale(0.97);
+}
+
+.scroll-reveal.reveal-from-left {
+  transform: translateX(-36px) scale(0.97);
+}
+
 .scroll-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {

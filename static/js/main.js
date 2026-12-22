@@ -930,7 +930,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 15. Smooth Scroll-Reveal Animations Across All Pages
   var revealTargets = document.querySelectorAll(
-    "main .section-header, main .card, main .editorial-grid > div, main .client-logo-item, main .policy-callout, main .faq-item, main .zigzag-step, main .home-black-band .container, main .page-banner .container"
+    "main .section-header, main .card, main .card-soft, main .card-sand, main .editorial-grid > div, main .client-logo-item, main .policy-callout, main .faq-item, main .zigzag-step, main .why-point, main .why-visual-wrap, main .tech-marquee-wrap, main .home-black-band .container, main .page-banner .container"
   );
 
   if (revealTargets.length > 0) {
@@ -938,13 +938,20 @@ document.addEventListener("DOMContentLoaded", function () {
     revealTargets.forEach(function (el) {
       if (el.closest(".hero-ref, .media-lightbox, .meeting-backdrop, .hc-track")) return;
       el.classList.add("scroll-reveal");
+      if (el.matches(".why-visual-wrap")) {
+        el.classList.add("reveal-from-right");
+      } else if (el.matches(".editorial-grid > div:first-child")) {
+        el.classList.add("reveal-from-left");
+      } else if (el.matches(".editorial-grid > div:last-child")) {
+        el.classList.add("reveal-from-right");
+      }
       if (el.parentElement) {
         var siblings = Array.prototype.slice.call(el.parentElement.children).filter(function (c) {
-          return c.matches && c.matches(".card, .client-logo-item, .faq-item, .zigzag-step");
+          return c.matches && c.matches(".card, .card-soft, .card-sand, .client-logo-item, .faq-item, .zigzag-step, .why-point");
         });
         var idx = siblings.indexOf(el);
         if (idx > 0) {
-          el.style.setProperty("--reveal-delay", Math.min(idx % 6, 5) * 70 + "ms");
+          el.style.setProperty("--reveal-delay", Math.min(idx % 6, 5) * 85 + "ms");
         }
       }
     });
@@ -963,12 +970,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
           });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+        { threshold: 0.12, rootMargin: "0px 0px -45px 0px" }
       );
 
       document.querySelectorAll(".scroll-reveal").forEach(function (el) {
         var rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.96) {
+        if (rect.top < window.innerHeight * 0.92) {
           el.classList.add("is-visible");
         } else {
           revealObserver.observe(el);
