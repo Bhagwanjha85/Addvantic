@@ -1,153 +1,372 @@
 {% extends "base.html" %}
 
-{% block title %}Careers | Viswik{% endblock %}
+{% block title %}Careers | Viswik — Open Positions &amp; Internships{% endblock %}
 
 {% block content %}
 <style>
-  .career-bw-page,
-  .career-bw-page * {
-    border-radius: 0 !important;
-    text-decoration: none !important;
-  }
-  .career-bw-hero {
-    background: #000000;
-    color: #FFFFFF;
-    padding: 58px 0;
-  }
-  .career-bw-hero h1 {
-    font-size: 2.3rem;
-    font-weight: 800;
-    color: #FFFFFF;
-    margin-bottom: 12px;
-  }
-  .career-bw-hero p {
-    font-size: 1.05rem;
-    color: #E5E5E5;
-    max-width: 680px;
-  }
-  .career-bw-body {
-    background: #FFFFFF;
-    color: #000000;
-    padding: 54px 0;
-  }
-  .career-bw-grid {
+  .career-stats-bar {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 44px;
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
   }
-  .career-bw-heading {
-    font-size: 1.55rem;
-    font-weight: 800;
-    color: #000000;
-    margin-bottom: 10px;
+  .career-stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(11, 23, 48, 0.04);
   }
-  .career-bw-sub {
-    font-size: 1rem;
+  .career-stat-card.is-open-stat {
+    border-color: var(--primary);
+    background: var(--accent-soft);
+  }
+  .career-stat-label {
+    font-size: 0.86rem;
     font-weight: 700;
-    color: #000000;
-    margin: 24px 0 8px;
+    color: var(--text-muted);
   }
-  .career-bw-text {
-    font-size: 0.96rem;
-    line-height: 1.7;
-    color: #111111;
-    margin-bottom: 10px;
+  .career-stat-num {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--secondary);
+    line-height: 1;
   }
-  .career-bw-meta {
+  .career-stat-card.is-open-stat .career-stat-num {
+    color: var(--primary);
+  }
+
+  .career-toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin: 14px 0 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg-offwhite);
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    margin-bottom: 24px;
+  }
+  .career-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .career-filter-btn {
+    padding: 8px 16px;
+    font-family: inherit;
     font-size: 0.85rem;
     font-weight: 700;
-    color: #000000;
+    color: var(--secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
-  .career-bw-meta span {
-    background: #F4F4F4;
-    padding: 6px 12px;
+  .career-filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
   }
-  .career-bw-form-wrap {
-    background: #F7F7F7;
-    padding: 28px;
+  .career-filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
   }
-  .career-bw-label {
+  .career-sort-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .career-sort-select {
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+  }
+  .career-sort-select:focus {
+    border-color: var(--primary);
+  }
+
+  .career-main-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .career-roles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .career-role-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .career-role-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 10px 24px rgba(11, 23, 48, 0.08);
+  }
+  .career-role-card.is-expanded {
+    border-color: var(--primary);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+  }
+  .career-role-summary {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 22px;
+    cursor: pointer;
+    font-family: inherit;
     display: block;
-    font-size: 0.85rem;
+  }
+  .career-role-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .career-status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .career-status-open {
+    background: #DCFCE7;
+    color: #166534;
+  }
+  .career-status-closed {
+    background: #E2E8F0;
+    color: #475569;
+  }
+  .career-role-date {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .career-role-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 6px;
+  }
+  .career-role-overview {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .career-role-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+  .career-role-toggle-hint {
+    color: var(--primary);
     font-weight: 700;
-    color: #000000;
-    margin-bottom: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .career-role-chevron {
+    transition: transform 0.22s ease;
+  }
+  .career-role-card.is-expanded .career-role-chevron {
+    transform: rotate(180deg);
+  }
+  .career-role-details {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid #E2E8F0;
+    background: var(--bg-offwhite);
+  }
+  .career-role-card.is-expanded .career-role-details {
+    display: block;
+  }
+  .career-detail-heading {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin: 18px 0 8px;
+  }
+  .career-detail-text {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+  .career-empty-state {
+    background: var(--bg-offwhite);
+    border: 1px dashed var(--border-subtle);
+    border-radius: 10px;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .career-form-card {
+    background: var(--bg-offwhite);
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 26px;
+    position: sticky;
+    top: 90px;
   }
   .career-bw-input {
     width: 100%;
     padding: 10px 12px;
     font-family: inherit;
     font-size: 0.94rem;
-    color: #000000;
-    background: #FFFFFF;
-    border: 1px solid #000000;
+    color: var(--text-main);
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
     outline: none;
     margin-bottom: 14px;
   }
-  .career-bw-btn {
-    display: inline-block;
-    width: 100%;
-    padding: 12px 18px;
-    background: #000000;
-    color: #FFFFFF;
-    border: 1px solid #000000;
-    font-family: inherit;
-    font-size: 0.92rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    cursor: pointer;
+  .career-bw-input:focus {
+    border-color: var(--primary);
+    background: var(--accent-soft);
   }
-  .career-bw-btn:hover {
-    background: #222222;
-  }
-  @media (max-width: 820px) {
-    .career-bw-grid {
+  @media (max-width: 900px) {
+    .career-stats-bar {
       grid-template-columns: 1fr;
+    }
+    .career-main-grid {
+      grid-template-columns: 1fr;
+    }
+    .career-form-card {
+      position: static;
     }
   }
 </style>
 
-<div class="career-bw-page">
-  <section class="career-bw-hero">
-    <div class="container">
-      <h1>Careers at Viswik</h1>
-      <p>Join our growing software team. We value clear execution, honest communication, and real-world ownership from day one.</p>
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">Home / Careers</div>
+    <h1 class="page-banner-title">Careers at Viswik</h1>
+    <p class="page-banner-desc">
+      Explore our open positions and internships. Click any role overview below to view full details and apply directly.
+    </p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <!-- Live Position Counts -->
+    <div class="career-stats-bar" aria-label="Position counts">
+      <div class="career-stat-card is-open-stat">
+        <span class="career-stat-label">Current Open Positions</span>
+        <span id="openCountNum" class="career-stat-num">1</span>
+      </div>
+      <div class="career-stat-card">
+        <span class="career-stat-label">Past / Closed Jobs</span>
+        <span id="closedCountNum" class="career-stat-num">0</span>
+      </div>
+      <div class="career-stat-card">
+        <span class="career-stat-label">Total Roles Listed</span>
+        <span id="totalCountNum" class="career-stat-num">1</span>
+      </div>
     </div>
-  </section>
 
-  <section class="career-bw-body">
-    <div class="container career-bw-grid">
-      <div>
-        <h2 class="career-bw-heading">Software Sales and Marketing Intern</h2>
-        <div class="career-bw-meta">
-          <span>Duration: 45 Days</span>
-          <span>Duration: 2 Months</span>
-          <span>Duration: 3 Months</span>
-          <span>Current Open Position</span>
-        </div>
-
-        <h3 class="career-bw-sub">Role &amp; Responsibilities</h3>
-        <p class="career-bw-text">Identify potential clients across students, startups, businesses, and organizations who need custom websites, software, or web applications.</p>
-        <p class="career-bw-text">Present Viswik services clearly over calls, messages, and meetings, understand client goals, and coordinate requirements with the development team.</p>
-        <p class="career-bw-text">Plan and run practical digital outreach campaigns, manage follow-ups systematically, and maintain clean lead records.</p>
-        <p class="career-bw-text">Support brand visibility, client onboarding, and partnership discussions across India.</p>
-
-        <h3 class="career-bw-sub">Benefits &amp; Opportunities</h3>
-        <p class="career-bw-text"><strong>Full-Time Offer:</strong> Performance-based pre-placement full-time opportunity.</p>
-        <p class="career-bw-text"><strong>Certificate &amp; LOR:</strong> Official Certificate of Completion and Letter of Recommendation based on performance.</p>
-        <p class="career-bw-text"><strong>Competitive Salary:</strong> Up to 8 LPA on full-time conversion.</p>
-        <p class="career-bw-text"><strong>Health Insurance &amp; PF:</strong> Full health insurance coverage and Provident Fund benefits for full-time roles.</p>
-        <p class="career-bw-text"><strong>All-India Company Travel:</strong> Free company-sponsored travel across India for client meetings and business operations.</p>
+    <!-- Filter & Sort Controls -->
+    <div class="career-toolbar">
+      <div class="career-filter-group" role="group" aria-label="Filter jobs">
+        <button type="button" class="career-filter-btn active" data-filter="open">Current Open</button>
+        <button type="button" class="career-filter-btn" data-filter="closed">Past Jobs</button>
+        <button type="button" class="career-filter-btn" data-filter="all">All Roles</button>
       </div>
 
-      <div class="career-bw-form-wrap" id="apply">
-        <h2 class="career-bw-heading" style="margin-bottom: 14px;">Apply Now</h2>
+      <div class="career-sort-wrap">
+        <label for="careerSortSelect">Sort:</label>
+        <select id="careerSortSelect" class="career-sort-select">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="title">Title (A–Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="career-main-grid">
+      <!-- Overview List of Positions -->
+      <div>
+        <div id="careerRolesList" class="career-roles-list">
+          <article class="career-role-card" data-status="open" data-date="2026-12-01" data-title="Software Sales and Marketing Intern">
+            <button type="button" class="career-role-summary" aria-expanded="false">
+              <div class="career-role-top">
+                <span class="career-status-badge career-status-open">Current Open</span>
+                <span class="career-role-date">Duration: 45 Days / 2 Months / 3 Months</span>
+              </div>
+              <h2 class="career-role-title">Software Sales and Marketing Intern</h2>
+              <p class="career-role-overview">
+                Help connect startups, students, and businesses with Viswik's custom software, web, app, and digital solutions. Full-time conversion available based on performance.
+              </p>
+              <div class="career-role-meta">
+                <span>Sales &amp; Marketing &bull; All-India</span>
+                <span class="career-role-toggle-hint">
+                  <span class="js-toggle-label">View Details</span>
+                  <svg class="career-role-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+              </div>
+            </button>
+
+            <div class="career-role-details">
+              <h3 class="career-detail-heading">Role &amp; Responsibilities</h3>
+              <p class="career-detail-text">Identify potential clients across students, startups, businesses, and organizations who need custom websites, software, mobile apps, ERP/CRM systems, or SEO services.</p>
+              <p class="career-detail-text">Present Viswik services clearly over calls, messages, and meetings, understand client goals, and coordinate requirements with the development team.</p>
+              <p class="career-detail-text">Plan practical digital outreach campaigns, manage follow-ups systematically, and maintain clean lead records while supporting brand visibility and client onboarding across India.</p>
+
+              <h3 class="career-detail-heading">Benefits &amp; Opportunities</h3>
+              <p class="career-detail-text"><strong>Full-Time Offer:</strong> Performance-based pre-placement full-time opportunity with competitive salary up to 8 LPA on conversion.</p>
+              <p class="career-detail-text"><strong>Certificate &amp; LOR:</strong> Official Certificate of Completion and Letter of Recommendation based on performance.</p>
+              <p class="career-detail-text"><strong>Insurance, PF &amp; Travel:</strong> Health insurance and Provident Fund benefits for full-time roles, plus company-sponsored travel across India for client meetings and operations.</p>
+
+              <div class="mt-16">
+                <a href="#apply" class="btn btn-primary js-apply-role">Apply for This Position</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="careerEmptyState" class="career-empty-state" hidden>
+          No past or closed positions to display right now. Check out our currently open roles!
+        </div>
+      </div>
+
+      <!-- Application Form -->
+      <div class="career-form-card" id="apply">
+        <h2 class="card-title" style="margin-bottom: 6px;">Apply Now</h2>
+        <p class="card-text" style="font-size: 0.9rem; margin-bottom: 16px;">Applying for: <strong id="applyingRoleLabel" style="color: var(--primary);">Software Sales and Marketing Intern</strong></p>
 
         {% if messages %}
           {% for message in messages %}
@@ -159,35 +378,123 @@
 
         <form method="post" action="{% url 'careers' %}">
           {% csrf_token %}
-          <label class="career-bw-label" for="careerName">Full Name *</label>
+          <label class="form-label" for="careerName">Full Name *</label>
           <input id="careerName" type="text" name="full_name" class="career-bw-input" placeholder="Enter your full name" required>
 
-          <label class="career-bw-label" for="careerEmail">Email Address *</label>
+          <label class="form-label" for="careerEmail">Email Address *</label>
           <input id="careerEmail" type="email" name="email" class="career-bw-input" placeholder="you@example.com" required>
 
-          <label class="career-bw-label" for="careerPhone">Mobile Number *</label>
+          <label class="form-label" for="careerPhone">Mobile Number *</label>
           <input id="careerPhone" type="tel" name="phone" class="career-bw-input" placeholder="+91 00000 00000" required>
 
-          <label class="career-bw-label" for="careerDuration">Preferred Duration *</label>
+          <label class="form-label" for="careerDuration">Preferred Duration *</label>
           <select id="careerDuration" name="duration" class="career-bw-input" required>
             <option value="45 Days">45 Days</option>
             <option value="2 Months" selected>2 Months</option>
             <option value="3 Months">3 Months</option>
           </select>
 
-          <label class="career-bw-label" for="careerCity">College / Current City</label>
+          <label class="form-label" for="careerCity">College / Current City</label>
           <input id="careerCity" type="text" name="college_or_city" class="career-bw-input" placeholder="e.g. Delhi / B.Tech / Working">
 
-          <label class="career-bw-label" for="careerResume">Resume / LinkedIn / Portfolio Link</label>
+          <label class="form-label" for="careerResume">Resume / LinkedIn / Portfolio Link</label>
           <input id="careerResume" type="url" name="portfolio_or_resume_url" class="career-bw-input" placeholder="https://...">
 
-          <label class="career-bw-label" for="careerNote">Why would you like to join Viswik?</label>
+          <label class="form-label" for="careerNote">Why would you like to join Viswik?</label>
           <textarea id="careerNote" name="cover_note" rows="4" class="career-bw-input" placeholder="Write a short introduction..."></textarea>
 
-          <button type="submit" class="career-bw-btn">Submit Application</button>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
         </form>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var listEl = document.getElementById("careerRolesList");
+  var emptyEl = document.getElementById("careerEmptyState");
+  var filterBtns = document.querySelectorAll(".career-filter-btn");
+  var sortSelect = document.getElementById("careerSortSelect");
+  var openCountEl = document.getElementById("openCountNum");
+  var closedCountEl = document.getElementById("closedCountNum");
+  var totalCountEl = document.getElementById("totalCountNum");
+  var applyingLabel = document.getElementById("applyingRoleLabel");
+  if (!listEl) return;
+
+  var cards = Array.prototype.slice.call(listEl.querySelectorAll(".career-role-card"));
+  var currentFilter = "open";
+
+  var openCount = cards.filter(function (c) { return c.getAttribute("data-status") === "open"; }).length;
+  var closedCount = cards.filter(function (c) { return c.getAttribute("data-status") === "closed"; }).length;
+  if (openCountEl) openCountEl.textContent = String(openCount);
+  if (closedCountEl) closedCountEl.textContent = String(closedCount);
+  if (totalCountEl) totalCountEl.textContent = String(cards.length);
+
+  function renderRoles() {
+    var mode = sortSelect ? sortSelect.value : "newest";
+    var sorted = cards.slice().sort(function (a, b) {
+      if (mode === "title") {
+        return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
+      }
+      var da = a.getAttribute("data-date") || "";
+      var db = b.getAttribute("data-date") || "";
+      return mode === "oldest" ? da.localeCompare(db) : db.localeCompare(da);
+    });
+
+    var visible = 0;
+    sorted.forEach(function (card) {
+      var st = card.getAttribute("data-status");
+      var show = currentFilter === "all" || st === currentFilter;
+      card.hidden = !show;
+      listEl.appendChild(card);
+      if (show) visible++;
+    });
+
+    if (emptyEl) {
+      emptyEl.hidden = visible > 0;
+      if (visible === 0) {
+        emptyEl.textContent = currentFilter === "closed"
+          ? "No past or closed positions to display right now."
+          : "No open positions matching this filter right now.";
+      }
+    }
+  }
+
+  cards.forEach(function (card) {
+    var btn = card.querySelector(".career-role-summary");
+    var hint = card.querySelector(".js-toggle-label");
+    var applyBtn = card.querySelector(".js-apply-role");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var expanded = card.classList.toggle("is-expanded");
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        if (hint) hint.textContent = expanded ? "Hide Details" : "View Details";
+      });
+    }
+    if (applyBtn) {
+      applyBtn.addEventListener("click", function () {
+        if (applyingLabel) {
+          applyingLabel.textContent = card.getAttribute("data-title") || "Selected Role";
+        }
+      });
+    }
+  });
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentFilter = btn.getAttribute("data-filter") || "open";
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderRoles();
+    });
+  });
+
+  if (sortSelect) {
+    sortSelect.addEventListener("change", renderRoles);
+  }
+
+  renderRoles();
+});
+</script>
 {% endblock %}
