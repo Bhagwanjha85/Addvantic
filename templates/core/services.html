@@ -35,11 +35,7 @@
             {% endif %}
             <div class="js-full-content" hidden>{{ svc.description|simple_format }}</div>
             {% if svc.features_list %}
-              <ul class="clean-list">
-                {% for f in svc.features_list %}
-                  <li>{{ f }}</li>
-                {% endfor %}
-              </ul>
+              <p class="card-text mt-16">{{ svc.features_list|join:" &bull; " }}</p>
             {% endif %}
           </div>
         </article>
@@ -55,12 +51,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">Web Development</span></h3>
           <p class="card-text">Responsive, SEO-ready websites that deliver smooth user experiences, load fast on every device, and help your business grow online.</p>
-          <ul class="clean-list">
-            <li>Business websites, landing pages &amp; portals</li>
-            <li>Custom web apps &amp; e-commerce stores</li>
-            <li>Mobile-friendly, fast &amp; secure architecture</li>
-            <li>Clean UI built for search engine ranking</li>
-          </ul>
+          <p class="card-text">From business websites, landing pages, and custom portals to full e-commerce stores, every build is mobile-friendly, secure, and structured for search visibility.</p>
         </div>
       </article>
 
@@ -74,12 +65,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">App Development</span></h3>
           <p class="card-text">Custom mobile apps that are fast, secure, and engaging—built to attract new users, simplify tasks, and keep customers coming back.</p>
-          <ul class="clean-list">
-            <li>Android, iOS &amp; cross-platform mobile apps</li>
-            <li>Booking, delivery &amp; customer service apps</li>
-            <li>Offline-friendly utilities for field teams</li>
-            <li>Smooth onboarding &amp; app store readiness</li>
-          </ul>
+          <p class="card-text">We build Android, iOS, and cross-platform booking, delivery, and field utility apps with smooth onboarding and app store readiness.</p>
         </div>
       </article>
 
@@ -93,12 +79,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">ERP Solutions</span></h3>
           <p class="card-text">Powerful ERP systems that simplify daily workflows, connect departments, boost team efficiency, and give you real-time business insights.</p>
-          <ul class="clean-list">
-            <li>Inventory, billing &amp; purchase tracking</li>
-            <li>HR, attendance &amp; role-based approvals</li>
-            <li>Live dashboards &amp; automated reports</li>
-            <li>Secure database &amp; multi-branch access</li>
-          </ul>
+          <p class="card-text">Manage inventory, billing, purchasing, HR, attendance, and role-based approvals from live multi-branch dashboards with automated reporting.</p>
         </div>
       </article>
 
@@ -112,12 +93,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">CRM Solutions</span></h3>
           <p class="card-text">Smart CRM solutions that help you manage customers, automate sales follow-ups, track deal pipelines, and build stronger relationships.</p>
-          <ul class="clean-list">
-            <li>Lead capture, tagging &amp; pipeline stages</li>
-            <li>Automated reminders &amp; client follow-ups</li>
-            <li>Customer history &amp; support ticket logs</li>
-            <li>Conversion reports &amp; team performance</li>
-          </ul>
+          <p class="card-text">Keep lead capture, pipeline stages, automated reminders, customer history, support logs, and conversion reports organized in one place.</p>
         </div>
       </article>
 
@@ -131,12 +107,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">SEO</span></h3>
           <p class="card-text">Proven search engine optimization strategies to rank higher on Google, attract steady organic traffic, and grow your brand visibility.</p>
-          <ul class="clean-list">
-            <li>On-page, off-page &amp; technical SEO audits</li>
-            <li>Keyword research &amp; content optimization</li>
-            <li>Local SEO &amp; Google Business ranking</li>
-            <li>Page speed, indexing &amp; schema setup</li>
-          </ul>
+          <p class="card-text">Covers on-page, off-page, and technical audits, keyword research, local Google Business ranking, page speed, indexing, and schema setup.</p>
         </div>
       </article>
 
@@ -150,12 +121,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">Social Media Marketing</span></h3>
           <p class="card-text">Engaging campaigns to grow your brand voice, reach the right audience, boost trust, and turn everyday followers into loyal customers.</p>
-          <ul class="clean-list">
-            <li>Content calendars &amp; scroll-stopping creatives</li>
-            <li>Instagram, Facebook &amp; LinkedIn campaigns</li>
-            <li>Targeted paid ads &amp; audience growth</li>
-            <li>Monthly reach, click &amp; lead reporting</li>
-          </ul>
+          <p class="card-text">Includes content calendars, creatives, Instagram, Facebook, and LinkedIn campaigns, targeted ads, and clear monthly reach and lead reports.</p>
         </div>
       </article>
 
@@ -169,12 +135,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">Hardware, IoT &amp; Robotics</span></h3>
           <p class="card-text">Custom electronics, sensor networks, and automated robotics setups connected directly to live web dashboards for labs and industry.</p>
-          <ul class="clean-list">
-            <li>Microcontroller &amp; IoT device prototyping</li>
-            <li>Motor control &amp; workflow automation rigs</li>
-            <li>Sensor calibration &amp; safety alert systems</li>
-            <li>Hardware-to-cloud live data sync</li>
-          </ul>
+          <p class="card-text">Built around microcontroller prototyping, motor control, workflow automation rigs, sensor calibration, safety alerts, and cloud data sync.</p>
         </div>
       </article>
 
@@ -188,12 +149,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">Student &amp; Patent-Ready R&amp;D</span></h3>
           <p class="card-text">Structured software and hardware proof-of-concept builds with clear documentation, diagrams, and walkthroughs for academic and research teams.</p>
-          <ul class="clean-list">
-            <li>Final-year &amp; patent-ready PoC builds</li>
-            <li>Architecture diagrams &amp; IP-safe workflows</li>
-            <li>Complete source code &amp; guided walkthroughs</li>
-            <li>Demo preparation &amp; testing support</li>
-          </ul>
+          <p class="card-text">Ideal for final-year and patent-ready PoCs with architecture diagrams, IP-safe workflows, complete source code, and guided demo prep.</p>
         </div>
       </article>
 
@@ -207,12 +163,7 @@
           </div>
           <h3 class="card-title"><span class="hl-sub">Maintenance &amp; Support</span></h3>
           <p class="card-text">Reliable ongoing support after launch—keeping your websites, software, ERP, CRM, and connected devices fast, updated, and secure.</p>
-          <ul class="clean-list">
-            <li>Regular updates, backups &amp; security checks</li>
-            <li>Bug fixes, feature upgrades &amp; UI tuning</li>
-            <li>Database optimization &amp; hosting help</li>
-            <li>Hardware troubleshooting &amp; recalibration</li>
-          </ul>
+          <p class="card-text">Includes regular updates, backups, security checks, bug fixes, feature upgrades, hosting help, database tuning, and hardware recalibration.</p>
         </div>
       </article>
       {% endif %}
