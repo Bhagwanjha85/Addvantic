@@ -320,10 +320,27 @@ p {
 }
 
 .nav-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   background: none;
   border: none;
   font-family: inherit;
   cursor: pointer;
+}
+
+.nav-chevron {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+  opacity: 0.85;
+}
+
+.nav-dropdown:hover .nav-chevron,
+.nav-dropdown.open .nav-chevron,
+.nav-drop-btn:focus-visible .nav-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
 }
 
 .nav-drop-menu {
