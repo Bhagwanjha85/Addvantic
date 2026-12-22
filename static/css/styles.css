@@ -2923,7 +2923,6 @@ textarea.career-bw-input {
 .policy-callout {
   background: var(--bg-offwhite);
   border: 1px solid #CBD5E1;
-  border-left: 4px solid var(--primary);
   border-radius: 8px;
   padding: 20px 22px;
 }
