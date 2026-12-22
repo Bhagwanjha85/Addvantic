@@ -304,19 +304,30 @@ class MediaAsset(models.Model):
 class CareerApplication(models.Model):
     """Job/Internship applications submitted via the Careers page."""
 
+    ROLE_TYPE_CHOICES = [
+        ("internship", "Internship"),
+        ("full_time", "Full-Time"),
+    ]
+
     DURATION_CHOICES = [
         ("45 Days", "45 Days"),
         ("2 Months", "2 Months"),
         ("3 Months", "3 Months"),
+        ("6 Months", "6 Months"),
     ]
 
     full_name = models.CharField(max_length=120)
     email = models.EmailField()
     phone = models.CharField(max_length=40)
     position = models.CharField(max_length=120, default="Software Sales and Marketing Intern")
-    duration = models.CharField(max_length=30, choices=DURATION_CHOICES, default="2 Months")
+    role_type = models.CharField(max_length=20, choices=ROLE_TYPE_CHOICES, default="internship")
+    duration = models.CharField(max_length=30, choices=DURATION_CHOICES, blank=True, default="2 Months")
+    previous_experience = models.CharField(max_length=240, blank=True)
     college_or_city = models.CharField(max_length=160, blank=True)
     portfolio_or_resume_url = models.CharField(max_length=400, blank=True)
+    resume_file = models.FileField(upload_to="resumes/%Y/%m/", blank=True, null=True)
+    resume_filename = models.CharField(max_length=255, blank=True)
+    resume_data_uri = models.TextField(blank=True)
     cover_note = models.TextField(blank=True)
     applied_at = models.DateTimeField(auto_now_add=True)
 
@@ -324,4 +335,5 @@ class CareerApplication(models.Model):
         ordering = ["-applied_at"]
 
     def __str__(self):
-        return f"{self.full_name} — {self.position} ({self.duration})"
+        detail = self.duration if self.role_type == "internship" else (self.previous_experience or "Full-Time")
+        return f"{self.full_name} — {self.position} ({detail})"

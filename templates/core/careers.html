@@ -321,18 +321,18 @@
       <!-- Overview List of Positions -->
       <div>
         <div id="careerRolesList" class="career-roles-list">
-          <article class="career-role-card" data-status="open" data-date="2026-12-01" data-title="Software Sales and Marketing Intern">
+          <article class="career-role-card" data-status="open" data-role-type="internship" data-date="2026-12-01" data-title="Software Sales and Marketing Intern">
             <button type="button" class="career-role-summary" aria-expanded="false">
               <div class="career-role-top">
-                <span class="career-status-badge career-status-open">Current Open</span>
-                <span class="career-role-date">Duration: 45 Days / 2 Months / 3 Months</span>
+                <span class="career-status-badge career-status-open">Work From Home &bull; Open</span>
+                <span class="career-role-date">45 Days / 2 / 3 / 6 Months</span>
               </div>
               <h2 class="career-role-title">Software Sales and Marketing Intern</h2>
               <p class="career-role-overview">
-                Help connect startups, students, and businesses with Viswik's custom software, web, app, and digital solutions. Full-time conversion available based on performance.
+                Work From Home internship: connect startups, students, and businesses with Viswik's custom software, web, app, and digital solutions. Full-time conversion available based on performance.
               </p>
               <div class="career-role-meta">
-                <span>Sales &amp; Marketing &bull; All-India</span>
+                <span>Work From Home Internship &bull; Sales &amp; Marketing</span>
                 <span class="career-role-toggle-hint">
                   <span class="js-toggle-label">View Details</span>
                   <svg class="career-role-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -376,8 +376,11 @@
           {% endfor %}
         {% endif %}
 
-        <form method="post" action="{% url 'careers' %}">
+        <form id="careerApplyForm" method="post" action="{% url 'careers' %}" enctype="multipart/form-data">
           {% csrf_token %}
+          <input id="careerPositionInput" type="hidden" name="position" value="Software Sales and Marketing Intern">
+          <input id="careerRoleTypeInput" type="hidden" name="role_type" value="internship">
+
           <label class="form-label" for="careerName">Full Name *</label>
           <input id="careerName" type="text" name="full_name" class="career-bw-input" placeholder="Enter your full name" required>
 
@@ -387,18 +390,29 @@
           <label class="form-label" for="careerPhone">Mobile Number *</label>
           <input id="careerPhone" type="tel" name="phone" class="career-bw-input" placeholder="+91 00000 00000" required>
 
-          <label class="form-label" for="careerDuration">Preferred Duration *</label>
-          <select id="careerDuration" name="duration" class="career-bw-input" required>
-            <option value="45 Days">45 Days</option>
-            <option value="2 Months" selected>2 Months</option>
-            <option value="3 Months">3 Months</option>
-          </select>
+          <!-- Internship-only Duration Field -->
+          <div id="careerDurationGroup">
+            <label class="form-label" for="careerDuration">Preferred Duration *</label>
+            <select id="careerDuration" name="duration" class="career-bw-input" required>
+              <option value="45 Days">45 Days</option>
+              <option value="2 Months" selected>2 Months</option>
+              <option value="3 Months">3 Months</option>
+              <option value="6 Months">6 Months</option>
+            </select>
+          </div>
+
+          <!-- Full-Time-only Optional Previous Experience Field -->
+          <div id="careerExperienceGroup" hidden>
+            <label class="form-label" for="careerExperience">Previous Experience (Optional)</label>
+            <input id="careerExperience" type="text" name="previous_experience" class="career-bw-input" placeholder="e.g. 1 year in Sales / Fresher">
+          </div>
 
           <label class="form-label" for="careerCity">College / Current City</label>
           <input id="careerCity" type="text" name="college_or_city" class="career-bw-input" placeholder="e.g. Delhi / B.Tech / Working">
 
-          <label class="form-label" for="careerResume">Resume / LinkedIn / Portfolio Link</label>
-          <input id="careerResume" type="url" name="portfolio_or_resume_url" class="career-bw-input" placeholder="https://...">
+          <label class="form-label" for="careerResumeFile">Upload Resume (PDF only, max 200 KB) *</label>
+          <input id="careerResumeFile" type="file" name="resume_file" class="career-bw-input" accept=".pdf,application/pdf" required>
+          <div id="careerResumeError" style="color: #DC2626; font-size: 0.82rem; font-weight: 700; margin: -8px 0 12px;" hidden></div>
 
           <label class="form-label" for="careerNote">Why would you like to join Viswik?</label>
           <textarea id="careerNote" name="cover_note" rows="4" class="career-bw-input" placeholder="Write a short introduction..."></textarea>
@@ -474,12 +488,65 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (applyBtn) {
       applyBtn.addEventListener("click", function () {
-        if (applyingLabel) {
-          applyingLabel.textContent = card.getAttribute("data-title") || "Selected Role";
-        }
+        var roleTitle = card.getAttribute("data-title") || "Selected Role";
+        var roleType = card.getAttribute("data-role-type") || "internship";
+        if (applyingLabel) applyingLabel.textContent = roleTitle;
+        var posInput = document.getElementById("careerPositionInput");
+        var typeInput = document.getElementById("careerRoleTypeInput");
+        var durGroup = document.getElementById("careerDurationGroup");
+        var durSelect = document.getElementById("careerDuration");
+        var expGroup = document.getElementById("careerExperienceGroup");
+        if (posInput) posInput.value = roleTitle;
+        if (typeInput) typeInput.value = roleType;
+        var isFullTime = roleType === "full_time";
+        if (durGroup) durGroup.hidden = isFullTime;
+        if (durSelect) durSelect.required = !isFullTime;
+        if (expGroup) expGroup.hidden = !isFullTime;
       });
     }
   });
+
+  // Client-side PDF & 200 KB resume validation
+  var applyForm = document.getElementById("careerApplyForm");
+  var resumeInput = document.getElementById("careerResumeFile");
+  var resumeError = document.getElementById("careerResumeError");
+
+  function validateResumeFile() {
+    if (!resumeInput || !resumeError) return true;
+    var file = resumeInput.files && resumeInput.files[0];
+    if (!file) {
+      resumeError.textContent = "Please upload your resume in PDF format (max 200 KB).";
+      resumeError.hidden = false;
+      return false;
+    }
+    var isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
+    if (!isPdf) {
+      resumeError.textContent = "Only PDF (.pdf) files are accepted.";
+      resumeError.hidden = false;
+      resumeInput.value = "";
+      return false;
+    }
+    if (file.size > 200 * 1024) {
+      resumeError.textContent = "File is too large (" + Math.ceil(file.size / 1024) + " KB). Maximum allowed size is 200 KB.";
+      resumeError.hidden = false;
+      resumeInput.value = "";
+      return false;
+    }
+    resumeError.hidden = true;
+    resumeError.textContent = "";
+    return true;
+  }
+
+  if (resumeInput) {
+    resumeInput.addEventListener("change", validateResumeFile);
+  }
+  if (applyForm) {
+    applyForm.addEventListener("submit", function (e) {
+      if (!validateResumeFile()) {
+        e.preventDefault();
+      }
+    });
+  }
 
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {

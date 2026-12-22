@@ -3,6 +3,7 @@ import os
 from django.contrib import messages
 from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -388,3 +389,22 @@ def admin_toggle_inquiry(request, pk):
     inquiry.is_reviewed = not inquiry.is_reviewed
     inquiry.save()
     return redirect("/admin/?tab=inquiries")
+
+
+@login_required
+@user_passes_test(_is_staff)
+def admin_download_resume(request, pk):
+    app = get_object_or_404(CareerApplication, pk=pk)
+    filename = os.path.basename(app.resume_filename or f"resume-{app.pk}.pdf")
+    if app.resume_data_uri and "," in app.resume_data_uri:
+        _, b64_part = app.resume_data_uri.split(",", 1)
+        pdf_bytes = base64.b64decode(b64_part)
+        resp = HttpResponse(pdf_bytes, content_type="application/pdf")
+        resp["Content-Disposition"] = f'inline; filename="{filename}"'
+        return resp
+    if app.resume_file:
+        with app.resume_file.open("rb") as f:
+            resp = HttpResponse(f.read(), content_type="application/pdf")
+            resp["Content-Disposition"] = f'inline; filename="{filename}"'
+            return resp
+    raise Http404("Resume file not found.")

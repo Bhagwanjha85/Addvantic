@@ -1,4 +1,6 @@
+import base64
 import json
+import os
 import threading
 import time
 import urllib.parse
@@ -382,28 +384,67 @@ def careers(request):
         full_name = (request.POST.get("full_name") or "").strip()[:120]
         email = (request.POST.get("email") or "").strip()[:180]
         phone = (request.POST.get("phone") or "").strip()[:40]
-        duration = (request.POST.get("duration") or "2 Months").strip()[:30]
+        position = (request.POST.get("position") or "Software Sales and Marketing Intern").strip()[:120]
+        role_type = (request.POST.get("role_type") or "internship").strip().lower()
+        if role_type not in ("internship", "full_time"):
+            role_type = "internship"
+
+        valid_durations = ("45 Days", "2 Months", "3 Months", "6 Months")
+        if role_type == "internship":
+            raw_duration = (request.POST.get("duration") or "2 Months").strip()[:30]
+            duration = raw_duration if raw_duration in valid_durations else "2 Months"
+            previous_experience = ""
+        else:
+            duration = ""
+            previous_experience = (request.POST.get("previous_experience") or "").strip()[:240]
+
         college_or_city = (request.POST.get("college_or_city") or "").strip()[:160]
-        resume_url = (request.POST.get("portfolio_or_resume_url") or "").strip()[:400]
         cover_note = (request.POST.get("cover_note") or "").strip()[:1500]
+        resume_file = request.FILES.get("resume_file")
 
         if not full_name or not email or not phone:
             messages.error(request, "Please fill in your Full Name, Email, and Mobile Number.")
             return redirect("careers")
 
+        if not resume_file:
+            messages.error(request, "Please upload your resume in PDF format (max 200 KB).")
+            return redirect("careers")
+
+        filename = os.path.basename(resume_file.name or "resume.pdf")[:255]
+        if not filename.lower().endswith(".pdf"):
+            messages.error(request, "Only PDF resume files (.pdf) are accepted.")
+            return redirect("careers")
+
+        if resume_file.size > 200 * 1024:
+            messages.error(request, "Resume file must be 200 KB or smaller.")
+            return redirect("careers")
+
+        pdf_bytes = resume_file.read()
+        if not pdf_bytes.startswith(b"%PDF"):
+            messages.error(request, "Uploaded file is not a valid PDF document.")
+            return redirect("careers")
+        resume_file.seek(0)
+        resume_b64 = base64.b64encode(pdf_bytes).decode("ascii")
+        resume_data_uri = f"data:application/pdf;base64,{resume_b64}"
+
         CareerApplication.objects.create(
             full_name=full_name,
             email=email,
             phone=phone,
-            position="Software Sales and Marketing Intern",
-            duration=duration if duration in ("45 Days", "2 Months", "3 Months") else "2 Months",
+            position=position,
+            role_type=role_type,
+            duration=duration,
+            previous_experience=previous_experience,
             college_or_city=college_or_city,
-            portfolio_or_resume_url=resume_url,
+            resume_file=resume_file,
+            resume_filename=filename,
+            resume_data_uri=resume_data_uri,
             cover_note=cover_note,
         )
+        suffix = f" ({duration})" if role_type == "internship" else " (Full-Time)"
         messages.success(
             request,
-            f"Thank you, {full_name}! Your application for Software Sales and Marketing Intern ({duration}) has been submitted.",
+            f"Thank you, {full_name}! Your application for {position}{suffix} has been submitted successfully.",
         )
         return redirect("careers")
 

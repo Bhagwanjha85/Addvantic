@@ -105,17 +105,29 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th></th><th>Applicant</th><th>Contact</th><th>Position / Duration</th><th>College / City</th><th>Resume / Note</th></tr></thead>
+              <thead><tr><th></th><th>Applicant</th><th>Contact</th><th>Role Details</th><th>College / City</th><th>Resume (PDF) &amp; Note</th></tr></thead>
               <tbody>
                 {% for app in careers %}
                 <tr>
                   <td><input type="checkbox" name="selected_ids" value="{{ app.pk }}"></td>
                   <td><strong>{{ app.full_name }}</strong><br><span class="text-muted">{{ app.applied_at|date:"M d, Y" }}</span></td>
                   <td>{{ app.email }}<br>{{ app.phone }}</td>
-                  <td><strong>{{ app.position }}</strong><br><span class="text-muted">{{ app.duration }}</span></td>
+                  <td>
+                    <strong>{{ app.position }}</strong><br>
+                    {% if app.role_type == 'full_time' %}
+                      <span class="tag" style="margin-top: 4px;">Full-Time</span>
+                      {% if app.previous_experience %}<br><span class="text-muted">Exp: {{ app.previous_experience }}</span>{% endif %}
+                    {% else %}
+                      <span class="tag tag-yellow" style="margin-top: 4px;">Internship &bull; {{ app.duration|default:"-" }}</span>
+                    {% endif %}
+                  </td>
                   <td>{{ app.college_or_city|default:"-" }}</td>
                   <td>
-                    {% if app.portfolio_or_resume_url %}<a href="{{ app.portfolio_or_resume_url }}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 600;">View Link</a><br>{% endif %}
+                    {% if app.resume_data_uri or app.resume_file %}
+                      <a href="{% url 'viswik_admin_resume' app.pk %}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 700; text-decoration: underline;">View / Download PDF{% if app.resume_filename %} ({{ app.resume_filename }}){% endif %}</a><br>
+                    {% elif app.portfolio_or_resume_url %}
+                      <a href="{{ app.portfolio_or_resume_url }}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 600;">View Legacy Link</a><br>
+                    {% endif %}
                     {{ app.cover_note|default:"-" }}
                   </td>
                 </tr>

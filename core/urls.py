@@ -23,4 +23,5 @@ urlpatterns = [
     path("admin/delete/<str:model_name>/<int:pk>/", admin_views.admin_delete_item, name="viswik_admin_delete"),
     path("admin/bulk-delete/<str:model_name>/", admin_views.admin_bulk_delete, name="viswik_admin_bulk_delete"),
     path("admin/inquiry/<int:pk>/toggle/", admin_views.admin_toggle_inquiry, name="viswik_admin_toggle_inquiry"),
+    path("admin/career/<int:pk>/resume/", admin_views.admin_download_resume, name="viswik_admin_resume"),
 ]
