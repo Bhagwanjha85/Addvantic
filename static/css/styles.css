@@ -166,20 +166,8 @@ p {
 }
 
 .hl-sub {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 3px;
-}
-
-.hl-sub::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 34px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #2563EB, #38BDF8);
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .text-muted {

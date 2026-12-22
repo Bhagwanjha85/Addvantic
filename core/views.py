@@ -213,18 +213,23 @@ def services(request):
         service_items = list(ServiceItem.objects.all())
     except (OperationalError, ProgrammingError):
         service_items = []
+    try:
+        project_stages = list(ProjectStage.objects.all())
+    except (OperationalError, ProgrammingError):
+        project_stages = []
     return render(
         request,
         "core/services.html",
         {
             "active_page": "services",
             "service_items": service_items,
+            "project_stages": project_stages,
         },
     )
 
 
 def industries(request):
-    return render(request, "core/industries.html", {"active_page": "industries"})
+    return redirect("/services/#industries")
 
 
 def portfolio(request):
@@ -283,18 +288,7 @@ def clients(request):
 
 
 def process(request):
-    try:
-        project_stages = list(ProjectStage.objects.all())
-    except (OperationalError, ProgrammingError):
-        project_stages = []
-    return render(
-        request,
-        "core/process.html",
-        {
-            "active_page": "process",
-            "project_stages": project_stages,
-        },
-    )
+    return redirect("/services/#process")
 
 
 def contact(request):

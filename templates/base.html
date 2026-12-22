@@ -59,8 +59,6 @@
           <a href="{% url 'home' %}" class="nav-link {% if active_page == 'home' %}active{% endif %}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
           <a href="{% url 'services' %}" class="nav-link {% if active_page == 'services' %}active{% endif %}" {% if active_page == 'services' %}aria-current="page"{% endif %}>Services</a>
           <a href="{% url 'portfolio' %}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}" {% if active_page == 'portfolio' %}aria-current="page"{% endif %}>Work</a>
-          <a href="{% url 'industries' %}" class="nav-link {% if active_page == 'industries' %}active{% endif %}" {% if active_page == 'industries' %}aria-current="page"{% endif %}>Industries</a>
-          <a href="{% url 'process' %}" class="nav-link {% if active_page == 'process' %}active{% endif %}" {% if active_page == 'process' %}aria-current="page"{% endif %}>Process</a>
           <a href="{% url 'about' %}" class="nav-link {% if active_page == 'about' %}active{% endif %}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About</a>
           <a href="{% url 'contact' %}" class="nav-link {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
         </nav>
@@ -223,16 +221,14 @@
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'about' %}">About Us</a></li>
             <li><a href="{% url 'services' %}">Services</a></li>
-            <li><a href="{% url 'industries' %}">Industries</a></li>
+            <li><a href="{% url 'portfolio' %}">Work &amp; Portfolio</a></li>
           </ul>
         </div>
 
         <div>
           <div class="footer-heading">Work</div>
           <ul class="footer-links">
-            <li><a href="{% url 'portfolio' %}">Work &amp; Portfolio</a></li>
             <li><a href="{% url 'careers' %}">Careers</a></li>
-            <li><a href="{% url 'process' %}">Process &amp; FAQ</a></li>
             <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
             <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
           </ul>

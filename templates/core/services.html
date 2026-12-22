@@ -18,7 +18,7 @@
 <section class="section section-white">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">We are Offering All Kinds of</span> IT Solutions Services.</h2>
+      <h2 class="section-title">We are Offering All Kinds of <span class="hl-accent">IT Solutions Services</span>.</h2>
       <p class="section-subtitle">Practical, SEO-ready digital products and growth services designed around your goals, timeline, and budget.</p>
     </div>
 
@@ -175,7 +175,7 @@
 <section class="section section-offwhite tech-stack-section" aria-labelledby="techStackHeading">
   <div class="container">
     <div class="section-header" style="margin-left: auto; margin-right: auto; text-align: center;">
-      <h2 id="techStackHeading" class="section-title"><span class="hl-accent">Technologies</span> We Build With</h2>
+      <h2 id="techStackHeading" class="section-title">Technologies We Build With</h2>
       <p class="section-subtitle">Modern, battle-tested languages, frameworks, databases, and cloud tools powering every Viswik project.</p>
     </div>
   </div>
@@ -245,6 +245,190 @@
   </div>
 </section>
 
+<!-- Industries We Work In (Sequential Section 03) -->
+<section class="section section-white" id="industries">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Industries We Work In</h2>
+      <p class="section-subtitle">Practical software and hardware solutions tailored to each industry's daily operations.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <span class="seq-num">01 / EDUCATION</span>
+        <h3 class="card-title">Education &amp; Academic</h3>
+        <p class="card-text">Tools for schools, colleges, coaching centers, teachers, and students—including attendance and exam portals, learning websites, and engineering lab kits.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">02 / BUSINESS</span>
+        <h3 class="card-title">Business &amp; Enterprises</h3>
+        <p class="card-text">Clean digital systems that keep daily operations smooth: corporate websites, client portals, billing, CRM, task trackers, and office access hardware.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">03 / IT</span>
+        <h3 class="card-title">Information Technology</h3>
+        <p class="card-text">Internal utilities, automation scripts, API bridges, log monitoring dashboards, and server-room environment sensors built for engineering teams.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">04 / E-COMMERCE</span>
+        <h3 class="card-title">E-Commerce &amp; Retail</h3>
+        <p class="card-text">Reliable online stores, product catalogs, checkout flows, inventory and invoicing tools, plus barcode and POS hardware integration.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">05 / MANUFACTURING</span>
+        <h3 class="card-title">Manufacturing &amp; Industry</h3>
+        <p class="card-text">Shop-floor software paired with physical counters and temperature sensors for live production tracking, shift logs, and quality checklists.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">06 / HEALTHCARE</span>
+        <h3 class="card-title">Healthcare &amp; Clinics</h3>
+        <p class="card-text">Dependable software for appointment booking, clinic records, patient and pharmacy portals, and vital-sign sensor prototypes.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">07 / TELECOM</span>
+        <h3 class="card-title">Telecom &amp; Networking</h3>
+        <p class="card-text">Field utilities for service tickets and tower logs, signal and uptime monitoring dashboards, and remote telemetry hardware nodes.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">08 / GOVERNMENT</span>
+        <h3 class="card-title">Government &amp; Semi-Gov</h3>
+        <p class="card-text">Transparent, accessible public information portals, digitized document workflows, record systems, and smart civic monitoring hardware.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">09 / ROBOTICS</span>
+        <h3 class="card-title">Robotics Engineering</h3>
+        <p class="card-text">Custom autonomous and remote-guided robots with motor control boards, live telemetry, and intuitive mobile or web control apps.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">10 / AUTOMATION</span>
+        <h3 class="card-title">Process Automation</h3>
+        <p class="card-text">Reduce repetitive manual work using automated scheduling, alert workflows, smart relay controllers, and energy monitoring setups.</p>
+      </article>
+      <article class="card">
+        <span class="seq-num">11 / RESEARCH</span>
+        <h3 class="card-title">Research &amp; Development</h3>
+        <p class="card-text">Experimental software tools, custom sensor data loggers, visualization scripts, and rapid proof-of-concept prototypes built for R&amp;D teams.</p>
+      </article>
+      <article class="card-sand">
+        <span class="seq-num">12 / CUSTOM FIELD</span>
+        <h3 class="card-title">Your Specific Domain</h3>
+        <p class="card-text">Working in agriculture, logistics, finance, media, or another field? We learn your workflow and build specifically for it.</p>
+        <div class="mt-16">
+          <a href="{% url 'contact' %}" class="btn btn-primary">Ask About Your Field</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Working Process (Sequential Section 04) -->
+<section class="section section-offwhite" id="process">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Six Clear Stages of Every Project</h2>
+      <p class="section-subtitle">No guesswork. You always know what stage your project is in and what comes next.</p>
+    </div>
+
+    <div class="zigzag-wrap">
+      <div class="zigzag-grid">
+        {% if project_stages %}
+          {% for st in project_stages %}
+          <div class="zz-step {% if st.stage_number|divisibleby:2 %}zz-down{% else %}zz-up{% endif %}">
+            <div class="zz-circle">{{ st.stage_number }}</div>
+            <div class="zz-stem"></div>
+            <div class="zz-card">
+              <div class="zz-card-title">{{ st.title }}</div>
+              <p>{{ st.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+        <div class="zz-step zz-up">
+          <div class="zz-circle">1</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Discovery</div>
+            <p>Discuss your goal, share business suggestions, and map the right software path.</p>
+          </div>
+        </div>
+        <div class="zz-step zz-down">
+          <div class="zz-circle">2</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Proposal</div>
+            <p>Clear feature list, timeline, and transparent upfront cost estimate.</p>
+          </div>
+        </div>
+        <div class="zz-step zz-up">
+          <div class="zz-circle">3</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Blueprint</div>
+            <p>Design page layouts, database models, and architecture before coding.</p>
+          </div>
+        </div>
+        <div class="zz-step zz-down">
+          <div class="zz-circle">4</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Development</div>
+            <p>Write clean, secure code module by module with regular progress updates.</p>
+          </div>
+        </div>
+        <div class="zz-step zz-up">
+          <div class="zz-circle">5</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Testing &amp; QA</div>
+            <p>Verify security, speed, and real workflows, then share a live preview.</p>
+          </div>
+        </div>
+        <div class="zz-step zz-down">
+          <div class="zz-circle">6</div>
+          <div class="zz-stem"></div>
+          <div class="zz-card">
+            <div class="zz-card-title">Maintenance</div>
+            <p>Deploy live with clear documentation and ongoing maintenance support.</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (Sequential Section 05) -->
+<section class="section section-white" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Quick, honest answers before we start working together.</p>
+    </div>
+
+    <div class="faq-accordion">
+      <details class="faq-item">
+        <summary class="faq-q">Can I order only software or only hardware?</summary>
+        <div class="faq-a">Yes. You can request a standalone website, a standalone mobile/desktop app, a standalone hardware prototype, or a combined system where hardware talks to software.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Do you help students understand how the project works?</summary>
+        <div class="faq-a">Yes. For student and research projects, we provide clean documentation, circuit explanations, and a walkthrough so you understand every part thoroughly.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">How do you decide project pricing?</summary>
+        <div class="faq-a">Pricing depends on features, complexity, and timeline—always quoted clearly upfront with no hidden charges. Contact anytime.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Can you upgrade or fix an existing website or system?</summary>
+        <div class="faq-a">Yes. If you already have a website, software tool, or hardware prototype that needs improvements or new features, we can inspect and extend it.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="home-black-band">
   <div class="container">
     <h2 class="home-black-title">Need a Custom Combination?</h2>
@@ -253,7 +437,7 @@
     </p>
     <div class="home-black-actions">
       <a href="{% url 'contact' %}" class="home-black-cta">Discuss Your Requirement</a>
-      <a href="{% url 'industries' %}" class="home-black-link">View Industries Covered &rarr;</a>
+      <a href="{% url 'portfolio' %}" class="home-black-link">View Our Work &rarr;</a>
     </div>
   </div>
 </section>
