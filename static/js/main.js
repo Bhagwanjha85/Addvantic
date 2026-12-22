@@ -927,4 +927,53 @@ document.addEventListener("DOMContentLoaded", function () {
     ev.returnValue = "Are you sure you want to leave Viswik?";
     return ev.returnValue;
   });
+
+  // 15. Smooth Scroll-Reveal Animations Across All Pages
+  var revealTargets = document.querySelectorAll(
+    "main .section-header, main .card, main .editorial-grid > div, main .client-logo-item, main .policy-callout, main .faq-item, main .zigzag-step, main .home-black-band .container, main .page-banner .container"
+  );
+
+  if (revealTargets.length > 0) {
+    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    revealTargets.forEach(function (el) {
+      if (el.closest(".hero-ref, .media-lightbox, .meeting-backdrop, .hc-track")) return;
+      el.classList.add("scroll-reveal");
+      if (el.parentElement) {
+        var siblings = Array.prototype.slice.call(el.parentElement.children).filter(function (c) {
+          return c.matches && c.matches(".card, .client-logo-item, .faq-item, .zigzag-step");
+        });
+        var idx = siblings.indexOf(el);
+        if (idx > 0) {
+          el.style.setProperty("--reveal-delay", Math.min(idx % 6, 5) * 70 + "ms");
+        }
+      }
+    });
+
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      document.querySelectorAll(".scroll-reveal").forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    } else {
+      var revealObserver = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      );
+
+      document.querySelectorAll(".scroll-reveal").forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+          el.classList.add("is-visible");
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    }
+  }
 });
