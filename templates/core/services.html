@@ -35,7 +35,11 @@
             {% endif %}
             <div class="js-full-content" hidden>{{ svc.description|simple_format }}</div>
             {% if svc.features_list %}
-              <p class="card-text mt-16">{{ svc.features_list|join:" &bull; " }}</p>
+              <div class="service-feature-stack">
+                {% for f in svc.features_list %}
+                  <div class="service-feature-line">{{ f }}</div>
+                {% endfor %}
+              </div>
             {% endif %}
           </div>
         </article>
