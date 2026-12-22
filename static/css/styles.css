@@ -2002,6 +2002,8 @@ textarea.career-bw-input {
 }
 
 .home-black-cta {
+  display: inline-block;
+  text-decoration: none;
   background-color: #FFFFFF;
   color: #000000;
   border: 2px solid #FFFFFF;
