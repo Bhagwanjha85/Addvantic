@@ -460,7 +460,7 @@ def privacy(request):
 
 
 def refund_policy(request):
-    return render(request, "core/refund_policy.html", {"active_page": "refund_policy"})
+    return redirect("privacy")
 
 
 @require_POST
