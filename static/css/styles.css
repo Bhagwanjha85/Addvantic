@@ -969,9 +969,30 @@ tbody tr:nth-child(even) {
   background-color: var(--accent-soft);
 }
 
+textarea {
+  resize: none !important;
+  overflow-y: auto;
+}
+
 textarea.form-control {
+  height: 130px;
   min-height: 130px;
-  resize: vertical;
+  max-height: 130px;
+  resize: none;
+}
+
+textarea.hero-form-input {
+  height: 88px;
+  min-height: 88px;
+  max-height: 88px;
+  resize: none;
+}
+
+textarea.career-bw-input {
+  height: 112px;
+  min-height: 112px;
+  max-height: 112px;
+  resize: none;
 }
 
 .errorlist {
