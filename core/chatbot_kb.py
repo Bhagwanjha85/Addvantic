@@ -35,7 +35,7 @@ KB_ENTRIES = [
     },
     {
         "keywords": ["contact", "phone", "call", "email", "whatsapp", "reach", "talk", "meet", "anytime"],
-        "answer": "You can contact Viswik anytime! Email: contact@viswik.in | Phone/WhatsApp: +91 90000 00000 | Or submit your requirement on the Contact page.",
+        "answer": "You can contact Viswik anytime! Email: viswiksoftware@gmail.com | Phone/WhatsApp: +91 99318 22789, +91 99054 98038 | Or submit your requirement on the Contact page.",
     },
     {
         "keywords": ["security", "secure", "safe", "attack", "hack", "csrf", "xss", "sql", "login"],
