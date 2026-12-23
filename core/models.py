@@ -5,9 +5,10 @@ class PortfolioProject(models.Model):
     """Completed software, hardware, or combined project shown in Portfolio."""
 
     CATEGORY_CHOICES = [
-        ("software", "Software & Web"),
+        ("software", "Website / Web App"),
+        ("application", "Application"),
         ("hardware", "Hardware & Robotics"),
-        ("both", "Software + Hardware"),
+        ("both", "Combined System"),
     ]
 
     sequence_label = models.CharField(

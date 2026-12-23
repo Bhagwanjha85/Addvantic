@@ -205,6 +205,14 @@
                 <input type="hidden" name="action" value="add_portfolio">
               {% endif %}
               <div class="form-group"><label class="form-label">Project Title *</label><input class="form-control" name="title" value="{{ edit_obj.title|default:'' }}" required></div>
+              <div class="form-group"><label class="form-label">Category *</label>
+                <select class="form-control" name="category" required>
+                  <option value="software" {% if edit_obj.category == 'software' or not edit_obj %}selected{% endif %}>Website / Web App</option>
+                  <option value="application" {% if edit_obj.category == 'application' %}selected{% endif %}>Application</option>
+                  <option value="hardware" {% if edit_obj.category == 'hardware' %}selected{% endif %}>Hardware &amp; Robotics</option>
+                  <option value="both" {% if edit_obj.category == 'both' %}selected{% endif %}>Combined System</option>
+                </select>
+              </div>
               <div class="form-group"><label class="form-label">Description *</label><textarea class="form-control" name="summary" required>{{ edit_obj.summary|default:'' }}</textarea></div>
               <div class="form-group"><label class="form-label">Sector Tag</label><input class="form-control" name="sector_tag" value="{{ edit_obj.sector_tag|default:'Software' }}"></div>
               <div class="form-group"><label class="form-label">Upload Multiple Images / Videos</label><input class="form-control" type="file" name="media_files" multiple accept="image/*,video/*"></div>
@@ -226,7 +234,7 @@
                 <div class="open-item" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
                   <label style="display: flex; align-items: center; gap: 8px;">
                     <input type="checkbox" name="selected_ids" value="{{ p.pk }}">
-                    <span><strong>{{ p.title }}</strong><br><span class="text-muted">{{ p.sector_tag }}</span></span>
+                    <span><strong>{{ p.title }}</strong><br><span class="text-muted">{{ p.get_category_display }} &bull; {{ p.sector_tag }}</span></span>
                   </label>
                   <a href="/admin/?tab=portfolio&edit={{ p.pk }}" class="btn btn-outline btn-sm">Edit</a>
                 </div>

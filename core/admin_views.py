@@ -183,13 +183,15 @@ def admin_dashboard(request):
             return redirect("/admin/?tab=testimonials")
 
         if action == "add_portfolio":
+            raw_cat = request.POST.get("category", "software").strip()
+            valid_cats = ("software", "application", "hardware", "both")
             obj = PortfolioProject.objects.create(
                 sequence_label=request.POST.get("sequence_label", "PROJECT").strip(),
                 title=request.POST.get("title", "").strip(),
                 summary=request.POST.get("summary", "").strip(),
                 client_type=request.POST.get("client_type", "Client").strip(),
                 deliverables=request.POST.get("deliverables", "Web App").strip(),
-                category=request.POST.get("category", "software"),
+                category=raw_cat if raw_cat in valid_cats else "software",
                 sector_tag=request.POST.get("sector_tag", "Software").strip(),
                 image_file=request.FILES.get("image_file"),
                 video_file=request.FILES.get("video_file"),
@@ -264,6 +266,9 @@ def admin_dashboard(request):
                 obj = get_object_or_404(PortfolioProject, pk=pk)
                 obj.title = request.POST.get("title", obj.title).strip()
                 obj.summary = request.POST.get("summary", obj.summary).strip()
+                raw_cat = request.POST.get("category", obj.category).strip()
+                if raw_cat in ("software", "application", "hardware", "both"):
+                    obj.category = raw_cat
                 obj.sector_tag = request.POST.get("sector_tag", obj.sector_tag).strip()
                 if request.FILES.get("image_file"):
                     obj.image_file = request.FILES.get("image_file")

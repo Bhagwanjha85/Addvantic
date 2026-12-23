@@ -23,14 +23,15 @@
 
     <div class="filter-bar" role="group" aria-label="Portfolio Category Filter">
       <button class="filter-btn {% if selected_category == 'all' or not selected_category %}active{% endif %}" type="button" data-filter="all">ALL PROJECTS</button>
-      <button class="filter-btn {% if selected_category == 'software' %}active{% endif %}" type="button" data-filter="software">SOFTWARE &amp; WEB</button>
+      <button class="filter-btn {% if selected_category == 'software' %}active{% endif %}" type="button" data-filter="software">WEBSITE / WEB APP</button>
+      <button class="filter-btn {% if selected_category == 'application' %}active{% endif %}" type="button" data-filter="application">APPLICATION</button>
       <button class="filter-btn {% if selected_category == 'hardware' %}active{% endif %}" type="button" data-filter="hardware">HARDWARE &amp; ROBOTICS</button>
-      <button class="filter-btn {% if selected_category == 'both' %}active{% endif %}" type="button" data-filter="both">COMBINED SYSTEMS</button>
+      <button class="filter-btn {% if selected_category == 'both' %}active{% endif %}" type="button" data-filter="both">COMBINED SYSTEM</button>
     </div>
 
     <div class="grid-3">
       {% for item in portfolio_items %}
-      <article class="card portfolio-item" data-category="{% if item.category == 'both' %}both hardware software{% else %}{{ item.category }}{% endif %}">
+      <article class="card portfolio-item" data-category="{% if item.category == 'both' %}both hardware software application{% else %}{{ item.category }}{% endif %}">
         <div>
           {% if item.media_items %}
             <div class="media-slider">
