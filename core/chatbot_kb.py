@@ -71,5 +71,5 @@ def get_chatbot_reply(query: str) -> str:
 
     return (
         "Thanks for asking! Viswik builds custom software and websites starting from INR 2,000 + hosting charges. "
-        "For your specific requirement, please click 'Contact' above or email contact@viswik.in anytime."
+        "For your specific requirement, please click 'Contact' above, email viswiksoftware@gmail.com, or call/WhatsApp +91 99318 22789 / +91 99054 98038 anytime."
     )
