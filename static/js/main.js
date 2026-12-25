@@ -908,50 +908,40 @@ document.addEventListener("DOMContentLoaded", function () {
     if (cookieDeclineBtn) cookieDeclineBtn.addEventListener("click", function () { setCookieChoice("declined"); });
   }
 
-  // 14. Confirmation Dialog when Closing Tab / Leaving Site
-  var isInternalNav = false;
-  document.addEventListener("click", function (ev) {
-    var link = ev.target.closest ? ev.target.closest("a[href]") : null;
-    if (!link) return;
-    var href = link.getAttribute("href") || "";
-    if (href.startsWith("/") || href.startsWith("#") || href.startsWith(window.location.origin)) {
-      isInternalNav = true;
-    }
-  });
-  document.addEventListener("submit", function () {
-    isInternalNav = true;
-  });
-  window.addEventListener("beforeunload", function (ev) {
-    if (isInternalNav) return;
-    ev.preventDefault();
-    ev.returnValue = "Are you sure you want to leave Viswik?";
-    return ev.returnValue;
-  });
+  // 14. Capabilities / Functionalities Horizontal Carousel
+  var funcTrack = document.getElementById("funcTrack");
+  var funcPrev = document.getElementById("funcPrev");
+  var funcNext = document.getElementById("funcNext");
+  if (funcTrack && funcPrev && funcNext) {
+    var scrollStep = function () {
+      var card = funcTrack.querySelector(".func-card");
+      return card ? card.getBoundingClientRect().width + 24 : 340;
+    };
+    funcPrev.addEventListener("click", function () {
+      funcTrack.scrollBy({ left: -scrollStep(), behavior: "smooth" });
+    });
+    funcNext.addEventListener("click", function () {
+      funcTrack.scrollBy({ left: scrollStep(), behavior: "smooth" });
+    });
+  }
 
   // 15. Smooth Scroll-Reveal Animations Across All Pages
   var revealTargets = document.querySelectorAll(
-    "main .section-header, main .card, main .card-soft, main .card-sand, main .editorial-grid > div, main .client-logo-item, main .policy-callout, main .faq-item, main .zigzag-step, main .why-point, main .why-visual-wrap, main .why-ref-item, main .proc-flow-step, main .tech-marquee-wrap, main .home-black-band .container, main .page-banner .container"
+    "main .reveal, main .section-header, main .card, main .card-soft, main .card-sand, main .func-card, main .latest-card, main .about-stat, main .client-logo-item, main .policy-callout, main .faq-item, main .why-ref-item, main .home-black-band .container, main .page-banner .container"
   );
 
   if (revealTargets.length > 0) {
     var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     revealTargets.forEach(function (el) {
-      if (el.closest(".hero-ref, .media-lightbox, .meeting-backdrop, .hc-track")) return;
+      if (el.closest(".hero-industrial, .media-lightbox, .meeting-backdrop")) return;
       el.classList.add("scroll-reveal");
-      if (el.matches(".why-visual-wrap")) {
-        el.classList.add("reveal-from-right");
-      } else if (el.matches(".editorial-grid > div:first-child")) {
-        el.classList.add("reveal-from-left");
-      } else if (el.matches(".editorial-grid > div:last-child")) {
-        el.classList.add("reveal-from-right");
-      }
       if (el.parentElement) {
         var siblings = Array.prototype.slice.call(el.parentElement.children).filter(function (c) {
-          return c.matches && c.matches(".card, .card-soft, .card-sand, .client-logo-item, .faq-item, .zigzag-step, .why-point, .why-ref-item, .proc-flow-step");
+          return c.matches && c.matches(".card, .card-soft, .func-card, .latest-card, .about-stat, .client-logo-item, .faq-item, .why-ref-item");
         });
         var idx = siblings.indexOf(el);
         if (idx > 0) {
-          el.style.setProperty("--reveal-delay", Math.min(idx % 6, 5) * 85 + "ms");
+          el.style.setProperty("--reveal-delay", Math.min(idx % 6, 5) * 70 + "ms");
         }
       }
     });
@@ -970,12 +960,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -45px 0px" }
+        { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
       );
 
       document.querySelectorAll(".scroll-reveal").forEach(function (el) {
         var rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
+        if (rect.top < window.innerHeight * 0.94) {
           el.classList.add("is-visible");
         } else {
           revealObserver.observe(el);

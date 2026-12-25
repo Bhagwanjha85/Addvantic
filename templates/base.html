@@ -5,9 +5,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Viswik — Software Engineering &amp; Digital Solutions{% endblock %}</title>
+  <title>{% block title %}Viswik — Software, Robotics &amp; Automation{% endblock %}</title>
   <meta name="description"
-    content="{% block meta_description %}Viswik builds custom software, websites, and web applications starting from INR 2,000 + hosting charges only. Contact anytime.{% endblock %}">
+    content="{% block meta_description %}Viswik builds custom software, websites, mobile applications, and robotics/automation systems for businesses, institutions, and teams.{% endblock %}">
   <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,35 +19,37 @@
 <body>
 
   <div class="top-strip">
-    <div class="top-strip-marquee">
-      <div class="top-strip-track">
-        <span class="top-strip-msg"><span class="top-blink-badge">LATEST</span> CUSTOM SOFTWARE, WEBSITES &amp; WEB
-          APPLICATIONS &mdash; CONTACT ANYTIME FOR STUDENTS, BUSINESSES &amp; PROFESSIONALS</span>
-        <span class="top-strip-msg"><span class="top-blink-badge">LATEST</span> CUSTOM SOFTWARE, WEBSITES &amp; WEB
-          APPLICATIONS &mdash; CONTACT ANYTIME FOR STUDENTS, BUSINESSES &amp; PROFESSIONALS</span>
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">Software, Robotics &amp; Automation &nbsp;|&nbsp; 24/7 Support</div>
+      <div class="top-strip-right">
+        <a href="tel:+919931822789" class="top-strip-link">+91 99318 22789</a>
+        <a href="{% url 'contact' %}" class="top-strip-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Contact Us
+        </a>
       </div>
     </div>
   </div>
 
   <header class="site-header">
     <div class="container header-bar">
-      <a href="{% url 'home' %}" class="brand">
-        <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Logo" width="40" height="40">
-        <div style="display: flex; flex-direction: column;">
-          <span class="brand-name">Viswik</span>
-          <span class="brand-tag">Software &amp; Digital Solutions</span>
-        </div>
+      <a href="{% url 'home' %}" class="brand" aria-label="Viswik Home">
+        <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="34" height="34">
+        <span class="brand-name">Viswik</span>
       </a>
 
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navZone"
         aria-label="Toggle navigation">
-        <svg class="icon-hamburger" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2.4" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6" />
           <line x1="3" y1="12" x2="21" y2="12" />
           <line x1="3" y1="18" x2="21" y2="18" />
         </svg>
-        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2.4" stroke-linecap="round" hidden>
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
@@ -56,11 +58,12 @@
 
       <div id="navZone" class="nav-zone">
         <nav id="siteNav" class="site-nav" aria-label="Primary Navigation">
-          <a href="{% url 'home' %}" class="nav-link {% if active_page == 'home' %}active{% endif %}" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
           <a href="{% url 'about' %}" class="nav-link {% if active_page == 'about' %}active{% endif %}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About</a>
-          <a href="{% url 'services' %}" class="nav-link {% if active_page == 'services' %}active{% endif %}" {% if active_page == 'services' %}aria-current="page"{% endif %}>Services</a>
+          <a href="{% url 'industries' %}" class="nav-link {% if active_page == 'industries' %}active{% endif %}" {% if active_page == 'industries' %}aria-current="page"{% endif %}>Industries</a>
+          <a href="{% url 'services' %}" class="nav-link {% if active_page == 'services' %}active{% endif %}" {% if active_page == 'services' %}aria-current="page"{% endif %}>Solutions</a>
           <a href="{% url 'portfolio' %}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}" {% if active_page == 'portfolio' %}aria-current="page"{% endif %}>Portfolio</a>
-          <a href="{% url 'contact' %}" class="nav-link {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+          <a href="{% url 'process' %}" class="nav-link {% if active_page == 'process' %}active{% endif %}" {% if active_page == 'process' %}aria-current="page"{% endif %}>Process</a>
+          <a href="{% url 'careers' %}" class="nav-link {% if active_page == 'careers' %}active{% endif %}" {% if active_page == 'careers' %}aria-current="page"{% endif %}>Careers</a>
         </nav>
       </div>
     </div>
@@ -70,205 +73,57 @@
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Viswik Floating Chatbot Icon -->
-  <button id="chatbotLauncher" class="chatbot-launcher" type="button" aria-label="Open Viswik Assistant"
-    aria-expanded="false">
-    <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Chat" width="38" height="38">
-  </button>
-
-  <!-- Viswik Chatbot Popup -->
-  <section id="viswikChatbot" class="chatbot-popup" aria-label="Viswik Support Chatbot" hidden>
-    <div class="chatbot-header">
-      <div class="chatbot-brand">
-        <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="28" height="28">
-        <div>
-          <strong>Viswik Assistant</strong>
-        </div>
-      </div>
-      <div class="chatbot-top-actions">
-        <button id="chatFaqBtn" type="button" class="chat-top-btn" aria-expanded="false">FAQ</button>
-        <button id="chatContactBtn" type="button" class="chat-top-btn" aria-expanded="false">Contact</button>
-        <button id="chatCloseBtn" type="button" class="chat-close-btn" aria-label="Close Chatbot">&times;</button>
-      </div>
-    </div>
-
-    <!-- Full-Area Dropdown Panels for FAQ / Contact -->
-    <div id="chatFaqPanel" class="chatbot-full-dropdown" hidden>
-      <h4>Frequently Asked Questions</h4>
-      <div class="chat-faq-list">
-        <button type="button" class="chat-faq-q"
-          data-q="What is your starting price for a website or software?">Starting price for website or
-          software?</button>
-        <button type="button" class="chat-faq-q" data-q="What services does Viswik provide?">What services does Viswik
-          provide?</button>
-        <button type="button" class="chat-faq-q" data-q="Do you build patent-ready prototypes and R&D projects?">Do you
-          build patent-ready prototypes?</button>
-        <button type="button" class="chat-faq-q" data-q="Do you provide maintenance and hosting support?">Do you provide
-          maintenance &amp; hosting?</button>
-        <button type="button" class="chat-faq-q" data-q="How long does it take to build a website or app?">How long does
-          a project take?</button>
-        <button type="button" class="chat-faq-q" data-q="Do you help students with final year projects?">Do you help
-          students with projects?</button>
-      </div>
-    </div>
-
-    <div id="chatContactPanel" class="chatbot-full-dropdown" hidden>
-      <h4>Contact Viswik Anytime</h4>
-      <p>Reach us directly for software, websites, apps, or patent-ready R&amp;D builds:</p>
-      <ul class="clean-list mt-16">
-        <li><strong>Email:</strong> contact@viswik.in</li>
-        <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919931822789" style="color: #2563EB; font-weight: 600;">+91
-            99318 22789</a>, <a href="tel:+919905498038" style="color: #2563EB; font-weight: 600;">+91 99054 98038</a>
-        </li>
-        <li><strong>Availability:</strong> 24/7 Inquiry Support</li>
-      </ul>
-      <div class="mt-16">
-        <a href="{% url 'contact' %}" class="btn btn-primary" style="width: 100%;">Open Full Contact Form</a>
-      </div>
-    </div>
-
-    <!-- Chat Messages -->
-    <div id="chatMessages" class="chatbot-messages">
-      <div class="chat-msg chat-bot">
-        Hello! Welcome to <strong>Viswik</strong>. Ask me about our software &amp; website pricing (starting INR 2,000 +
-        hosting), industries, patent-ready R&amp;D, or upload a file/photo.
-      </div>
-    </div>
-
-    <!-- Bottom Search / Voice (with Wave) / 2-Option Upload Bar -->
-    <div id="micWaveBar" class="mic-wave-bar" hidden>
-      <div class="mic-waves" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <span class="mic-wave-text">Listening... Click mic again to stop</span>
-    </div>
-
-    <div id="chatUploadMenu" class="chat-upload-menu" hidden>
-      <button id="uploadPhotoBtn" type="button" class="chat-upload-opt">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="18" height="18" rx="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="M21 15l-5-5L5 21" />
-        </svg>
-        Photos
-      </button>
-      <button id="uploadVideoBtn" type="button" class="chat-upload-opt">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="23 7 16 12 23 17 23 7" />
-          <rect x="1" y="5" width="15" height="14" rx="2" />
-        </svg>
-        Videos
-      </button>
-      <button id="uploadDocBtn" type="button" class="chat-upload-opt">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-        </svg>
-        Files (PDF, Word, Excel)
-      </button>
-    </div>
-
-    <form id="chatInputForm" class="chatbot-input-bar chatgpt-bar" novalidate>
-      {% csrf_token %}
-      <input id="chatPhotoInput" type="file" accept="image/*" hidden>
-      <input id="chatVideoInput" type="file" accept="video/*" hidden>
-      <input id="chatDocInput" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" hidden>
-      <button id="chatFileBtn" type="button" class="chat-icon-btn chat-plus-btn" title="Add photos, videos, or files"
-        aria-label="Add photos, videos, or files" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-          stroke-linecap="round">
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <line x1="5" y1="12" x2="19" y2="12" />
-        </svg>
-      </button>
-      <button id="chatMicBtn" type="button" class="chat-icon-btn" title="Speak your message"
-        aria-label="Speak your message" aria-pressed="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-          <line x1="12" y1="19" x2="12" y2="23" />
-          <line x1="8" y1="23" x2="16" y2="23" />
-        </svg>
-      </button>
-      <input id="chatSearchInput" type="text" class="chat-text-input chatgpt-input" placeholder="Message Viswik..."
-        autocomplete="off">
-      <button type="submit" class="chat-send-btn chatgpt-send" aria-label="Send message">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-          stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="19" x2="12" y2="5" />
-          <polyline points="5 12 12 5 19 12" />
-        </svg>
-      </button>
-    </form>
-  </section>
-
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <div class="footer-heading">VISWIK</div>
-          <p class="card-text" style="color: #CBD5E1;">
-            Practical software, websites, and web applications built to order for students, businesses, and
-            professionals.
+        <div class="footer-col">
+          <div class="footer-logo">VISWIK</div>
+          <p class="footer-meta"><strong>Viswik Software &amp; Automation</strong></p>
+          <p class="footer-meta">Custom software, web platforms, mobile apps, and robotics/IoT systems engineered to order.</p>
+          <p class="footer-meta">
+            +91 99318 22789<br>
+            +91 99054 98038<br>
+            viswiksoftware@gmail.com
           </p>
         </div>
 
-        <div>
-          <div class="footer-heading">Explore</div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Solutions</h3>
           <ul class="footer-links">
-            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'services' %}">Web Development</a></li>
+            <li><a href="{% url 'services' %}">App Development</a></li>
+            <li><a href="{% url 'services' %}">ERP &amp; CRM Systems</a></li>
+            <li><a href="{% url 'services' %}">Robotics &amp; IoT</a></li>
+            <li><a href="{% url 'services' %}">SEO &amp; Growth</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
             <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="{% url 'services' %}">Services</a></li>
-            <li><a href="{% url 'portfolio' %}">Work &amp; Portfolio</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-heading">Work</div>
-          <ul class="footer-links">
+            <li><a href="{% url 'industries' %}">Industries</a></li>
+            <li><a href="{% url 'portfolio' %}">Portfolio</a></li>
+            <li><a href="{% url 'process' %}">Process &amp; FAQ</a></li>
             <li><a href="{% url 'careers' %}">Careers</a></li>
-            <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
             <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+            <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
           </ul>
         </div>
 
-        <div>
-          <div class="footer-heading">Connect</div>
-          <ul class="footer-links">
-            <li><a href="{% url 'contact' %}">Contact Us</a></li>
-            <li>Email: viswiksoftware@gmail.com</li>
-            <li>Phone: <a href="tel:+919931822789">+91 99318 22789</a> &bull; <a href="tel:+919905498038">+91 99054
-                98038</a></li>
-            <li>Availability: Contact Anytime</li>
-            <li>
-              <a href="https://www.linkedin.com/company/viswik/home/" target="_blank" rel="noopener noreferrer"
-                aria-label="Viswik LinkedIn" title="Viswik on LinkedIn"
-                style="display: inline-flex; align-items: center;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
-            </li>
-          </ul>
-          <div class="footer-qr-wrap">
-            <div class="footer-qr-label">Scan to Enquire</div>
-            <div class="qr-box-shell qr-box-sm js-dynamic-qr" data-size="136">
-              <img class="qr-img"
-                src="https://api.qrserver.com/v1/create-qr-code/?size=136x136&amp;ecc=H&amp;color=0B1730&amp;bgcolor=FFFFFF&amp;data=https%3A%2F%2Fviswik.onrender.com%2Fcontact%2F"
-                alt="Scan QR Code to open Viswik Enquiry Form" width="136" height="136">
-              <div class="qr-center-logo qr-center-logo-sm">
-                <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Logo" width="28" height="28">
-              </div>
-            </div>
-          </div>
+        <div class="footer-col">
+          <a href="{% url 'contact' %}" class="footer-contact-btn">Contact Us</a>
+          <p class="footer-meta"><strong>Support Hours:</strong> Mon &ndash; Sat, 9:00 AM &ndash; 8:00 PM IST</p>
+          <p class="footer-meta"><strong>Service Mode:</strong> Remote worldwide &amp; on-site/dispatched hardware integration</p>
+          <p class="footer-meta">
+            <a href="https://www.linkedin.com/company/viswik/home/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">LinkedIn &rarr;</a>
+          </p>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 Viswik. All rights reserved.</span>
-        <span>Software &amp; Digital Engineering</span>
+        <span>Software, Robotics &amp; Automation</span>
       </div>
     </div>
   </footer>
@@ -278,54 +133,45 @@
     <div class="media-lightbox-card">
       <button id="lightboxClose" type="button" class="media-lightbox-close" aria-label="Close preview">&times;</button>
       <div class="media-lightbox-img-wrap">
-        <button id="lightboxPrev" type="button" class="lb-arrow lb-arrow-prev" aria-label="Previous image"
-          hidden>&lsaquo;</button>
+        <button id="lightboxPrev" type="button" class="lb-arrow lb-arrow-prev" aria-label="Previous image" hidden>&lsaquo;</button>
         <img id="lightboxImg" src="" alt="Full Zoom Preview" class="media-lightbox-img">
-        <button id="lightboxNext" type="button" class="lb-arrow lb-arrow-next" aria-label="Next image"
-          hidden>&rsaquo;</button>
+        <button id="lightboxNext" type="button" class="lb-arrow lb-arrow-next" aria-label="Next image" hidden>&rsaquo;</button>
       </div>
       <div class="media-lightbox-body">
         <h3 id="lightboxTitle" class="card-title"></h3>
-        <button id="lightboxDescToggle" type="button" class="btn btn-outline btn-sm" style="margin-bottom: 10px;">Hide /
-          Show Details</button>
+        <button id="lightboxDescToggle" type="button" class="btn btn-outline btn-sm" style="margin-bottom: 10px;">Hide / Show Details</button>
         <p id="lightboxDesc" class="card-text" style="margin-bottom: 0;"></p>
       </div>
     </div>
   </div>
 
-  <!-- Full Reading Mode Modal (Long Descriptions) -->
+  <!-- Full Reading Mode Modal -->
   <div id="readingModal" class="media-lightbox" role="dialog" aria-modal="true" aria-labelledby="readingTitle" hidden>
     <div class="media-lightbox-card reading-modal-card">
-      <button id="readingClose" type="button" class="media-lightbox-close"
-        aria-label="Close reading mode">&times;</button>
+      <button id="readingClose" type="button" class="media-lightbox-close" aria-label="Close reading mode">&times;</button>
       <div class="reading-modal-body">
-        <h3 id="readingTitle" class="section-title"
-          style="font-size: 1.55rem; margin-bottom: 14px; padding-right: 36px;"></h3>
+        <h3 id="readingTitle" class="section-title" style="font-size: 1.5rem; margin-bottom: 14px; padding-right: 36px;"></h3>
         <div id="readingContent" class="reading-content"></div>
       </div>
     </div>
   </div>
 
   <!-- Interactive Meeting Scheduler Calendar Modal (Mon–Sat, 9 AM – 8 PM) -->
-  <div id="meetingModal" class="meeting-backdrop" role="dialog" aria-modal="true" aria-labelledby="meetingModalTitle"
-    hidden>
+  <div id="meetingModal" class="meeting-backdrop" role="dialog" aria-modal="true" aria-labelledby="meetingModalTitle" hidden>
     <div class="meeting-modal-card">
       <div class="meeting-modal-head">
         <div>
           <h3 id="meetingModalTitle">Schedule a Meeting</h3>
           <span>Mon &ndash; Sat &bull; 9:00 AM &ndash; 8:00 PM (Sundays Closed)</span>
         </div>
-        <button id="meetingCloseBtn" type="button" class="meeting-close-btn"
-          aria-label="Close scheduler">&times;</button>
+        <button id="meetingCloseBtn" type="button" class="meeting-close-btn" aria-label="Close scheduler">&times;</button>
       </div>
 
-      <div id="meetingAlert" class="enquiry-flat-alert" role="status" aria-live="polite" hidden
-        style="margin: 12px 20px 0;"></div>
+      <div id="meetingAlert" class="enquiry-flat-alert" role="status" aria-live="polite" hidden style="margin: 12px 20px 0;"></div>
 
       <form id="meetingForm" class="meeting-body" novalidate>
         {% csrf_token %}
         <div class="meeting-two-col">
-          <!-- Interactive Calendar -->
           <div class="cal-panel">
             <div class="cal-head">
               <button id="calPrevBtn" type="button" class="cal-nav-btn" aria-label="Previous month">&lsaquo;</button>
@@ -333,18 +179,16 @@
               <button id="calNextBtn" type="button" class="cal-nav-btn" aria-label="Next month">&rsaquo;</button>
             </div>
             <div class="cal-weekdays">
-              <span
-                class="is-sun">Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              <span class="is-sun">Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
             </div>
             <div id="calDaysGrid" class="cal-days"></div>
             <div class="cal-legend">
-              <span class="cal-leg-item"><i class="leg-dot leg-avail"></i>Available</span>
-              <span class="cal-leg-item"><i class="leg-dot leg-sel"></i>Selected</span>
-              <span class="cal-leg-item"><i class="leg-dot leg-sun"></i>Sunday (Off)</span>
+              <span class="cal-leg-item">Available</span>
+              <span class="cal-leg-item">Selected (Red)</span>
+              <span class="cal-leg-item">Sunday Off</span>
             </div>
           </div>
 
-          <!-- Time Slots + Details -->
           <div class="meeting-right-col">
             <label class="form-label">Select Time Slot (9:00 AM &ndash; 8:00 PM) *</label>
             <div id="timeSlotGrid" class="time-slot-grid">
@@ -363,18 +207,17 @@
             </div>
             <div id="meetingSelectionText" class="meeting-selection-pill">No date &amp; time selected yet</div>
 
-            <div class="form-group" style="margin-top: 12px; margin-bottom: 10px;">
+            <div class="form-group mt-16">
               <input id="meetName" type="text" class="form-control" placeholder="Your Full Name *" required>
             </div>
-            <div class="form-group" style="margin-bottom: 10px;">
+            <div class="form-group">
               <input id="meetEmail" type="email" class="form-control" placeholder="Email Address *" required>
             </div>
-            <div class="form-group" style="margin-bottom: 12px;">
+            <div class="form-group">
               <input id="meetMobile" type="tel" class="form-control" placeholder="Mobile Number *" required>
             </div>
 
-            <button id="meetingSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%;">Confirm
-              Meeting</button>
+            <button id="meetingSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%;">Confirm Meeting</button>
           </div>
         </div>
       </form>
@@ -385,9 +228,8 @@
   <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie Preferences" hidden>
     <div class="cookie-banner-inner">
       <p>
-        We use cookies to keep Viswik secure and improve your experience. Read our
-        <a href="{% url 'privacy' %}" style="color: #38BDF8; text-decoration: underline;">Privacy Policy</a> and
-        <a href="{% url 'terms' %}" style="color: #38BDF8; text-decoration: underline;">Terms</a>.
+        We use essential cookies to keep Viswik secure. Read our
+        <a href="{% url 'privacy' %}" style="color: #F87171; text-decoration: underline;">Privacy Policy</a>.
       </p>
       <div class="cookie-actions">
         <button id="cookieDeclineBtn" type="button" class="cookie-btn cookie-btn-outline">Decline</button>
