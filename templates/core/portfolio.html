@@ -64,14 +64,10 @@
             <button type="button" class="read-more-link js-read-more" data-title="{{ item.title }}">Read More &rarr;</button>
           {% endif %}
           <div class="js-full-content" hidden>{{ item.summary|simple_format }}</div>
-          <ul class="clean-list">
-            <li><strong>Client:</strong> {{ item.client_type }}</li>
-            <li><strong>Deliverable:</strong> {{ item.deliverables }}</li>
-          </ul>
         </div>
         <div class="tag-row">
           <span class="tag tag-primary">
-            {% if item.category == 'both' %}Software + Hardware{% elif item.category == 'hardware' %}Hardware{% else %}Software{% endif %}
+            {% if item.category == 'application' %}Application{% elif item.category == 'hardware' %}Hardware &amp; Robotics{% elif item.category == 'both' %}Combined System{% else %}Website / Web App{% endif %}
           </span>
           <span class="tag tag-accent">{{ item.sector_tag }}</span>
         </div>
