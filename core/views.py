@@ -7,7 +7,7 @@ import urllib.parse
 import urllib.request
 from django.contrib import messages
 from django.db import OperationalError, ProgrammingError
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
@@ -176,11 +176,6 @@ def home(request):
     except (OperationalError, ProgrammingError):
         testimonials = []
 
-    try:
-        home_showcases = list(HomeSolutionShowcase.objects.all())
-    except (OperationalError, ProgrammingError):
-        home_showcases = []
-
     return render(
         request,
         "core/home.html",
@@ -188,7 +183,6 @@ def home(request):
             "active_page": "home",
             "quick_form": quick_form,
             "testimonials": testimonials,
-            "home_showcases": home_showcases,
         },
     )
 
@@ -451,6 +445,11 @@ def terms(request):
 
 def privacy(request):
     return render(request, "core/privacy.html", {"active_page": "privacy"})
+
+
+def healthz(request):
+    """Lightweight health check endpoint for Render (no DB query)."""
+    return HttpResponse("ok", content_type="text/plain")
 
 
 def refund_policy(request):

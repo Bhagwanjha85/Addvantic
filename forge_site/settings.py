@@ -19,6 +19,9 @@ ALLOWED_HOSTS = [
     "viswik.vercel.app",
     ".onrender.com",
 ]
+_render_host = (os.environ.get("RENDER_EXTERNAL_HOSTNAME") or "").strip()
+if _render_host and _render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_render_host)
 
 CSRF_TRUSTED_ORIGINS = [
     "https://*.vercel.app",
@@ -75,10 +78,12 @@ if _raw_db_url:
     _raw_db_url = _raw_db_url.replace("&channel_binding=require", "").replace("?channel_binding=require&", "?").replace("?channel_binding=require", "")
     _db_config = dj_database_url.parse(
         _raw_db_url,
-        conn_max_age=600,
+        conn_max_age=60,
         conn_health_checks=True,
         ssl_require=True,
     )
+    _db_config.setdefault("OPTIONS", {})
+    _db_config["OPTIONS"]["connect_timeout"] = 10
     DATABASES = {"default": _db_config}
 else:
     DATABASES = {
@@ -103,6 +108,15 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
+WHITENOISE_MAX_AGE = 31536000
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
