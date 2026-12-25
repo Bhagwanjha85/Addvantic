@@ -28,7 +28,7 @@
                       <source src="{{ first_m.url }}" type="video/mp4">
                     </video>
                   {% else %}
-                    <img src="{{ first_m.url }}" alt="{{ t.name }}" class="hc-video js-zoom-trigger" data-full-src="{{ first_m.url }}" data-title="{{ t.name }} — {{ t.occupation }}" data-desc="{{ t.quote }}" style="cursor: zoom-in;">
+                    <img src="{{ first_m.url }}" alt="{{ t.name }}" loading="lazy" class="hc-video js-zoom-trigger" data-full-src="{{ first_m.url }}" data-title="{{ t.name }} — {{ t.occupation }}" data-desc="{{ t.quote }}" style="cursor: zoom-in;">
                   {% endif %}
                 {% endwith %}
               {% elif t.video_url %}

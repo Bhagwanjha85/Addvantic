@@ -7,8 +7,8 @@ import urllib.parse
 import urllib.request
 from django.contrib import messages
 from django.db import OperationalError, ProgrammingError
-from django.http import HttpResponse, JsonResponse
-from django.shortcuts import redirect, render
+from django.http import Http404, HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .chatbot_kb import get_chatbot_reply
@@ -18,6 +18,7 @@ from .models import (
     CareerApplication,
     ContactInquiry,
     HomeSolutionShowcase,
+    MediaAsset,
     OngoingProject,
     PortfolioProject,
     ProjectStage,
@@ -450,6 +451,35 @@ def privacy(request):
 def healthz(request):
     """Lightweight health check endpoint for Render (no DB query)."""
     return HttpResponse("ok", content_type="text/plain")
+
+
+def media_asset_view(request, pk):
+    """Serve a single MediaAsset with long browser caching so pages never embed huge base64 blobs."""
+    asset = get_object_or_404(MediaAsset, pk=pk)
+    ext = (asset.external_url or "").strip()
+    if ext.startswith("data:") and "," in ext:
+        header, b64_part = ext.split(",", 1)
+        mime = header[5:].split(";", 1)[0] or "image/png"
+        try:
+            raw = base64.b64decode(b64_part)
+        except Exception:
+            raise Http404("Invalid media data.")
+        resp = HttpResponse(raw, content_type=mime)
+        resp["Cache-Control"] = "public, max-age=604800, immutable"
+        return resp
+    if ext.startswith(("http://", "https://", "/")):
+        return redirect(ext)
+    if asset.file:
+        try:
+            with asset.file.open("rb") as f:
+                data = f.read()
+        except Exception:
+            raise Http404("Media file not found.")
+        ctype = "video/mp4" if asset.media_type == "video" else "application/octet-stream"
+        resp = HttpResponse(data, content_type=ctype)
+        resp["Cache-Control"] = "public, max-age=604800, immutable"
+        return resp
+    raise Http404("Media not found.")
 
 
 def refund_policy(request):

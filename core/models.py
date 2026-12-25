@@ -29,13 +29,19 @@ class PortfolioProject(models.Model):
         ordering = ["display_order", "id"]
 
     def media_items(self):
-        items = list(MediaAsset.objects.filter(section="portfolio", object_id=self.pk))
-        if not items:
-            if self.video_file:
-                return [{"media_type": "video", "url": self.video_file.url}]
-            if self.image_file:
-                return [{"media_type": "image", "url": self.image_file.url}]
-        return [{"media_type": m.media_type, "url": m.external_url or m.file.url} for m in items]
+        if hasattr(self, "_cached_media_items"):
+            return self._cached_media_items
+        rows = list(MediaAsset.objects.filter(section="portfolio", object_id=self.pk).values("id", "media_type"))
+        if rows:
+            result = [{"media_type": m["media_type"], "url": f"/media-asset/{m['id']}/"} for m in rows]
+        elif self.video_file:
+            result = [{"media_type": "video", "url": self.video_file.url}]
+        elif self.image_file:
+            result = [{"media_type": "image", "url": self.image_file.url}]
+        else:
+            result = []
+        self._cached_media_items = result
+        return result
 
     def __str__(self):
         return f"{self.sequence_label} - {self.title}"
@@ -140,13 +146,19 @@ class Testimonial(models.Model):
         ordering = ["display_order", "id"]
 
     def media_items(self):
-        items = list(MediaAsset.objects.filter(section="testimonial", object_id=self.pk))
-        if not items:
-            if self.video_file:
-                return [{"media_type": "video", "url": self.video_file.url}]
-            if self.image_file:
-                return [{"media_type": "image", "url": self.image_file.url}]
-        return [{"media_type": m.media_type, "url": m.external_url or m.file.url} for m in items]
+        if hasattr(self, "_cached_media_items"):
+            return self._cached_media_items
+        rows = list(MediaAsset.objects.filter(section="testimonial", object_id=self.pk).values("id", "media_type"))
+        if rows:
+            result = [{"media_type": m["media_type"], "url": f"/media-asset/{m['id']}/"} for m in rows]
+        elif self.video_file:
+            result = [{"media_type": "video", "url": self.video_file.url}]
+        elif self.image_file:
+            result = [{"media_type": "image", "url": self.image_file.url}]
+        else:
+            result = []
+        self._cached_media_items = result
+        return result
 
     def country_code(self):
         c = (self.country or "").strip().lower()
@@ -215,10 +227,17 @@ class HomeSolutionShowcase(models.Model):
         return [line.strip() for line in self.highlight_points.splitlines() if line.strip()]
 
     def media_items(self):
-        items = list(MediaAsset.objects.filter(section="showcase", object_id=self.pk))
-        if not items and self.image_file:
-            return [{"media_type": "image", "url": self.image_file.url}]
-        return [{"media_type": m.media_type, "url": m.external_url or m.file.url} for m in items]
+        if hasattr(self, "_cached_media_items"):
+            return self._cached_media_items
+        rows = list(MediaAsset.objects.filter(section="showcase", object_id=self.pk).values("id", "media_type"))
+        if rows:
+            result = [{"media_type": m["media_type"], "url": f"/media-asset/{m['id']}/"} for m in rows]
+        elif self.image_file:
+            result = [{"media_type": "image", "url": self.image_file.url}]
+        else:
+            result = []
+        self._cached_media_items = result
+        return result
 
     def __str__(self):
         return self.title

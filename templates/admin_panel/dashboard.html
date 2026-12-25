@@ -123,7 +123,7 @@
                   </td>
                   <td>{{ app.college_or_city|default:"-" }}</td>
                   <td>
-                    {% if app.resume_data_uri or app.resume_file %}
+                    {% if app.resume_filename or app.resume_file %}
                       <a href="{% url 'viswik_admin_resume' app.pk %}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 700; text-decoration: underline;">View / Download PDF{% if app.resume_filename %} ({{ app.resume_filename }}){% endif %}</a><br>
                     {% elif app.portfolio_or_resume_url %}
                       <a href="{{ app.portfolio_or_resume_url }}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 600;">View Legacy Link</a><br>

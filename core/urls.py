@@ -4,6 +4,7 @@ from . import admin_views, views
 urlpatterns = [
     path("", views.home, name="home"),
     path("healthz/", views.healthz, name="healthz"),
+    path("media-asset/<int:pk>/", views.media_asset_view, name="media_asset"),
     path("about/", views.about, name="about"),
     path("services/", views.services, name="services"),
     path("industries/", views.industries, name="industries"),

@@ -328,7 +328,7 @@ def admin_dashboard(request):
         "tab": tab,
         "edit_obj": edit_obj,
         "inquiries": ContactInquiry.objects.all(),
-        "careers": CareerApplication.objects.all(),
+        "careers": CareerApplication.objects.defer("resume_data_uri"),
         "testimonials": Testimonial.objects.all(),
         "portfolio_items": PortfolioProject.objects.all(),
         "showcases": HomeSolutionShowcase.objects.all(),
