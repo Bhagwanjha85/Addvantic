@@ -199,77 +199,70 @@
   </div>
 </section>
 
-<!-- 2. Six Clear Stages of Every Project -->
-<section class="section section-offwhite" id="process">
+<!-- 2. Our Process: From Idea to Maintenance -->
+<section class="section section-offwhite proc-flow-section" id="process" aria-labelledby="processFlowHeading">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title">Six Clear Stages of Every Project</h2>
-      <p class="section-subtitle">No guesswork. You always know what stage your project is in and what comes next.</p>
+    <div class="proc-flow-header">
+      <span class="proc-flow-eyebrow">Our Process</span>
+      <h2 id="processFlowHeading" class="proc-flow-title">From Idea to Maintenance</h2>
+      <p class="proc-flow-subtitle">A simple and transparent development approach.</p>
     </div>
 
-    <div class="zigzag-wrap">
-      <div class="zigzag-grid">
-        {% if project_stages %}
-          {% for st in project_stages %}
-          <div class="zz-step {% if st.stage_number|divisibleby:2 %}zz-down{% else %}zz-up{% endif %}">
-            <div class="zz-circle">{{ st.stage_number }}</div>
-            <div class="zz-stem"></div>
-            <div class="zz-card">
-              <div class="zz-card-title">{{ st.title }}</div>
-              <p>{{ st.description }}</p>
-            </div>
-          </div>
-          {% endfor %}
-        {% else %}
-        <div class="zz-step zz-up">
-          <div class="zz-circle">1</div>
-          <div class="zz-stem"></div>
-          <div class="zz-card">
-            <div class="zz-card-title">Discovery</div>
-            <p>Discuss your goal, share business suggestions, and map the right software path.</p>
-          </div>
+    <div class="proc-flow-row">
+      <div class="proc-flow-step">
+        <div class="proc-flow-circle" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
         </div>
-        <div class="zz-step zz-down">
-          <div class="zz-circle">2</div>
-          <div class="zz-stem"></div>
-          <div class="zz-card">
-            <div class="zz-card-title">Proposal</div>
-            <p>Clear feature list, timeline, and transparent upfront cost estimate.</p>
-          </div>
+        <h3 class="proc-flow-step-title">Understand</h3>
+        <p class="proc-flow-step-desc">Know your requirements</p>
+      </div>
+
+      <span class="proc-flow-arrow" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+      </span>
+
+      <div class="proc-flow-step">
+        <div class="proc-flow-circle" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </div>
-        <div class="zz-step zz-up">
-          <div class="zz-circle">3</div>
-          <div class="zz-stem"></div>
-          <div class="zz-card">
-            <div class="zz-card-title">Blueprint</div>
-            <p>Design page layouts, database models, and architecture before coding.</p>
-          </div>
+        <h3 class="proc-flow-step-title">Plan</h3>
+        <p class="proc-flow-step-desc">Define the solution</p>
+      </div>
+
+      <span class="proc-flow-arrow" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+      </span>
+
+      <div class="proc-flow-step">
+        <div class="proc-flow-circle" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
         </div>
-        <div class="zz-step zz-down">
-          <div class="zz-circle">4</div>
-          <div class="zz-stem"></div>
-          <div class="zz-card">
-            <div class="zz-card-title">Development</div>
-            <p>Write clean, secure code module by module with regular progress updates.</p>
-          </div>
+        <h3 class="proc-flow-step-title">Develop</h3>
+        <p class="proc-flow-step-desc">Build and test</p>
+      </div>
+
+      <span class="proc-flow-arrow" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+      </span>
+
+      <div class="proc-flow-step">
+        <div class="proc-flow-circle" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
         </div>
-        <div class="zz-step zz-up">
-          <div class="zz-circle">5</div>
-          <div class="zz-stem"></div>
-          <div class="zz-card">
-            <div class="zz-card-title">Testing &amp; QA</div>
-            <p>Verify security, speed, and real workflows, then share a live preview.</p>
-          </div>
+        <h3 class="proc-flow-step-title">Deploy</h3>
+        <p class="proc-flow-step-desc">Launch successfully</p>
+      </div>
+
+      <span class="proc-flow-arrow" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+      </span>
+
+      <div class="proc-flow-step">
+        <div class="proc-flow-circle" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
         </div>
-        <div class="zz-step zz-down">
-          <div class="zz-circle">6</div>
-          <div class="zz-stem"></div>
-          <div class="zz-card">
-            <div class="zz-card-title">Maintenance</div>
-            <p>Deploy live with clear documentation and ongoing maintenance support.</p>
-          </div>
-        </div>
-        {% endif %}
+        <h3 class="proc-flow-step-title">Maintenance</h3>
+        <p class="proc-flow-step-desc">Maintain and grow</p>
       </div>
     </div>
   </div>
